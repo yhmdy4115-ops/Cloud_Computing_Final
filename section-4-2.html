@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060a13">
+<title>إنشاء Windows Server والتوصل بـ RDP | مراجعة Cloud</title>
+<meta name="description" content="مراجعة Cloud Computing: شرح بالعامية، ملخصات من السلايدز، خرائط ذهنية، وأسئلة بإجاباتها.">
+<link rel="stylesheet" href="assets/style.css?v=7ed9d83b">
+<script>try{var d=document.documentElement;try{localStorage.removeItem('osfinal.v1.en');}catch(e){}var t=localStorage.getItem('osfinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('osfinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
+</head>
+<body data-page="section-4-2">
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="index.html">
+    <span class="logo">CC</span>
+    <span class="bt"><b>مراجعة Cloud</b><span>CLOUD COMPUTING</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn" id="sideBtn" aria-label="إخفاء القائمة" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-panel" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M15 4v16"/></svg></button>
+  <button class="icon-btn" id="searchBtn" aria-label="بحث في المحتوى"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الفاتح والغامق" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-moon" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11z"/></svg><svg viewBox="0 0 24 24" class="ic-sun" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.1 6.1 4.5 4.5M19.5 19.5l-1.6-1.6M17.9 6.1l1.6-1.6M4.5 19.5l1.6-1.6"/></svg></button>
+  <div class="prog-pill" title="نسبة اللي خلصته"><span class="ring"></span><span class="pv">0%</span></div>
+</header>
+
+<div class="search-wrap" id="searchWrap">
+  <div class="search-box">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="دوّر في محتوى الصفحات… (Belady، safe sequence، LRU)" autocomplete="off" spellcheck="false">
+      <span class="search-kbd">ESC</span>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="sr-foot">البحث بيدوّر جوه الشرح والجداول، مش في العناوين بس.</div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head"><span>MENU</span>
+      <button class="icon-btn" id="closeMenu" aria-label="إغلاق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="side-scroll"><div class="nav-group"><p class="gl">الصفحات</p>
+<a class="nav-link" href="index.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></span><span class="nm">الرئيسية</span></a>
+</div>
+<div class="nav-group"><p class="gl">المحاضرات</p>
+<a class="nav-link" href="lecture-1.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">1 · Computing Paradigms</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">2 · Cloud Architecture</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-3.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">3 · AWS Compute</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-4.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">4 · AWS Storage</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-5.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">5 · Web Service</span><span class="tag">MCQ</span></a>
+</div>
+<div class="nav-group"><p class="gl">السكاشن</p>
+<a class="nav-link" href="section-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">س2 · EC2</span><span class="tag">سكشن</span></a>
+<a class="nav-link" href="section-4-1.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">س4 · PEM/PPK/RDP</span><span class="tag">سكشن</span></a>
+<a class="nav-link active" href="section-4-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">س4 · Windows + RDP</span><span class="tag">سكشن</span></a>
+<a class="nav-link" href="storage-ebs-s3-efs.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">EBS/S3/EFS</span><span class="tag">سكشن</span></a>
+<a class="nav-link" href="efs.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">EFS</span><span class="tag">سكشن</span></a>
+<a class="nav-link" href="elb.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">ELB</span><span class="tag">سكشن</span></a>
+<a class="nav-link" href="placement-groups.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">Placement Groups</span><span class="tag">سكشن</span></a>
+</div>
+<div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
+<a href="#p42-over">الخطوات باختصار</a>
+<a href="#p42-launch">الاسم والـ AMI</a>
+<a href="#p42-key">الـ Key Pair</a>
+<a href="#p42-net">إعدادات الشبكة</a>
+<a href="#p42-storage">إعدادات التخزين</a>
+<a href="#p42-result">بعد الـ Launch</a>
+<a href="#p42-rdp">التوصل: تاب الـ RDP</a>
+<a href="#p42-pass">جلب باسورد الويندوز</a>
+<a href="#p42-map">خريطة السكشن</a>
+<a href="#p42-qa">أسئلة السكشن بإجاباتها</a>
+<a href="#p42-recap">خلاصة سريعة</a>
+</nav></div></div>
+    <div class="side-foot"><b>المصدر:</b> سلايدز المحاضرات والسكاشن.</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <button class="side-handle" id="sideHandle" aria-label="إظهار القائمة"><svg viewBox="0 0 24 24" class="ic-panelopen" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/><path d="m14 9 3 3-3 3"/></svg><span>القائمة</span></button>
+
+  <main class="content">
+<div class="hero" id="top"><span class="eyebrow">CLOUD COMPUTING · SECTION 4 · PART 2</span><h1>إنشاء Windows Server والتوصل بيه</h1><p class="lead">السكشن ده شرح عملي بالصور: تشغيل Windows Server instance من الكونسول، وبعدها الـ key pair، وبعدها جلب الباسورد والتوصل بـ RDP.</p><div class="chips"><span class="chip"><span class="n">Windows</span>Server 2025</span><span class="chip"><span class="n">t3.micro</span>1 GiB</span><span class="chip"><span class="n">RDP</span>Administrator</span></div><div class="pbar" data-pagebar="section-4-2"><i></i></div><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">خلصت <span data-pagelabel>0%</span> من الصفحة دي</p></div>
+<section class="sec" id="p42-over"><div class="sec-head"><span class="sec-num">01</span><h2>الخطوات باختصار</h2></div>
+<ol>
+  <li><b>Launch an instance</b>: تختار الاسم والـ AMI ونوع الـ instance والـ key pair والشبكة والتخزين.</li>
+  <li><b>Launch</b>: الـ instance بيتشغل ويبقى <b>Running</b> والـ status check <b>3/3</b>.</li>
+  <li><b>Connect</b> ثم تاب <b>RDP</b>: تنزّل الـ RDP shortcut وتفتحه بالعميل.</li>
+  <li><b>Get Windows password</b>: ترفع الـ <b>.pem</b> وتفك التشفير وتاخد الباسورد.</li>
+  <li><b>RDP</b>: تدخل بـ <b>Administrator</b> والباسورد.</li>
+</ol>
+<div class="key" data-label="الفرق عن السكشن اللي قبله"><p>في Part 1 عرفت إن PEM للينكس وPPK لـ PuTTY. هنا الـ PEM بيستخدم في حاجة تانية: <b>فك تشفير باسورد الأدمن</b> بتاع ويندوز.</p></div>
+<div class="sec-foot"><button class="mark" data-mark="section-4-2#p42-over" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="p42-launch"><div class="sec-head"><span class="sec-num">02</span><h2>الاسم والـ AMI</h2></div>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الخطوة</th><th>اللي اتعمل في الشرح</th></tr></thead><tbody><tr><th>المسار</th><td><span class="en">EC2</span> > <span class="en">Instances</span> > <b><span class="en">Launch an instance</span></b></td></tr><tr><th><span class="en">Name</span></th><td><b><span class="en">Windows Instance</span></b></td></tr><tr><th><span class="en">Application and OS Images</span></th><td><span class="en">Quick Start</span> > <b><span class="en">Windows</span></b> > <b><span class="en">Microsoft Windows Server</span> 2025 <span class="en">Base</span></b> (64-<span class="en">bit x86</span>، <span class="en">root device type ebs</span>، <span class="en">username</span> <b><span class="en">Administrator</span></b>)</td></tr><tr><th><span class="en">Instance type</span></th><td><b><span class="en">t3.micro</span></b> (<span class="en">family t3</span> · 2 <span class="en">vCPU</span> · 1 <span class="en">GiB Memory</span>)</td></tr><tr><th>الـ <span class="en">Summary</span></th><td>1 <span class="en">instance</span> · <span class="en">t3.micro</span> · <span class="en">security group</span> جديدة · <b>1 <span class="en">volume</span> 30 <span class="en">GiB</span></b></td></tr></tbody></table></div><p class="tbl-cap">من صور السلايد</p>
+<div class="sec-foot"><button class="mark" data-mark="section-4-2#p42-launch" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="p42-key"><div class="sec-head"><span class="sec-num">03</span><h2>الـ Key Pair</h2></div>
+<ul>
+  <li>في خانة <b>Key pair (login)</b> بتختار أو تعمل key pair جديد.</li>
+  <li>في الشرح اتعمل واحد اسمه <b>Windows_Server_Key_Pair</b>.</li>
+  <li>نوع المفتاح <b>RSA</b>، والـ <b>ED25519</b> ظاهر إنه <b>Not supported for Windows instances</b>.</li>
+  <li>شكل الملف: <b>.pem</b> (For use with OpenSSH) أو <b>.ppk</b> (For use with PuTTY)، واتحفظ <b>.pem</b>.</li>
+</ul>
+<div class="warn" data-label="تحذير الكونسول"><p>لما يطلب منك تحفظ الـ private key، احفظه في مكان آمن، لأنك هتحتاجه بعدين للتوصل بالـ instance.</p></div>
+<div class="sec-foot"><button class="mark" data-mark="section-4-2#p42-key" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="p42-net"><div class="sec-head"><span class="sec-num">04</span><h2>إعدادات الشبكة</h2></div>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الإعداد</th><th>القيمة في الشرح</th></tr></thead><tbody><tr><th><span class="en">Network</span></th><td><span class="en">VPC</span> افتراضية (<span class="en">vpc-04be1cd7b31cf2af3</span>)</td></tr><tr><th><span class="en">Subnet</span></th><td><span class="en">No preference</span> (<span class="en">default subnet in any availability zone</span>)</td></tr><tr><th><span class="en">Auto-assign public IP</span></th><td><b><span class="en">Enable</span></b></td></tr><tr><th><span class="en">Firewall</span> (<span class="en">security groups</span>)</th><td><b><span class="en">Create security group</span></b> باسم <span class="en">launch-wizard-3</span></td></tr><tr><th>القواعد</th><td><b><span class="en">Allow RDP traffic from Anywhere</span> 0.0.0.0/0</b>، والـ <span class="en">HTTPS</span> و<span class="en">HTTP</span> من غير علامة</td></tr></tbody></table></div><p class="tbl-cap">من صور السلايد</p>
+<div class="warn" data-label="تنبيه مهم"><p>قواعد بـ <b>0.0.0.0/0</b> بتسمح لكل عناوين IP، والأفضل تحدد عناوين معروفة بس.</p></div>
+<div class="sec-foot"><button class="mark" data-mark="section-4-2#p42-net" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="p42-storage"><div class="sec-head"><span class="sec-num">05</span><h2>إعدادات التخزين</h2></div>
+<ul>
+  <li>الـ <b>root volume</b>: <b>30 GiB</b> من نوع <b>gp3</b>، <b>3000 IOPS</b>، و<b>Not encrypted</b>.</li>
+  <li>في زرار <b>Add new volume</b> لو محتاج قرص إضافي.</li>
+  <li>في قسم <b>File systems</b>: <b>S3 Files</b> و<b>EFS</b> مكتوب عليهم <b>not supported on Windows instances</b>، والاختيار فضل <b>None</b> (وFSx موجود كخيار).</li>
+</ul>
+<p>ملاحظة السلايد: الـ AMI ممكن يكون فيها instance store volumes، لكن الـ instance مش هتقدر تستخدمها.</p>
+<div class="sec-foot"><button class="mark" data-mark="section-4-2#p42-storage" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="p42-result"><div class="sec-head"><span class="sec-num">06</span><h2>بعد الـ Launch</h2></div>
+<p>رسالة النجاح: <b>Successfully initiated launch of instance (i-00a0022660fc4af87)</b>، وبعدها صفحة الـ instance بتوريك:</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الخانة</th><th>القيمة</th></tr></thead><tbody><tr><th><span class="en">Name</span></th><td><span class="en">Windows Instance</span></td></tr><tr><th><span class="en">Instance state</span></th><td><b><span class="en">Running</span></b> · <span class="en">status check</span> <b>3/3 <span class="en">checks passed</span></b></td></tr><tr><th><span class="en">Instance type</span></th><td><span class="en">t3.micro</span></td></tr><tr><th><span class="en">Public IPv4 address</span></th><td><b>13.60.232.10</b></td></tr><tr><th><span class="en">Private IPv4 address</span></th><td><b>172.31.45.182</b></td></tr><tr><th><span class="en">Availability Zone</span></th><td><span class="en">eu-north-1b</span></td></tr><tr><th><span class="en">Public DNS</span></th><td><span class="en">ec2-13-60-232-10.eu-north-1.compute.amazonaws.com</span></td></tr></tbody></table></div><p class="tbl-cap">من صور السلايد</p>
+<div class="sec-foot"><button class="mark" data-mark="section-4-2#p42-result" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="p42-rdp"><div class="sec-head"><span class="sec-num">07</span><h2>التوصل: تاب الـ RDP</h2></div>
+<p>من الـ Instances تختار الـ instance وتضغط <b>Connect</b>، وبعدين تاب <b>RDP (Remote Desktop Protocol)</b>. الخطوات اللي السلايد بيعرضها:</p>
+<ol>
+  <li>افتح أو نزّل <b>remote desktop client</b>.</li>
+  <li>نزّل ملف <b>RDP shortcut file</b> (Windows Instance.rdp).</li>
+  <li>افتح الـ RDP client وشغّل ملف الـ shortcut.</li>
+  <li><b>Retrieve password</b>.</li>
+  <li>دخّل الـ username والـ password.</li>
+  <li><b>Connect</b>.</li>
+</ol>
+<p>بيانات الاتصال: <b>Public DNS</b> = ec2-13-60-232-10.eu-north-1.compute.amazonaws.com، والـ <b>Username</b> = Administrator، والباسورد من <b>Get Windows password</b>.</p>
+<div class="sec-foot"><button class="mark" data-mark="section-4-2#p42-rdp" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="p42-pass"><div class="sec-head"><span class="sec-num">08</span><h2>جلب باسورد الويندوز</h2></div>
+<ul>
+  <li>صفحة <b>Get Windows password</b> بتستخدم الـ private key عشان تجيب وتفك تشفير <b>initial Windows administrator password</b>.</li>
+  <li>بتضغط <b>Upload private key file</b> وتختار <b>Windows_Server_Key_Pair.pem</b>، أو تلصق محتواه في الخانة.</li>
+  <li>بعدين <b>Decrypt password</b>، فيظهر: Instance ID، و<b>Private IP address</b>، والـ <b>Username (Administrator)</b>، والـ <b>Password</b>.</li>
+  <li>تحذير: <b>Password change recommended</b>، ولو غيرت الباسورد <b>مش هتقدر تجيبه تاني بالأداة دي</b>.</li>
+</ul>
+<div class="key" data-label="الخلاصة العملية"><p>الـ <b>.pem</b> هو اللي بيفتح لك الباب: تحتفظ بيه، ومن غيره مش هتقدر تفك تشفير باسورد الأدمن.</p></div>
+<div class="sec-foot"><button class="mark" data-mark="section-4-2#p42-pass" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="p42-map"><div class="sec-head"><span class="sec-num">09</span><h2>خريطة السكشن</h2></div><div class="mm"><div class="mm-bar"><span class="mm-hint">اضغط على أي عقدة تفتحها</span><button class="btn mm-btn" data-mm="open">افتح الكل</button><button class="btn mm-btn" data-mm="close">اقفل الكل</button></div><div class="mm-root">Windows على EC2</div><div class="mm-tree"><details class="mm-node" open><summary>Launch</summary><div class="mm-kids"><span class="mm-leaf">Name · Windows Instance</span><span class="mm-leaf">AMI: Windows Server 2025 Base</span><span class="mm-leaf">t3.micro · 2 vCPU · 1 GiB</span></div></details><details class="mm-node"><summary>Key pair</summary><div class="mm-kids"><span class="mm-leaf">RSA · .pem</span><span class="mm-leaf">ED25519 not for Windows</span></div></details><details class="mm-node"><summary>الشبكة</summary><div class="mm-kids"><span class="mm-leaf">public IP enable</span><span class="mm-leaf">SG: RDP من 0.0.0.0/0</span></div></details><details class="mm-node"><summary>التخزين</summary><div class="mm-kids"><span class="mm-leaf">30 GiB gp3 · 3000 IOPS</span><span class="mm-leaf">S3 Files و EFS مش مدعومين</span></div></details><details class="mm-node"><summary>الاتصال</summary><div class="mm-kids"><span class="mm-leaf">Connect > RDP</span><span class="mm-leaf">RDP shortcut + Public DNS</span><span class="mm-leaf">Get Windows password بالـ .pem</span></div></details></div></div><div class="sec-foot"><button class="mark" data-mark="section-4-2#p42-map" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="p42-qa"><div class="sec-head"><span class="sec-num">10</span><h2>أسئلة السكشن بإجاباتها</h2></div><p>أسئلة على السكشن، بصيغة الإمتحان، وتحتها سطر عربي، والإجابة مع سببها من السلايد.</p>
+<div class="qhead"><h3>اختيار من متعدد</h3><span class="qscore">16 سؤال</span></div>
+<details class="qa-box"><summary><span class="qtag">MCQ 1</span><span class="qs"><span class="en-q">In the launch wizard, the instance in this demo is named:</span><span class="ar-q">الـ instance في الشرح اسمها إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A</span><span dir="ltr">Windows Instance</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Deploy_My_Windows</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">launch-wizard-3</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Windows_Server_Key_Pair</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>السلايد: خانة <b>Name</b> مكتوب فيها <b>Windows Instance</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 2</span><span class="qs"><span class="en-q">Which AMI is chosen in the demo?</span><span class="ar-q">أنهي AMI اتختارت في الشرح؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Amazon Linux</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Ubuntu</span></li><li class="opt right"><span class="ltr">C</span><span dir="ltr">Microsoft Windows Server 2025 Base</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Red Hat</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p>من <b>Quick Start</b> اتختار <b>Windows</b> ثم <b>Microsoft Windows Server 2025 Base</b> (64-bit x86، والـ username Administrator).</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 3</span><span class="qs"><span class="en-q">The instance type used in the demo is:</span><span class="ar-q">نوع الـ instance في الشرح إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A</span><span dir="ltr">t3.micro</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">m5.large</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">c5.xlarge</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">t2.nano</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p><b>t3.micro</b>: family t3، 2 vCPU، 1 GiB Memory.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 4</span><span class="qs"><span class="en-q">When you create a key pair for a Windows instance, which key type is NOT supported?</span><span class="ar-q">أنهي نوع مفتاح مش مدعوم لويندوز؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">RSA</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">ED25519</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Both are supported</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Neither</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: <b>ED25519 (Not supported for Windows instances)</b>، فالمختار كان <b>RSA</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 5</span><span class="qs"><span class="en-q">The key pair in the demo is named:</span><span class="ar-q">اسم الـ key pair إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A</span><span dir="ltr">Windows_Server_Key_Pair</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">WindowsKeyPair</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">launch-wizard-3</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Windows Instance</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p><b>Windows_Server_Key_Pair</b>، واتحفظ كملف <b>.pem</b> باسم <b>Windows_Server_Key_Pair.pem</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 6</span><span class="qs"><span class="en-q">Which private key file format is chosen in the demo?</span><span class="ar-q">شكل المفتاح المختار إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">.ppk</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">.pem</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">.pfx</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">.cer</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>.pem</b> (For use with OpenSSH)، والـ <b>.ppk</b> موجود كخيار لـ PuTTY.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 7</span><span class="qs"><span class="en-q">In Network settings, which traffic is allowed by the new security group?</span><span class="ar-q">الـ security group الجديدة سمحت بإيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">HTTPS only</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">RDP traffic from Anywhere (0.0.0.0/0)</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">HTTP only</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Nothing</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Allow RDP traffic from Anywhere 0.0.0.0/0</b>، والـ HTTPS وHTTP متسيبين من غير علامة.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 8</span><span class="qs"><span class="en-q">What warning does the console show about 0.0.0.0/0?</span><span class="ar-q">الكونسول بينبه على إيه في 0.0.0.0/0؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">It costs more</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Rules with source 0.0.0.0/0 allow all IP addresses, so restrict access to known IPs</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">It disables RDP</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">It changes the AMI</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: القواعد دي بتسمح <b>لكل عناوين IP</b>، والأفضل تحدد عناوين معروفة بس.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 9</span><span class="qs"><span class="en-q">The root volume configured in the demo is:</span><span class="ar-q">الـ root volume في الشرح؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A</span><span dir="ltr">30 GiB gp3</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">8 GiB gp2</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">100 GiB io1</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">500 GB sc1</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p><b>1x 30 GiB gp3</b>، 3000 IOPS، <b>Not encrypted</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 10</span><span class="qs"><span class="en-q">In Configure storage for a Windows instance, which file systems are shown as not supported?</span><span class="ar-q">أنهي file systems مش مدعومة على ويندوز؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">FSx only</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">S3 Files and EFS</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">EBS only</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">None</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: <b>S3 Files is not supported on Windows instances</b> و<b>EFS is not supported on Windows instances</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 11</span><span class="qs"><span class="en-q">After a successful launch, the demo instance ID is:</span><span class="ar-q">رقم الـ instance بعد التشغيل؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A</span><span dir="ltr">i-00a0022660fc4af87</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">sg-09615ba1c0093fee</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">vpc-04be1cd7b31cf2af3</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">subnet-0c1fc42b3f0638b7a</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>رسالة النجاح: <b>Successfully initiated launch of instance (i-00a0022660fc4af87)</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 12</span><span class="qs"><span class="en-q">The instance summary shows state:</span><span class="ar-q">حالة الـ instance في الـ summary؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Pending</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Running</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Stopped</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Terminated</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Running</b>، والـ status check <b>3/3 checks passed</b>، والـ public IPv4 <b>13.60.232.10</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 13</span><span class="qs"><span class="en-q">To connect to a Windows instance from the console, you use:</span><span class="ar-q">بتتوصل بويندوز من الكونسول إزاي؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">SSH in the browser</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">The RDP tab and an RDP client</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">The serial console only</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">FTP</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Connect</b> ثم تاب <b>RDP (Remote Desktop Protocol)</b>، لأن ويندوز بيتوصل بواجهة رسومية.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 14</span><span class="qs"><span class="en-q">The username used for the Windows RDP login is:</span><span class="ar-q">اسم المستخدم في الـ RDP إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">ec2-user</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">ubuntu</span></li><li class="opt right"><span class="ltr">C</span><span dir="ltr">Administrator</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">root</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p>السلايد: <b>Username: Administrator</b>، والـ password بيتجاب من <b>Get Windows password</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 15</span><span class="qs"><span class="en-q">To decrypt the Windows administrator password you need:</span><span class="ar-q">عشان تفك تشفير الباسورد محتاج إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">The instance ID</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">The private key file (.pem) of the key pair</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">The security group ID</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">The public DNS</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: <b>Upload private key file</b> (Windows_Server_Key_Pair.pem) وبعدين <b>Decrypt password</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 16</span><span class="qs"><span class="en-q">What does the console warn about after the password is shown?</span><span class="ar-q">الكونسول بينبه على إيه بعد ما الباسورد يظهر؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">The password expires in a day</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Changing the password means it can no longer be retrieved with this tool</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">The password is public</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">The key pair is deleted</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Password change recommended</b>: لو غيرت الباسورد، مش هتقدر تجيبه تاني بالأداة دي، فخليه حاجة تفتكرها.</p></div></details><div class="sec-foot"><button class="mark" data-mark="section-4-2#p42-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="p42-recap"><div class="sec-head"><span class="sec-num">11</span><h2>خلاصة سريعة</h2></div><div class="recap"><h4>اللي لازم تخرج بيه من السكشن</h4>
+<ul>
+  <li>الـ launch wizard: اسم، AMI ويندوز، نوع instance، key pair، شبكة، تخزين، وبعدين Launch.</li>
+  <li>مفتاح ويندوز لازم <b>RSA</b>، والـ ED25519 مش مدعوم، والملف <b>.pem</b> أو <b>.ppk</b>.</li>
+  <li>قاعدة <b>RDP</b> في الـ security group هي اللي بتسمح بالتوصل، و0.0.0.0/0 أوسع من اللازم.</li>
+  <li>التوصل: Connect > RDP > RDP shortcut > Get Windows password بالـ .pem > Administrator + الباسورد.</li>
+</ul>
+</div><details class="recall"><summary>1. ليه الـ EFS مش موجودة كخيار على ويندوز؟</summary><div class="ans">لأن EFS بتشتغل بـ NFS ومبتدعمش غير Linux EC2 instances، والسلايد بيقول EFS not supported on Windows instances.</div></details><details class="recall"><summary>2. إيه اللي يخليك مش قادر تدخل تاني؟</summary><div class="ans">لو غيرت باسورد الأدمن ومش فاكره، لأن الأداة مش هتقدر تجيبه تاني، فالمفتاح لازم يتحفظ صح.</div></details><div class="sec-foot"><button class="mark" data-mark="section-4-2#p42-recap" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+  </main>
+</div>
+
+<button class="totop" id="toTop" aria-label="لفوق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js?v=2cf39d63"></script>
+<script src="assets/interactive.js?v=564d79ca"></script>
+</body>
+</html>

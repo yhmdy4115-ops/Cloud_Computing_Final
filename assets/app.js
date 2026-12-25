@@ -311,9 +311,7 @@
     'المصدر:': 'Source:',
     'في الفولدر': 'in the folder',
     'ملف المراجعة': 'Revision file',
-    'المنهج': 'Curriculum',
-    'مراجعة الفاينل': 'Final revision',
-    'مراجعة الميدتيرم': 'Midterm revision'
+    'المنهج': 'Curriculum'
   };
 
   function dict() {

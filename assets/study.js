@@ -121,6 +121,58 @@
     });
   }
 
+
+  /* ---------- term clips: play in view, pause out of view ---------- */
+  function wireTerms() {
+    var io = null;
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          var box = en.target, v = box.querySelector('video');
+          if (!v) return;
+          if (en.isIntersecting) {
+            if (!box.dataset.audioOn) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+          } else { v.pause(); }
+        });
+      }, { threshold: 0.35 });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.termvid'), function (box) {
+      if (io) io.observe(box);
+      var btn = box.querySelector('.sound');
+      var v = box.querySelector('video');
+      var audio = null;
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var src = btn.getAttribute('data-audio');
+          if (!src) return;
+          if (!audio) {
+            audio = new Audio(src);
+            audio.addEventListener('ended', function () {
+              btn.setAttribute('aria-pressed', 'false');
+              btn.textContent = btn.getAttribute('data-label') || 'اسمع الشرح';
+              delete box.dataset.audioOn;
+              if (v) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+            });
+          }
+          if (!audio.paused) {
+            audio.pause();
+            btn.setAttribute('aria-pressed', 'false');
+            btn.textContent = btn.getAttribute('data-label') || 'اسمع الشرح';
+            delete box.dataset.audioOn;
+            if (v) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+            return;
+          }
+          box.dataset.audioOn = '1';
+          if (v) v.pause();
+          btn.setAttribute('aria-pressed', 'true');
+          btn.textContent = 'اقفل الصوت';
+          audio.currentTime = 0;
+          var pp = audio.play(); if (pp && pp.catch) pp.catch(function () {});
+        });
+      }
+    });
+  }
+
   /* ---------- home queue ---------- */
   function wireQueue() {
     var host = document.querySelector('[data-queue]');
@@ -164,6 +216,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('.qa-box'), function (b) { wireQa(b, page); });
     wireRetry(page);
     wireAsk(page);
+    wireTerms();
     wireQueue();
   });
 })();

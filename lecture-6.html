@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060a13">
+<title>محاضرة 6 · AWS SageMaker | مراجعة Cloud</title>
+<meta name="description" content="مراجعة Cloud Computing: شرح بالعامية، ملخصات من السلايدز، خرائط ذهنية، وأسئلة بإجاباتها.">
+<link rel="stylesheet" href="assets/style.css?v=7ed9d83b">
+<script>try{var d=document.documentElement;try{localStorage.removeItem('osfinal.v1.en');}catch(e){}var t=localStorage.getItem('osfinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('osfinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
+</head>
+<body data-page="lecture-6">
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="index.html">
+    <span class="logo">CC</span>
+    <span class="bt"><b>مراجعة Cloud</b><span>CLOUD COMPUTING</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn" id="sideBtn" aria-label="إخفاء القائمة" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-panel" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M15 4v16"/></svg></button>
+  <button class="icon-btn" id="searchBtn" aria-label="بحث في المحتوى"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الفاتح والغامق" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-moon" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11z"/></svg><svg viewBox="0 0 24 24" class="ic-sun" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.1 6.1 4.5 4.5M19.5 19.5l-1.6-1.6M17.9 6.1l1.6-1.6M4.5 19.5l1.6-1.6"/></svg></button>
+  <div class="prog-pill" title="نسبة اللي خلصته"><span class="ring"></span><span class="pv">0%</span></div>
+</header>
+
+<div class="search-wrap" id="searchWrap">
+  <div class="search-box">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="دوّر في محتوى الصفحات… (Belady، safe sequence، LRU)" autocomplete="off" spellcheck="false">
+      <span class="search-kbd">ESC</span>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="sr-foot">البحث بيدوّر جوه الشرح والجداول، مش في العناوين بس.</div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head"><span>MENU</span>
+      <button class="icon-btn" id="closeMenu" aria-label="إغلاق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="side-scroll"><div class="nav-group"><p class="gl">الصفحات</p>
+<a class="nav-link" href="index.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></span><span class="nm">الرئيسية</span></a>
+</div>
+<div class="nav-group"><p class="gl">المحاضرات</p>
+<a class="nav-link" href="lecture-1.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">1 · Computing Paradigms</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">2 · Cloud Architecture</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-3.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">3 · AWS Compute</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-4.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">4 · AWS Storage</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-5.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">5 · Web Service</span><span class="tag">MCQ</span></a>
+<a class="nav-link active" href="lecture-6.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">6 · AWS SageMaker</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-7.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">7 · AWS Bedrock</span><span class="tag">MCQ</span></a>
+</div>
+<div class="nav-group"><p class="gl">السكاشن</p>
+<a class="nav-link" href="section-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">س2 · EC2</span><span class="tag">سكشن</span></a>
+<a class="nav-link" href="section-4-1.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">س4 · PEM/PPK/RDP</span><span class="tag">سكشن</span></a>
+<a class="nav-link" href="section-4-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">س4 · Windows + RDP</span><span class="tag">سكشن</span></a>
+<a class="nav-link" href="storage-ebs-s3-efs.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">EBS/S3/EFS</span><span class="tag">سكشن</span></a>
+<a class="nav-link" href="efs.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">EFS</span><span class="tag">سكشن</span></a>
+<a class="nav-link" href="elb.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">ELB</span><span class="tag">سكشن</span></a>
+<a class="nav-link" href="placement-groups.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">Placement Groups</span><span class="tag">سكشن</span></a>
+</div>
+<div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
+<a href="#c6-what">المحاضرة دي بتتكلم عن إيه</a>
+<a href="#c6-def">إيه هو Amazon SageMaker</a>
+<a href="#c6-tools">أدوات SageMaker</a>
+<a href="#c6-process">عملية الـ Machine Learning</a>
+<a href="#c6-life">دورة حياة الـ ML في SageMaker</a>
+<a href="#c6-data">المرحلة 1: Generation of example data</a>
+<a href="#c6-build">الـ Builds: الكتابة والتجربة</a>
+<a href="#c6-train">المرحلة 2: Training</a>
+<a href="#c6-deploy">المرحلة 3: Deployment</a>
+<a href="#c6-validate">التحقق من الموديل</a>
+<a href="#c6-benefits">مزايا Amazon SageMaker</a>
+<a href="#c6-map">خريطة المحاضرة</a>
+<a href="#c6-qa">أسئلة المحاضرة بإجاباتها</a>
+<a href="#c6-recap">خلاصة سريعة</a>
+</nav></div></div>
+    <div class="side-foot"><b>المصدر:</b> سلايدز المحاضرات والسكاشن.</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <button class="side-handle" id="sideHandle" aria-label="إظهار القائمة"><svg viewBox="0 0 24 24" class="ic-panelopen" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/><path d="m14 9 3 3-3 3"/></svg><span>القائمة</span></button>
+
+  <main class="content">
+<div class="hero" id="top"><span class="eyebrow">CLOUD COMPUTING · LECTURE 6</span><h1>AWS SageMaker</h1><p class="lead">المحاضرة دي عن الـ machine learning في AWS: إيه هو SageMaker، أدواته زي Autopilot وData Wrangler، مراحل دورة حياة الـ ML، وإزاي تتحقق من الموديل.</p><div class="chips"><span class="chip"><span class="n">SageMaker</span>ML platform</span><span class="chip"><span class="n">Autopilot</span>rank by accuracy</span><span class="chip"><span class="n">Pipelines</span>automation</span><span class="chip"><span class="n">K-fold</span>validation</span></div><div class="pbar" data-pagebar="lecture-6"><i></i></div><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">خلصت <span data-pagelabel>0%</span> من الصفحة دي</p></div>
+<section class="sec" id="c6-what"><div class="sec-head"><span class="sec-num">01</span><h2>المحاضرة دي بتتكلم عن إيه</h2></div>
+<p>المحاضرة عن <b>AWS SageMaker</b>، منصة الـ machine learning في السحابة: بتعرّفه، وبتعدّد الخدمات اللي بيتعامل معاها، وبتشرح أدواته، وبعدها عملية الـ ML نفسها ومراحل دورة حياته، وأخيرًا طرق التحقق من الموديل ومزاياه.</p>
+<p>كل اللي في الصفحة دي من سلايدز المحاضرة، ومفيش مثال أو رقم مش موجود فيها.</p>
+<div class="sec-foot"><button class="mark" data-mark="lecture-6#c6-what" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c6-def"><div class="sec-head"><span class="sec-num">02</span><h2>إيه هو Amazon SageMaker</h2></div>
+<p><b>Amazon SageMaker</b> منصة machine learning سحابية بتساعد المستخدمين يعملوا ويصمموا ويدربوا ويظبطوا (tune) وينشروا موديلات ML في بيئة <b>production-ready hosted environment</b>.</p>
+<p>وبيدعم كذا خدمة من AWS:</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الخدمة</th><th>ذكرها في السلايد كـ</th></tr></thead><tbody><tr><th><span class="en">Amazon Redshift</span></th><td>خدمة مدعومة من <span class="en">SageMaker</span></td></tr><tr><th><span class="en">Amazon CloudWatch</span></th><td>خدمة مدعومة من <span class="en">SageMaker</span></td></tr><tr><th><span class="en">Amazon S3</span></th><td>خدمة مدعومة من <span class="en">SageMaker</span></td></tr><tr><th><span class="en">Amazon EC2</span></th><td>خدمة مدعومة من <span class="en">SageMaker</span></td></tr><tr><th><span class="en">Amazon EMR</span></th><td>خدمة مدعومة من <span class="en">SageMaker</span></td></tr></tbody></table></div><p class="tbl-cap">الخدمات الخمسة زي ما هي في السلايد</p>
+<div class="sec-foot"><button class="mark" data-mark="lecture-6#c6-def" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c6-tools"><div class="sec-head"><span class="sec-num">03</span><h2>أدوات SageMaker</h2></div>
+<ul>
+  <li><b>SageMaker offers a suite of ML tools</b>: المحاضرة بتقول إنه بيقدم مجموعة أدوات.</li>
+  <li><b>Autopilot</b>: بيدرب موديلات AI على datasets معينة، و<b>بيرتب كل algorithm بالـ accuracy</b>.</li>
+  <li><b>Data Wrangler</b>: <b>بيسرّع تحضير البيانات</b>.</li>
+  <li><b>APIs</b>: فيه كذا <b>application programming interface</b> بتخلي الـ data scientists والمطورين يعملوا حلول ML جاهزة للإنتاج.</li>
+</ul>
+<h3>سيناريوهين من السلايد</h3>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>Scenario</th><th>المطلوب</th><th>الأداة</th></tr></thead><tbody><tr><th><span class="en">A</span></th><td>شركة مالية عايزة نظام كشف احتيال في الكريدت كارد، بأداة تختبر 10 موديلات <span class="en">AI</span> أوتوماتيك وترتبهم بالدقة</td><td><b><span class="en">SageMaker Autopilot</span></b></td></tr><tr><th><span class="en">B</span></th><td>فريق <span class="en">data science</span> بيضيع وقت كتير في تنظيف <span class="en">missing values</span> وتظبيط التواريخ في <span class="en">dataset</span> خام 500<span class="en">GB</span> قبل التدريب</td><td><b><span class="en">SageMaker Data Wrangler</span></b></td></tr></tbody></table></div><p class="tbl-cap">السيناريوهين زي ما هما في السلايد</p>
+<div class="sec-foot"><button class="mark" data-mark="lecture-6#c6-tools" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c6-process"><div class="sec-head"><span class="sec-num">04</span><h2>عملية الـ Machine Learning</h2></div>
+<p>عملية الـ ML بتتقسم لتلات أجزاء: <b>decision process</b> و<b>error function</b> و<b>model optimization</b>.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الجزء</th><th>بيعمل إيه</th></tr></thead><tbody><tr><th><span class="en">Decision process</span></th><td>الخوارزميات هدفها الأساسي تعمل <b><span class="en">predictions</span> أو <span class="en">classifications</span></b>. باستخدام <span class="en">input data</span>، سواء <b><span class="en">labeled</span> أو <span class="en">unlabeled</span></b>، بتطلع تقديرات وتكتشف <span class="en">patterns</span> في البيانات</td></tr><tr><th><span class="en">Error function</span></th><td><b>بتقيّم دقة توقعات الموديل</b>: بمقارنة مخرجاته بأمثلة معروفة، بتساعد تقيّم الأداء وتحدد فين يحتاج تحسين</td></tr><tr><th><span class="en">Model optimization</span></th><td>لتحسين الدقة، الخوارزميات بتعدل <b><span class="en">weights</span></b> بشكل متكرر على أساس الفرق بين الأمثلة المعروفة وتقديرات الموديل، ودورة <b><span class="en">evaluate and optimize</span></b> بتكمل لحد ما توصل لحد دقة مرضي</td></tr></tbody></table></div><p class="tbl-cap">الأجزاء التلاتة زي ما هي في السلايد</p>
+<div class="key" data-label="مثال السلايد على الـ error function"><p>خوارزمية بتقارن سعر بيت متوقع <b>$400k</b> بسعر بيع حقيقي <b>$450k</b> عشان تحسب هامش الخطأ، وده مثال على <b>error function</b>.</p></div>
+<div class="sec-foot"><button class="mark" data-mark="lecture-6#c6-process" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c6-life"><div class="sec-head"><span class="sec-num">05</span><h2>دورة حياة الـ ML في SageMaker</h2></div>
+<p>الـ SageMaker بيبسّط دورة حياة الـ ML بأسلوب منظم على تلات مراحل أساسية: <b>generation of example data</b> ثم <b>training</b> ثم <b>deployment</b>.</p>
+<div class="mm"><div class="mm-bar"><span class="mm-hint">اضغط على أي عقدة تفتحها</span><button class="btn mm-btn" data-mm="open">افتح الكل</button><button class="btn mm-btn" data-mm="close">اقفل الكل</button></div><div class="mm-root">دورة الحياة</div><div class="mm-tree"><details class="mm-node" open><summary>1 · Generation of example data</summary><div class="mm-kids"><span class="mm-leaf">fetch · clean · prepare</span><span class="mm-leaf">Ground Truth للـ labeling</span><span class="mm-leaf">الرفع على S3</span></div></details><details class="mm-node"><summary>2 · Training</summary><div class="mm-kids"><span class="mm-leaf">fine-tune على datasets</span><span class="mm-leaf">Pipelines · hyperparameter tuning · Debugger</span></div></details><details class="mm-node"><summary>3 · Deployment</summary><div class="mm-kids"><span class="mm-leaf">إدارة وتوسيع الـ GPUs</span><span class="mm-leaf">multi-AZ · health checks · HTTPS</span><span class="mm-leaf">CloudWatch للمراقبة</span></div></details></div></div>
+<div class="sec-foot"><button class="mark" data-mark="lecture-6#c6-life" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c6-data"><div class="sec-head"><span class="sec-num">06</span><h2>المرحلة 1: Generation of example data</h2></div>
+<ul>
+  <li>عملية <b>fetching وcleaning وpreparing</b> لبيانات حقيقية من العالم قبل الـ preprocessing.</li>
+  <li>ساعات المطورين بيستخدموا <b>Amazon Ground Truth</b>، أو يعيدوا إنشاء <b>labeled synthetic image data</b> تكمّل البيانات، وبعدها البيانات تترفع على <b>Amazon S3</b> فتبقى متاحة لخدمات AWS.</li>
+  <li><b>SageMaker notebook instances</b> بتوفر بيئة قوية للمطورين يجهزوا ويعالجوا البيانات للتدريب، ومن خلال الوصول لبيانات S3 الـ SageMaker بيقدر يسرّع تطوير الموديل باستخدام <b>fully managed ML instances</b> للتدريب والـ inference ومعالجة datasets كبيرة جوه <b>EC2</b>.</li>
+  <li>بيدعم الكود التعاوني عبر تطبيق <b>Jupyter Notebook</b> المفتوح المصدر.</li>
+  <li>وبيدعم <b>custom algorithms</b> متعبأة كـ <b>Docker container images</b>.</li>
+</ul>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>Scenario</th><th>اللي بيحصل</th><th>المرحلة أو الدعم</th></tr></thead><tbody><tr><th>2</th><td>مهندس <span class="en">ML</span> بيستخدم <span class="en">Amazon Ground Truth</span> لتنسيق <span class="en">labeling</span> يدوي لـ 10,000 صورة أشعة خام</td><td><b><span class="en">Generation of example data</span></b></td></tr><tr><th>3</th><td>فريق بيحزم موديل رياضي مخصص مكتوب بإطار عمل نادر داخل <span class="en">image</span> عشان ينشره بسهولة في <span class="en">AWS</span></td><td><b><span class="en">Docker container images</span></b></td></tr></tbody></table></div><p class="tbl-cap">السيناريوهات زي ما هي في السلايد</p>
+<div class="sec-foot"><button class="mark" data-mark="lecture-6#c6-data" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c6-build"><div class="sec-head"><span class="sec-num">07</span><h2>الـ Builds: الكتابة والتجربة</h2></div>
+<ul>
+  <li>بيوفر <b>أكتر من 15</b> خوارزمية ML مشهورة للتدريب.</li>
+  <li>بيدي القدرة على اختيار <b>حجم السيرفر</b> المطلوب لـ notebook instance.</li>
+  <li>المستخدم يقدر يكتب كود لإنشاء <b>model training jobs</b> باستخدام الـ notebook instance.</li>
+  <li>تختار وتحسّن الخوارزمية المطلوبة زي <b>K-means</b> و<b>Linear regression</b> و<b>Logistic regression</b>.</li>
+  <li>الـ SageMaker بيساعد المطورين يخصصوا <b>ML instances</b> بواجهة <b>Jupyter notebook</b>.</li>
+</ul>
+<div class="sec-foot"><button class="mark" data-mark="lecture-6#c6-build" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c6-train"><div class="sec-head"><span class="sec-num">08</span><h2>المرحلة 2: Training</h2></div>
+<ul>
+  <li>في مرحلة التدريب المطورين بيستخدموا خوارزميات أو <b>pretrained base models</b> عشان يعملوا fine-tune للموديل على datasets معينة، ويحددوا أماكن البيانات في <b>Amazon S3 buckets</b>.</li>
+  <li>أدوات orchestration زي <b>SageMaker Pipelines</b> بتنظّم الـ workflow بأتمتة العملية كاملة: بناء وتدريب ونشر الموديل.</li>
+  <li><b>Hyperparameter tuning</b> بيتستخدم لتحسين <b>LLMs</b> لأداء أفضل في تطبيقات مختلفة.</li>
+  <li><b>Debugger</b> بيراقب metrics الشبكات العصبية ويدي insights لحظية عن أداء الموديل واستهلاك الموارد.</li>
+</ul>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>Scenario</th><th>اللي بيحصل</th><th>الأداة</th></tr></thead><tbody><tr><th>1</th><td>فريق عايز يعيد تدريب الموديل أوتوماتيك كل ما <span class="en">dataset</span> جديد يوصل <span class="en">S3</span>، وينشره فورًا بعد ما يخلص من غير أي كليك يدوي</td><td><b><span class="en">SageMaker Pipelines</span></b></td></tr><tr><th>2</th><td>عالم بيانات عايز يتابع <b><span class="en">loss metrics</span></b> و<b><span class="en">GPU memory utilization</span></b> لشبكة عصبية عميقة أثناء تعلمها</td><td><b><span class="en">SageMaker Debugger</span></b></td></tr></tbody></table></div><p class="tbl-cap">السيناريوهين زي ما هما في السلايد</p>
+<div class="sec-foot"><button class="mark" data-mark="lecture-6#c6-train" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c6-deploy"><div class="sec-head"><span class="sec-num">09</span><h2>المرحلة 3: Deployment</h2></div>
+<ul>
+  <li>الـ SageMaker بيدير ويوسّع الـ cloud infrastructure اللي تحته (<b>GPUs</b>) أوتوماتيك.</li>
+  <li>بينشر على أكتر من <b>availability zone</b> أو cluster من مراكز البيانات (معزولة، وقريبة بما يكفي إن الـ latency يبقى منخفض).</li>
+  <li><b>Health checks</b> و<b>secure HTTPS endpoints</b>.</li>
+  <li>المطورين يقدروا يستخدموا <b>Amazon CloudWatch metrics</b> لمراقبة أداء الإنتاج.</li>
+</ul>
+<div class="sec-foot"><button class="mark" data-mark="lecture-6#c6-deploy" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c6-validate"><div class="sec-head"><span class="sec-num">10</span><h2>التحقق من الموديل</h2></div>
+<p>السلايد بيعرض تلات طرق للتحقق من الموديل:</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الطريقة</th><th>بتشتغل إزاي</th></tr></thead><tbody><tr><th>1 · <span class="en">Online Testing with Live Data</span></th><td>بينشر أكتر من موديل على الـ <span class="en">endpoint</span> بتاع <span class="en">Amazon SageMaker</span>، وبيوجّه <b><span class="en">live traffic</span></b> للموديل عشان التحقق</td></tr><tr><th>2 · <span class="en">Validating Using a Holdout Set</span></th><td>جزء من البيانات بيتحفظ جانبًا واسمه <b><span class="en">holdout set</span></b>، وبعدها الموديل بيتدرب على البيانات الباقية ويعمّم على أساس اللي اتعلمه</td></tr><tr><th>3 · <span class="en">K-fold Validation</span></th><td>البيانات بتتقسم لجزئين: جزء <b><span class="en">k</span></b> بيانات تحقق لاختبار الموديل، وجزء <b><span class="en">k</span> − 1</b> للتدريب، وبعدها الموديلات بتقيّم المخرج النهائي على أساس البيانات</td></tr></tbody></table></div><p class="tbl-cap">الطرق التلاتة زي ما هي في السلايد</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>Scenario</th><th>اللي بيحصل</th><th>الطريقة</th></tr></thead><tbody><tr><th>1</th><td>فريق عايز يقسم الترافيك <b>90/10</b> بين موديل توصيات قديم وموديل جديد متدرب في الإنتاج، عشان يتأكد إن الجديد أحسن مع مستخدمين حقيقيين</td><td><b><span class="en">Online Testing with Live Data</span></b></td></tr><tr><th>2</th><td>قبل النشر، عالم بيانات بيقسم <span class="en">dataset</span>: <b>80%</b> لتعليم الخوارزمية و<b>20%</b> مخفية تمامًا لتقييم الدقة الحقيقية</td><td><b><span class="en">Holdout Set</span></b></td></tr></tbody></table></div><p class="tbl-cap">السيناريوهين زي ما هما في السلايد</p>
+<div class="sec-foot"><button class="mark" data-mark="lecture-6#c6-validate" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c6-benefits"><div class="sec-head"><span class="sec-num">11</span><h2>مزايا Amazon SageMaker</h2></div>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الميزة</th><th>التفصيل زي ما هو في السلايد</th></tr></thead><tbody><tr><th><span class="en">Integrated development environment</span></th><td><span class="en">IDE</span> شامل مع <span class="en">Jupyter Notebooks</span></td></tr><tr><th><span class="en">Model training and optimization</span></th><td><span class="en">TensorFlow</span> · <span class="en">PyTorch</span></td></tr><tr><th><span class="en">Data preparation and labeling</span></th><td><span class="en">Ground Truth</span></td></tr><tr><th><span class="en">Real-time and batch inference</span></th><td><span class="en">endpoints</span> (روابط <span class="en">URL</span> محددة)</td></tr><tr><th><span class="en">Serverless and cost-effective solutions</span></th><td><span class="en">AWS Lambda</span></td></tr><tr><th><span class="en">Monitoring and debugging</span></th><td><span class="en">CloudWatch</span></td></tr><tr><th><span class="en">Flexible pricing models</span></th><td>نماذج تسعير مرنة</td></tr></tbody></table></div><p class="tbl-cap">المزايا زي ما هي في السلايد</p>
+<div class="sec-foot"><button class="mark" data-mark="lecture-6#c6-benefits" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c6-map"><div class="sec-head"><span class="sec-num">12</span><h2>خريطة المحاضرة</h2></div><div class="mm"><div class="mm-bar"><span class="mm-hint">اضغط على أي عقدة تفتحها</span><button class="btn mm-btn" data-mm="open">افتح الكل</button><button class="btn mm-btn" data-mm="close">اقفل الكل</button></div><div class="mm-root">AWS SageMaker</div><div class="mm-tree"><details class="mm-node" open><summary>التعريف</summary><div class="mm-kids"><span class="mm-leaf">ML platform سحابية</span><span class="mm-leaf">create · design · train · tune · deploy</span><span class="mm-leaf">Redshift · CloudWatch · S3 · EC2 · EMR</span></div></details><details class="mm-node"><summary>الأدوات</summary><div class="mm-kids"><span class="mm-leaf">Autopilot · ترتيب بالدقة</span><span class="mm-leaf">Data Wrangler · تحضير البيانات</span><span class="mm-leaf">APIs</span></div></details><details class="mm-node"><summary>عملية الـ ML</summary><div class="mm-kids"><span class="mm-leaf">decision process</span><span class="mm-leaf">error function</span><span class="mm-leaf">model optimization</span></div></details><details class="mm-node"><summary>الدورة</summary><div class="mm-kids"><span class="mm-leaf">example data · Ground Truth · S3 · Docker</span><span class="mm-leaf">training · Pipelines · tuning · Debugger</span><span class="mm-leaf">deployment · GPUs · HTTPS · CloudWatch</span></div></details><details class="mm-node"><summary>التحقق</summary><div class="mm-kids"><span class="mm-leaf">Online testing</span><span class="mm-leaf">Holdout set</span><span class="mm-leaf">K-fold</span></div></details></div></div><div class="sec-foot"><button class="mark" data-mark="lecture-6#c6-map" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c6-qa"><div class="sec-head"><span class="sec-num">13</span><h2>أسئلة المحاضرة بإجاباتها</h2></div><p>أسئلة على المحاضرة، بصيغة الإمتحان، وتحتها سطر عربي، والإجابة مع سببها من السلايد.</p>
+<div class="qhead"><h3>اختيار من متعدد</h3><span class="qscore">22 سؤال</span></div>
+<details class="qa-box"><summary><span class="qtag">MCQ 1</span><span class="qs"><span class="en-q">Amazon SageMaker is:</span><span class="ar-q">الـ SageMaker إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">A database service</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">A cloud-based machine-learning platform to create, design, train, tune and deploy models</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">A storage service</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">A networking service</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: <b>cloud-based machine-learning platform</b> بتساعد المستخدمين يعملوا ويصمموا ويدربوا ويظبطوا وينشروا موديلات ML في بيئة <b>production-ready hosted environment</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 2</span><span class="qs"><span class="en-q">Which AWS services does SageMaker support according to the slides?</span><span class="ar-q">الـ SageMaker بيدعم أنهي خدمات AWS؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Only S3</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Redshift, CloudWatch, S3, EC2 and EMR</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Only EC2 and EMR</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">DynamoDB and Lambda only</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد بيعدّ: <b>Amazon Redshift · Amazon CloudWatch · Amazon S3 · Amazon EC2 · Amazon EMR</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 3</span><span class="qs"><span class="en-q">Which SageMaker tool trains AI models on specific datasets and ranks each algorithm by accuracy?</span><span class="ar-q">أنهي أداة بتدرب الموديلات وترتب الخوارزميات بالدقة؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Data Wrangler</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Autopilot</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Debugger</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Pipelines</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Autopilot</b>: بيدرب موديلات AI على datasets معينة و<b>بيرتب كل algorithm بالـ accuracy</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 4</span><span class="qs"><span class="en-q">Which tool speeds up data preparation?</span><span class="ar-q">أنهي أداة بتسرّع تحضير البيانات؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Autopilot</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Data Wrangler</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Ground Truth</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">CloudWatch</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Data Wrangler</b>: <b>speeds up data preparation</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 5</span><span class="qs"><span class="en-q">A financial company wants to test 10 AI models automatically and rank them by accuracy. This is a job for:</span><span class="ar-q">شركة عايزة تختبر 10 موديلات وترتبهم بالدقة. دي مهمة مين؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Data Wrangler</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Autopilot</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Debugger</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Ground Truth</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>سيناريو A في السلايد: <b>SageMaker Autopilot</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 6</span><span class="qs"><span class="en-q">A team spends too much time cleaning missing values and formatting dates in a raw 500GB dataset. This is a job for:</span><span class="ar-q">فريق بيضيع وقت في تنظيف قيم ناقصة وتواريخ في 500GB. دي مهمة مين؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Autopilot</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Data Wrangler</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Pipelines</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Debugger</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>سيناريو B في السلايد: <b>SageMaker Data Wrangler</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 7</span><span class="qs"><span class="en-q">The ML process can be broken into three parts:</span><span class="ar-q">عملية الـ ML بتتقسم لتلات أجزاء إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Collect, store, delete</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Decision process, error function and model optimization</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Train, test, ship</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Design, build, run</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: <b>decision process · error function · model optimization</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 8</span><span class="qs"><span class="en-q">The error function is used to:</span><span class="ar-q">الـ error function وظيفتها إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Clean the data</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Evaluate the accuracy of the model's predictions</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Deploy the model</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Store the dataset</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>بتقيّم دقة توقعات الموديل</b> بمقارنة المخرجات بأمثلة معروفة، وتساعد تحدد فين يحتاج تحسين.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 9</span><span class="qs"><span class="en-q">In model optimization, algorithms iteratively adjust their weights:</span><span class="ar-q">في الـ optimization الخوارزمية بتعدل الـ weights على أساس إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Randomly</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Based on discrepancies between known examples and model estimates</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Only once</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">After deployment</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>على فرق بين الأمثلة المعروفة وتقديرات الموديل</b>، والدورة دي بتكمل لحد ما توصل لدقة مرضية.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 10</span><span class="qs"><span class="en-q">SageMaker simplifies the ML lifecycle through three phases:</span><span class="ar-q">الـ SageMaker بيبسّط دورة حياة الـ ML في تلات مراحل إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A</span><span dir="ltr">Generation of example data, training and deployment</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Design, test, delete</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Ingest, archive, restore</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Build, buy, sell</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>السلايد: <b>generation of example data · training · deployment</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 11</span><span class="qs"><span class="en-q">In the generation of example data phase, where can the prepared data be uploaded to be accessible for AWS services?</span><span class="ar-q">البيانات بعد تحضيرها تترفع فين عشان الخدمات تستخدمها؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Amazon EMR</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Amazon S3</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Amazon Redshift</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Amazon CloudWatch</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: البيانات تترفع على <b>Amazon S3</b> فتبقى متاحة لخدمات AWS المختلفة.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 12</span><span class="qs"><span class="en-q">Which service is used to coordinate the manual labeling of raw images?</span><span class="ar-q">أنهي خدمة بتنسق التسمية اليدوية للصور؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A</span><span dir="ltr">Amazon Ground Truth</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Data Wrangler</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">SageMaker Debugger</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">SageMaker Pipelines</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>سيناريو 2: <b>Amazon Ground Truth</b> لتنسيق labeling يدوي لـ 10,000 صورة أشعة.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 13</span><span class="qs"><span class="en-q">SageMaker notebook instances support collaborative coding via:</span><span class="ar-q">الـ notebook instances بتدعم الكود المشترك إزاي؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Visual Studio only</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">The open source Jupyter Notebook application</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Google Colab</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">MATLAB</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: عن طريق تطبيق <b>Jupyter Notebook</b> المفتوح المصدر.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 14</span><span class="qs"><span class="en-q">SageMaker supports custom algorithms packaged as:</span><span class="ar-q">الخوارزميات المخصصة بتتعبأ في إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">ZIP files only</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Docker container images</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">PDF files</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">SQL scripts</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Docker container images</b>، وسيناريو 3 في السلايد بيوضح ده.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 15</span><span class="qs"><span class="en-q">How many widely used ML algorithms does SageMaker provide for training?</span><span class="ar-q">الـ SageMaker بيوفر كام خوارزمية للتدريب؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">5</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">10</span></li><li class="opt right"><span class="ltr">C</span><span dir="ltr">More than 15</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Exactly 50</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p>السلايد: <b>أكتر من 15</b> خوارزمية مشهورة، ومنهم <b>K-means · Linear regression · Logistic regression</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 16</span><span class="qs"><span class="en-q">Which tool automates the end-to-end process of building, training and deploying models?</span><span class="ar-q">أنهي أداة بتأتمت العملية من الأول للآخر؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A</span><span dir="ltr">SageMaker Pipelines</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Data Wrangler</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Ground Truth</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Autopilot</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p><b>SageMaker Pipelines</b>: orchestration بتحول workflow لأتمتة بناء وتدريب ونشر الموديل.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 17</span><span class="qs"><span class="en-q">Which tool monitors the metrics of neural networks and gives real-time insights into performance and resource usage?</span><span class="ar-q">أنهي أداة بتراقب مقاييس الشبكات العصبية؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A</span><span dir="ltr">Debugger</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Autopilot</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Pipelines</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Data Wrangler</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p><b>SageMaker Debugger</b>: بيراقب metrics الشبكات العصبية ويدي insights لحظية عن الأداء واستهلاك الموارد.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 18</span><span class="qs"><span class="en-q">In the deployment phase, SageMaker:</span><span class="ar-q">في مرحلة النشر الـ SageMaker بيعمل إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Stops the endpoints</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Autonomously manages and scales the underlying cloud infrastructure (GPUs)</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Removes health checks</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Deploys to one data center only</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>بيدير ويوسّع الـ infrastructure (GPUs) أوتوماتيك</b>، وبينشر على أكتر من AZ/cluster، وبيدي <b>health checks وsecure HTTPS endpoints</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 19</span><span class="qs"><span class="en-q">Which validation method splits the data into k and k-1 parts?</span><span class="ar-q">أنهي طريقة تحقق بتقسم البيانات لـ k و k-1؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Online testing with live data</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Holdout set</span></li><li class="opt right"><span class="ltr">C</span><span dir="ltr">K-fold validation</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Batch inference</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p><b>K-fold validation</b>: جزء <b>k</b> للتحقق وجزء <b>k-1</b> للتدريب.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 20</span><span class="qs"><span class="en-q">Splitting traffic 90/10 between an old model and a new one in production is:</span><span class="ar-q">تقسيم الترافيك 90/10 بين موديل قديم وجديد في الإنتاج ده إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Holdout set</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Online testing with live data</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">K-fold validation</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Hyperparameter tuning</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Online Testing with Live Data</b>: بينشر أكتر من موديل على الـ endpoint وبيوجّه ترافيك حقيقي للتحقق.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 21</span><span class="qs"><span class="en-q">Keeping 20% of the data strictly hidden to evaluate true accuracy is:</span><span class="ar-q">تخزين 20% من البيانات مخفية لتقييم الدقة الحقيقية ده إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">K-fold validation</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">A holdout set</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Online testing</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Data Wrangler</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Holdout set</b>: جزء من البيانات بيتحفظ جانبًا، والموديل بيتدرب على الباقي.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 22</span><span class="qs"><span class="en-q">Which is listed as a benefit of Amazon SageMaker?</span><span class="ar-q">أي واحدة من مزايا الـ SageMaker في السلايد؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Only batch inference</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Integrated development environment with Jupyter Notebooks</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">No monitoring</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Fixed pricing only</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد بيعد المزايا: <b>IDE متكامل (Jupyter Notebooks)</b>، تدريب وتحسين (TensorFlow · PyTorch)، Ground Truth، inference real-time وbatch، حلول serverless مع Lambda، مراقبة بـ CloudWatch، و<b>flexible pricing</b>.</p></div></details><div class="sec-foot"><button class="mark" data-mark="lecture-6#c6-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c6-recap"><div class="sec-head"><span class="sec-num">14</span><h2>خلاصة سريعة</h2></div><div class="recap"><h4>اللي لازم تخرج بيه من المحاضرة</h4>
+<ul>
+  <li>SageMaker منصة ML سحابية بتغطي الدورة كاملة من البيانات للـ deployment.</li>
+  <li>Autopilot بيدرب ويرتب الخوارزميات بالدقة، وData Wrangler بيسرّع تحضير البيانات.</li>
+  <li>عملية الـ ML: decision process وerror function وmodel optimization.</li>
+  <li>الدورة: example data ثم training ثم deployment، وفيها Pipelines وDebugger وhyperparameter tuning.</li>
+  <li>التحقق تلات طرق: online testing، holdout set، k-fold.</li>
+</ul>
+</div><details class="recall"><summary>1. إيه الفرق بين Autopilot وData Wrangler؟</summary><div class="ans">Autopilot بيدرب موديلات ويرتب الخوارزميات بالدقة، وData Wrangler بيسرّع تحضير البيانات وتنظيفها.</div></details><details class="recall"><summary>2. إمتى أستخدم Pipelines؟</summary><div class="ans">لما أحتاج أتمتة العملية كاملة: إعادة تدريب أوتوماتيك لما بيانات جديدة توصل S3، ونشر بعد التدريب من غير تدخل يدوي.</div></details><details class="recall"><summary>3. إيه فايدة Debugger؟</summary><div class="ans">بيراقب metrics الشبكة العصبية أثناء التدريب، زي الـ loss واستهلاك الـ GPU memory.</div></details><div class="sec-foot"><button class="mark" data-mark="lecture-6#c6-recap" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+  </main>
+</div>
+
+<button class="totop" id="toTop" aria-label="لفوق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js?v=2cf39d63"></script>
+<script src="assets/interactive.js?v=564d79ca"></script>
+</body>
+</html>

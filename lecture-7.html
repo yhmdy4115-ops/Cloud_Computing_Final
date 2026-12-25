@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060a13">
+<title>محاضرة 7 · AWS Bedrock | مراجعة Cloud</title>
+<meta name="description" content="مراجعة Cloud Computing: شرح بالعامية، ملخصات من السلايدز، خرائط ذهنية، وأسئلة بإجاباتها.">
+<link rel="stylesheet" href="assets/style.css?v=7ed9d83b">
+<script>try{var d=document.documentElement;try{localStorage.removeItem('osfinal.v1.en');}catch(e){}var t=localStorage.getItem('osfinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('osfinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
+</head>
+<body data-page="lecture-7">
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="index.html">
+    <span class="logo">CC</span>
+    <span class="bt"><b>مراجعة Cloud</b><span>CLOUD COMPUTING</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn" id="sideBtn" aria-label="إخفاء القائمة" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-panel" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M15 4v16"/></svg></button>
+  <button class="icon-btn" id="searchBtn" aria-label="بحث في المحتوى"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الفاتح والغامق" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-moon" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11z"/></svg><svg viewBox="0 0 24 24" class="ic-sun" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.1 6.1 4.5 4.5M19.5 19.5l-1.6-1.6M17.9 6.1l1.6-1.6M4.5 19.5l1.6-1.6"/></svg></button>
+  <div class="prog-pill" title="نسبة اللي خلصته"><span class="ring"></span><span class="pv">0%</span></div>
+</header>
+
+<div class="search-wrap" id="searchWrap">
+  <div class="search-box">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="دوّر في محتوى الصفحات… (Belady، safe sequence، LRU)" autocomplete="off" spellcheck="false">
+      <span class="search-kbd">ESC</span>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="sr-foot">البحث بيدوّر جوه الشرح والجداول، مش في العناوين بس.</div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head"><span>MENU</span>
+      <button class="icon-btn" id="closeMenu" aria-label="إغلاق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="side-scroll"><div class="nav-group"><p class="gl">الصفحات</p>
+<a class="nav-link" href="index.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></span><span class="nm">الرئيسية</span></a>
+</div>
+<div class="nav-group"><p class="gl">المحاضرات</p>
+<a class="nav-link" href="lecture-1.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">1 · Computing Paradigms</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">2 · Cloud Architecture</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-3.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">3 · AWS Compute</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-4.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">4 · AWS Storage</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-5.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">5 · Web Service</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-6.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">6 · AWS SageMaker</span><span class="tag">MCQ</span></a>
+<a class="nav-link active" href="lecture-7.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">7 · AWS Bedrock</span><span class="tag">MCQ</span></a>
+</div>
+<div class="nav-group"><p class="gl">السكاشن</p>
+<a class="nav-link" href="section-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">س2 · EC2</span><span class="tag">سكشن</span></a>
+<a class="nav-link" href="section-4-1.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">س4 · PEM/PPK/RDP</span><span class="tag">سكشن</span></a>
+<a class="nav-link" href="section-4-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">س4 · Windows + RDP</span><span class="tag">سكشن</span></a>
+<a class="nav-link" href="storage-ebs-s3-efs.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">EBS/S3/EFS</span><span class="tag">سكشن</span></a>
+<a class="nav-link" href="efs.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">EFS</span><span class="tag">سكشن</span></a>
+<a class="nav-link" href="elb.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">ELB</span><span class="tag">سكشن</span></a>
+<a class="nav-link" href="placement-groups.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">Placement Groups</span><span class="tag">سكشن</span></a>
+</div>
+<div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
+<a href="#c7-what">المحاضرة دي بتتكلم عن إيه</a>
+<a href="#c7-gen">Discriminative مقابل Generative</a>
+<a href="#c7-examples">أمثلة الـ Generative Models</a>
+<a href="#c7-embed">الـ Transformer: التضمين والمكان</a>
+<a href="#c7-attn">الـ Self-Attention خطوة بخطوة</a>
+<a href="#c7-heads">Multi-Head Attention والصورة الكبيرة</a>
+<a href="#c7-llm">الـ Large Language Models</a>
+<a href="#c7-bedrock">إيه هو Amazon Bedrock</a>
+<a href="#c7-how">إزاي Bedrock بيشتغل</a>
+<a href="#c7-feat">مزايا Bedrock</a>
+<a href="#c7-apps">تطبيقات Bedrock</a>
+<a href="#c7-agents">Agents و Guardrails</a>
+<a href="#c7-map">خريطة المحاضرة</a>
+<a href="#c7-qa">أسئلة المحاضرة بإجاباتها</a>
+<a href="#c7-recap">خلاصة سريعة</a>
+</nav></div></div>
+    <div class="side-foot"><b>المصدر:</b> سلايدز المحاضرات والسكاشن.</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <button class="side-handle" id="sideHandle" aria-label="إظهار القائمة"><svg viewBox="0 0 24 24" class="ic-panelopen" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/><path d="m14 9 3 3-3 3"/></svg><span>القائمة</span></button>
+
+  <main class="content">
+<div class="hero" id="top"><span class="eyebrow">CLOUD COMPUTING · LECTURE 7</span><h1>AWS Bedrock</h1><p class="lead">المحاضرة دي عن الـ LLMs في AWS: الفرق بين discriminative وgenerative، إزاي الـ transformer بيشتغل، وبعدها Amazon Bedrock وقدراته وGuardrails.</p><div class="chips"><span class="chip"><span class="n">Bedrock</span>FMs</span><span class="chip"><span class="n">Transformer</span>attention</span><span class="chip"><span class="n">RAG</span>customize</span><span class="chip"><span class="n">Guardrails</span>safety</span></div><div class="pbar" data-pagebar="lecture-7"><i></i></div><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">خلصت <span data-pagelabel>0%</span> من الصفحة دي</p></div>
+<section class="sec" id="c7-what"><div class="sec-head"><span class="sec-num">01</span><h2>المحاضرة دي بتتكلم عن إيه</h2></div>
+<p>المحاضرة بتبدأ من الأساس: إيه الفرق بين <b>discriminative</b> و<b>generative</b> models، وإيه أمثلة الـ generative models، وبعدها بتشرح <b>الـ transformer</b> خطوة بخطوة والـ self-attention، وتخلص على <b>Amazon Bedrock</b>: إيه هو، بيشتغل إزاي، مزاياه، تطبيقاته، والـ Agents والـ Guardrails.</p>
+<p>كل اللي هنا من سلايدز المحاضرة، ومفيش مثال أو رقم مش موجود فيها.</p>
+<div class="sec-foot"><button class="mark" data-mark="lecture-7#c7-what" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c7-gen"><div class="sec-head"><span class="sec-num">02</span><h2>Discriminative مقابل Generative</h2></div>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>Discriminative models</th><th>Generative models</th></tr></thead><tbody><tr><th>بتتعلم <b>الحدود بين الكلاسات</b> المختلفة</th><td>بتتعلم <b>إزاي البيانات نفسها بتتعمل</b></td></tr><tr><th>سؤالها: <b><span class="en">Given this input</span>, <span class="en">what class does it belong to</span>?</b></th><td>سؤالها: <b><span class="en">How can I create new data points that look like the data I've seen</span>?</b></td></tr><tr><th>مثال: موديل بيفرّق بين صور القطط والكلاب</th><td>مثال: موديل <span class="en">generative</span> اتدرب على صور قطط، فيقدر يطلع صور قطط جديدة واقعية</td></tr></tbody></table></div><p class="tbl-cap">المقارنة زي ما هي في السلايد</p>
+<div class="sec-foot"><button class="mark" data-mark="lecture-7#c7-gen" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c7-examples"><div class="sec-head"><span class="sec-num">03</span><h2>أمثلة الـ Generative Models</h2></div>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>النوع</th><th>بيشتغل إزاي</th></tr></thead><tbody><tr><th><span class="en">Generative Adversarial Networks</span> (<span class="en">GANs</span>)</th><td>شبكتين عصبيتين: <b><span class="en">generator</span></b> و<b><span class="en">discriminator</span></b>، بيتنافسوا عشان يولّدوا بيانات واقعية</td></tr><tr><th><span class="en">Variational Autoencoders</span> (<span class="en">VAEs</span>)</th><td>بتتعلم <b><span class="en">probabilistic latent space representation</span></b> للبيانات، وبتسمح بتوليد عينات جديدة بالـ <span class="en">sampling</span> من الـ <span class="en">latent space</span></td></tr><tr><th><span class="en">Autoregressive Models</span></th><td>بتتوقع <b>النقطة الجاية</b> على أساس اللي قبلها</td></tr><tr><th><span class="en">Large Language Models</span> (<span class="en">LLMs</span>) زي <span class="en">GPT</span></th><td>لتوليد النص: بتتوقع <b>الكلمة الجاية</b> على أساس الكلمات اللي قبلها</td></tr></tbody></table></div><p class="tbl-cap">الأمثلة زي ما هي في السلايد</p>
+<div class="sec-foot"><button class="mark" data-mark="lecture-7#c7-examples" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c7-embed"><div class="sec-head"><span class="sec-num">04</span><h2>الـ Transformer: التضمين والمكان</h2></div>
+<p><b>Step 1: Input Embedding</b>: كل كلمة بتتحول لـ vector أرقام.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الكلمة</th><th>الـ embedding</th></tr></thead><tbody><tr><th><span class="en">The</span></th><td>[0.2, 0.5, ...]</td></tr><tr><th><span class="en">cat</span></th><td>[0.8, 0.1, ...]</td></tr><tr><th><span class="en">sat</span></th><td>[0.3, 0.9, ...]</td></tr></tbody></table></div><p class="tbl-cap">مثال السلايد</p>
+<p><b>Step 2: Positional Encoding</b>: بنضيف positional vector لكل embedding عشان الموديل يعرف <b>مكان الكلمة</b> في الجملة.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الكلمة والموقع</th><th>الحساب</th></tr></thead><tbody><tr><th><span class="en">The</span> (<span class="en">position</span> 1)</th><td>[0.2, 0.5, ...] + [0.1, 0.1, ...] = [0.3, 0.6, ...]</td></tr><tr><th><span class="en">cat</span> (<span class="en">position</span> 2)</th><td>[0.8, 0.1, ...] + [0.2, 0.2, ...] = [1.0, 0.3, ...]</td></tr><tr><th><span class="en">sat</span> (<span class="en">position</span> 3)</th><td>[0.3, 0.9, ...] + [0.3, 0.3, ...] = [0.6, 1.2, ...]</td></tr></tbody></table></div><p class="tbl-cap">الأرقام زي ما هي في السلايد</p>
+<div class="sec-foot"><button class="mark" data-mark="lecture-7#c7-embed" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c7-attn"><div class="sec-head"><span class="sec-num">05</span><h2>الـ Self-Attention خطوة بخطوة</h2></div>
+<p><b>Step 3: Self-Attention</b>: لكل كلمة بنشوف مقدار ارتباطها بكل كلمة تانية في الجملة. السلايد بيركز على كلمة <b>cat</b>:</p>
+<ul>
+  <li><b>Query, Key, Value</b>: الـ embedding بتاع الكلمة بيتحول لـ تلات vectors: <b>Q</b> و<b>K</b> و<b>V</b>.</li>
+  <li><b>Attention Scores</b>: بنحسب الـ score بين <b>Query</b> الكلمة و<b>Keys</b> كل الكلمات، والـ score الأعلى معناه ارتباط أكبر: <b>Query(cat) · Key(The)</b> و<b>Query(cat) · Key(cat)</b> و<b>Query(cat) · Key(sat)</b>.</li>
+  <li><b>Softmax</b>: الـ scores بتتطبع بـ softmax فتبقى <b>weights بين 0 و1</b> تمثل مقدار الاهتمام بكل كلمة (مثال السلايد: <b>[0.1, 0.7, 0.2]</b>).</li>
+  <li><b>Weighted Sum</b>: بنضرب <b>Value</b> كل كلمة في الـ weight بتاعها ونجمعهم، فيطلع <b>context-aware representation</b> للكلمة.</li>
+</ul>
+<p>والعملية دي بتتكرر لكل كلمة في الجملة (<b>The</b> و<b>sat</b> كمان).</p>
+<div class="key" data-label="الصيغة اللي في السلايد"><p><b>Attention(Q, K, V) = softmax( Q Kᵀ / √d_k ) V</b>، وكل token بيبقى <b>content-based weighted average</b> لكل الـ value vectors، والتشابه بين الـ query بتاعه وكل key هو اللي بيحدد الـ weights.</p></div>
+<div class="sec-foot"><button class="mark" data-mark="lecture-7#c7-attn" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c7-heads"><div class="sec-head"><span class="sec-num">06</span><h2>Multi-Head Attention والصورة الكبيرة</h2></div>
+<p><b>Step 4: Multi-Head Attention</b>: بدل ما نعمل self-attention مرة واحدة، بنعملها <b>كذا مرة بالتوازي</b> بمجموعات مختلفة من مصفوفات Q وK وV، فالموديل يتعلم أنواع علاقات مختلفة (<b>grammatical</b> و<b>semantic</b>)، وبعدها <b>Concatenate &amp; Linear Transform</b>.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>المكوّن</th><th>دوره في الصورة الكبيرة</th></tr></thead><tbody><tr><th><span class="en">Encoder</span></th><td><b><span class="en">N identical layers</span></b> بتقرأ المدخل كله <b>بالتوازي</b> وتنتج <b><span class="en">memory</span></b></td></tr><tr><th><span class="en">Decoder</span></th><td><b><span class="en">masked self-attention</span></b> على الـ <span class="en">tokens</span> المولّدة، بعدها <b><span class="en">cross-attention</span></b> على الـ <span class="en">memory</span></td></tr><tr><th><span class="en">Output</span></th><td><b><span class="en">linear layer</span> + <span class="en">softmax</span></b> بتدي احتمالات الـ <span class="en">next token</span></td></tr><tr><th>اللي جواه</th><td><b><span class="en">Only attention</span>, <span class="en">feed-forward layers</span>, <span class="en">residuals and normalisation. No recurrence</span>, <span class="en">no convolution.</span></b></td></tr></tbody></table></div><p class="tbl-cap">من السلايد</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>Vector</th><th>سؤاله</th><th>بيتعمل إزاي</th></tr></thead><tbody><tr><th><span class="en">Query</span> (<span class="en">q</span> = <span class="en">xW</span>^<span class="en">Q</span>)</th><td><span class="en">What am I looking for</span>?</td><td>بيتعمل لكل <span class="en">token</span></td></tr><tr><th><span class="en">Key</span> (<span class="en">k</span> = <span class="en">xW</span>^<span class="en">K</span>)</th><td><span class="en">What do I offer</span>?</td><td>بيتقارن بكل <span class="en">query</span></td></tr><tr><th><span class="en">Value</span> (<span class="en">v</span> = <span class="en">xW</span>^<span class="en">V</span>)</th><td><span class="en">What do I give if selected</span>?</td><td>بيتخلط بـ <span class="en">attention weights</span></td></tr></tbody></table></div><p class="tbl-cap">جدول <span class="en">Q</span> و<span class="en">K</span> و<span class="en">V</span> زي ما هو في السلايد</p>
+<div class="sec-foot"><button class="mark" data-mark="lecture-7#c7-heads" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c7-llm"><div class="sec-head"><span class="sec-num">07</span><h2>الـ Large Language Models</h2></div>
+<ul>
+  <li><b>LLMs</b> موديلات deep learning <b>ضخمة جدًا</b>، اتدربت مسبقًا (<b>pre-trained</b>) على <b>كميات ضخمة من البيانات</b>.</li>
+  <li>الـ <b>transformer</b> اللي تحتها مجموعة شبكات عصبية فيها <b>encoder</b> و<b>decoder</b> بقدرات <b>self-attention</b>.</li>
+  <li>الـ encoder والـ decoder بيستخرجوا المعنى من تسلسل النص، ويفهموا العلاقات بين الكلمات والجمل فيه.</li>
+</ul>
+<div class="sec-foot"><button class="mark" data-mark="lecture-7#c7-llm" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c7-bedrock"><div class="sec-head"><span class="sec-num">08</span><h2>إيه هو Amazon Bedrock</h2></div>
+<p><b>Amazon Bedrock</b> خدمة <b>fully managed</b> بتقدم اختيار من <b>foundation models (FMs)</b> عالية الأداء من شركات AI رائدة، عن طريق <b>single API</b>:</p>
+<ul>
+  <li>شركات الموديلات في السلايد: <b>Anthropic · Cohere · DeepSeek · Luma · Meta · Mistral AI · Stability AI</b>، ومعاهم موديلات أمازون نفسها زي <b>Titan/Nova</b>.</li>
+  <li>مجموعة واسعة من القدرات اللي محتاجها لبناء تطبيقات generative AI بـ <b>security</b> و<b>privacy</b> و<b>responsible AI</b>.</li>
+  <li>تقدر تجرب وتقيّم أفضل الـ FMs لحالتك بسهولة.</li>
+  <li>وتخصصها <b>بشكل خاص</b> ببياناتك بتقنيات زي <b>fine-tuning</b> و<b>Retrieval Augmented Generation (RAG)</b>، وتبني <b>agents</b> تنفذ مهام.</li>
+  <li>ولأنها <b>serverless</b>، مش بتدير أي infrastructure، وتدمج وتنشر قدرات generative AI بأمان بالخدمات اللي تعرفها.</li>
+</ul>
+<div class="sec-foot"><button class="mark" data-mark="lecture-7#c7-bedrock" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c7-how"><div class="sec-head"><span class="sec-num">09</span><h2>إزاي Bedrock بيشتغل</h2></div>
+<ul>
+  <li>Bedrock <b>منافس لـ OpenAI ChatGPT وDall-E 2</b>، وبيتقارن كمان بـ <b>Amazon SageMaker</b>: SageMaker لبناء وتدريب موديلات ML معقدة، و<b>Bedrock أكثر تركيزًا على بناء تطبيقات generative AI</b>.</li>
+  <li>بيدي المطورين وصول لمجموعة واسعة من الـ foundation models من شركات AI ناشئة زي <b>Anthropic · Cohere · Stability AI</b>، عبر <b>serverless API</b>.</li>
+  <li>AWS أصدرت <b>Agents for Amazon Bedrock</b> لتحديد وأتمتة <b>مهام معقدة</b> للموديل من غير ما المطور يكتب الكود يدويًا.</li>
+  <li>وغير موديلات الشركات التانية، أمازون بتوفر موديلات <b>Titan</b> بتاعتها: <b>Titan Text</b> لتوليد النص، و<b>Titan Embeddings</b> لتحويل المدخلات النصية لتمثيلات رقمية.</li>
+</ul>
+<div class="sec-foot"><button class="mark" data-mark="lecture-7#c7-how" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c7-feat"><div class="sec-head"><span class="sec-num">10</span><h2>مزايا Bedrock</h2></div>
+<h3>Scalability and flexibility</h3>
+<p>تطبيقات الـ generative AI عادةً طلبها <b>غير متوقع</b>: شات بوت ممكن يرد على مئات المستخدمين في وقت الذروة وعدد قليل بالليل. وBedrock بيحل ده بـ:</p>
+<ul>
+  <li><b>Automatic scaling</b>: الموديلات بتتظبط أوتوماتيك للـ workload spikes من غير تدخل يدوي.</li>
+  <li><b>Parallel workloads</b>: تشغل أكتر من موديل في نفس الوقت لحالات استخدام مختلفة جوه تطبيق واحد.</li>
+  <li><b>Global availability</b>: بشبكة AWS العالمية تنشر تطبيقاتك أقرب للمستخدمين، فتقل الـ latency وتتحسن التجربة.</li>
+</ul>
+<h3>Integration with the AWS ecosystem</h3>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الخدمة</th><th>بتدعم إيه</th></tr></thead><tbody><tr><th><span class="en">Amazon SageMaker</span></th><td>بيسمح بعمل <b><span class="en">fine-tuning</span></b> للـ <span class="en">foundation models</span> حسب المتطلبات</td></tr><tr><th><span class="en">AWS Lambda</span></th><td>تطبيقات <b><span class="en">event-driven</span></b>، زي تشغيل موديل على بيانات جديدة أو مراجعة نتائج الـ <span class="en">inference</span></td></tr><tr><th><span class="en">Amazon CloudWatch</span></th><td>مراقبة و<span class="en">logging</span> لتحليل أداء الموديل وجمع ملاحظات المستخدمين</td></tr><tr><th><span class="en">Amazon S3</span></th><td>تخزين الـ <span class="en">datasets</span>، وبيسمح بتتبع الأداء وتحليل التكلفة</td></tr></tbody></table></div><p class="tbl-cap">التكاملات زي ما هي في السلايد</p>
+<div class="sec-foot"><button class="mark" data-mark="lecture-7#c7-feat" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c7-apps"><div class="sec-head"><span class="sec-num">11</span><h2>تطبيقات Bedrock</h2></div>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>التطبيق</th><th>التفصيل</th></tr></thead><tbody><tr><th><span class="en">Text generation</span></th><td>توليد نص مكتوب أصلي بأشكال مختلفة: قصص قصيرة، <span class="en">blog posts</span>، مقالات أخبار، ومنشورات سوشيال ميديا</td></tr><tr><th><span class="en">Conversational AI</span></th><td>شات بوتس ومساعدين افتراضيين مبنيين على <span class="en">foundation models</span> عندها وصول لبيانات خاصة بمالك التطبيق أو مزود البرمجيات</td></tr><tr><th><span class="en">Text summarization</span></th><td>تلخيص نص من غير ما المستخدم يقرأ مستندات طويلة</td></tr><tr><th><span class="en">Image generation</span></th><td>الـ <span class="en">API</span> بتاع <span class="en">Bedrock</span> بيتعامل مع أنواع <span class="en">foundation models</span> مختلفة، فيقدر ياخد طلب أو <span class="en">prompt</span> لصورة معينة ويولّدها</td></tr></tbody></table></div><p class="tbl-cap">التطبيقات زي ما هي في السلايد</p>
+<div class="sec-foot"><button class="mark" data-mark="lecture-7#c7-apps" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c7-agents"><div class="sec-head"><span class="sec-num">12</span><h2>Agents و Guardrails</h2></div>
+<h3>Agents for Amazon Bedrock</h3>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>القدرة</th><th>التفصيل</th></tr></thead><tbody><tr><th><span class="en">Prompt creation</span></th><td>بيعمل <span class="en">prompt</span> من تعليمات المطور (<span class="en">persona</span> وقواعد الـ <span class="en">agent</span>)، و<b><span class="en">API schemas</span></b> (وصف الأدوات اللي الـ <span class="en">agent</span> يقدر يستخدمها)، و<b><span class="en">knowledge base descriptions</span></b> (بيانات الشركة اللي يقدر يدور فيها)</td></tr><tr><th><span class="en">Retrieval augmented generation</span></th><td>بيتصل بأمان بمصادر بيانات شركتك، ويحول البيانات لتمثيلات رقمية، ويضيف المعلومات الصح للطلب عشان يولّد الرد</td></tr><tr><th><span class="en">Orchestrate and execute multistep tasks</span></th><td>تنظيم وتنفيذ مهام متعددة الخطوات</td></tr><tr><th><span class="en">Prompt engineering</span></th><td>هندسة الـ <span class="en">prompt</span></td></tr></tbody></table></div><p class="tbl-cap">من السلايد</p>
+<h3>Guardrails for Amazon Bedrock</h3>
+<ul>
+  <li>بتوفر مستوى ثابت من <b>AI safety</b> في كل تطبيقاتك.</li>
+  <li>بتمنع <b>مواضيع غير مرغوبة</b> في تطبيقات الـ generative AI.</li>
+  <li>بتفلتر <b>المحتوى الضار</b> حسب سياسات <b>responsible AI</b>.</li>
+  <li>بتعمل <b>redact PII</b> لحماية خصوصية المستخدم: تفاصيل حساسة زي <b>الأسماء · أرقام التليفون · الإيميلات · أرقام الكروت</b>.</li>
+</ul>
+<div class="sec-foot"><button class="mark" data-mark="lecture-7#c7-agents" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c7-map"><div class="sec-head"><span class="sec-num">13</span><h2>خريطة المحاضرة</h2></div><div class="mm"><div class="mm-bar"><span class="mm-hint">اضغط على أي عقدة تفتحها</span><button class="btn mm-btn" data-mm="open">افتح الكل</button><button class="btn mm-btn" data-mm="close">اقفل الكل</button></div><div class="mm-root">AWS Bedrock</div><div class="mm-tree"><details class="mm-node" open><summary>Generative models</summary><div class="mm-kids"><span class="mm-leaf">discriminative · حدود الكلاسات</span><span class="mm-leaf">GANs · VAEs · autoregressive</span><span class="mm-leaf">LLMs زي GPT</span></div></details><details class="mm-node"><summary>Transformer</summary><div class="mm-kids"><span class="mm-leaf">embedding + positional</span><span class="mm-leaf">self-attention · Q · K · V</span><span class="mm-leaf">softmax · weighted sum</span><span class="mm-leaf">multi-head · encoder/decoder</span></div></details><details class="mm-node"><summary>Bedrock</summary><div class="mm-kids"><span class="mm-leaf">FMs عبر single API</span><span class="mm-leaf">serverless · fine-tuning · RAG</span><span class="mm-leaf">Titan · Agents</span></div></details><details class="mm-node"><summary>المزايا</summary><div class="mm-kids"><span class="mm-leaf">auto scaling · parallel · global</span><span class="mm-leaf">SageMaker · Lambda · CloudWatch · S3</span></div></details><details class="mm-node"><summary>الأمان</summary><div class="mm-kids"><span class="mm-leaf">Guardrails · block topics · filter harm</span><span class="mm-leaf">redact PII</span></div></details></div></div><div class="sec-foot"><button class="mark" data-mark="lecture-7#c7-map" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c7-qa"><div class="sec-head"><span class="sec-num">14</span><h2>أسئلة المحاضرة بإجاباتها</h2></div><p>أسئلة على المحاضرة، بصيغة الإمتحان، وتحتها سطر عربي، والإجابة مع سببها من السلايد.</p>
+<div class="qhead"><h3>اختيار من متعدد</h3><span class="qscore">26 سؤال</span></div>
+<details class="qa-box"><summary><span class="qtag">MCQ 1</span><span class="qs"><span class="en-q">Discriminative models:</span><span class="ar-q">الـ discriminative models بتتعلم إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Learn how the data itself is created</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Learn the boundary between different classes</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Generate new images</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Predict the next word</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: بتتعلم <b>الحدود بين الكلاسات</b>، وسؤالها: <b>Given this input, what class does it belong to?</b></p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 2</span><span class="qs"><span class="en-q">A model that distinguishes between pictures of cats and dogs is:</span><span class="ar-q">موديل بيفرّق بين صور القطط والكلاب ده إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Generative</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Discriminative</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Autoregressive</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">A GAN</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>مثال السلايد على <b>discriminative model</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 3</span><span class="qs"><span class="en-q">Generative models answer which question?</span><span class="ar-q">الـ generative models سؤالها إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Given this input, what class is it?</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">How can I create new data points that look like the data I've seen?</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">How fast is the model?</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Which GPU is used?</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>How can I create new data points that look like the data I've seen?</b>، لأنها بتتعلم إزاي البيانات نفسها بتتعمل.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 4</span><span class="qs"><span class="en-q">A GAN consists of:</span><span class="ar-q">الـ GAN مكوّنة من إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Two encoders</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Two neural networks, a generator and a discriminator, that compete with each other</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">One decoder only</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">A database and a model</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Generator وdiscriminator</b>، شبكتين عصبيتين بيتنافسوا عشان يولّدوا بيانات واقعية.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 5</span><span class="qs"><span class="en-q">VAEs learn:</span><span class="ar-q">الـ VAE بتتعلم إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">The class boundary</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">A probabilistic latent space representation of the data</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">The next word only</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">The GPU layout</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>probabilistic latent space representation</b>، وبتولّد عينات جديدة بالـ sampling من الـ latent space.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 6</span><span class="qs"><span class="en-q">Autoregressive models:</span><span class="ar-q">الـ autoregressive models بتعمل إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A</span><span dir="ltr">Predict the next data point based on the previous ones</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Compress images</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Rank algorithms</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Store vectors</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>بتتوقع <b>النقطة الجاية على أساس اللي قبلها</b>، ومثالها <b>LLMs زي GPT</b> اللي بيتوقع الكلمة الجاية.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 7</span><span class="qs"><span class="en-q">In the transformer, positional encoding is used to:</span><span class="ar-q">الـ positional encoding بيعمل إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Translate the sentence</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Add a positional vector to each embedding to tell the model the position of the word</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Reduce the model size</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Encrypt the input</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>بيضيف <b>positional vector</b> لكل embedding عشان الموديل يعرف <b>مكان الكلمة</b> في الجملة.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 8</span><span class="qs"><span class="en-q">In self-attention, each word's embedding is transformed into:</span><span class="ar-q">في الـ self-attention الـ embedding بيتحول لإيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Two vectors</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Three vectors: Query, Key and Value</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">One scalar</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">A matrix of classes</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Query (Q) · Key (K) · Value (V)</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 9</span><span class="qs"><span class="en-q">Attention scores are calculated between:</span><span class="ar-q">الـ attention scores بتتحسب بين إيه وإيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A</span><span dir="ltr">The Query of a word and the Keys of all words</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Two Value vectors</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">The encoder and the decoder</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">The input and the output</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>بين <b>Query الكلمة</b> و<b>Keys كل الكلمات</b>، وكل ما الـ score أعلى كل ما الارتباط أقوى.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 10</span><span class="qs"><span class="en-q">What is the role of softmax in self-attention?</span><span class="ar-q">دور الـ softmax إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A</span><span dir="ltr">It normalizes the scores into weights between 0 and 1</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">It multiplies the values</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">It embeds the words</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">It trains the model</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>بيحوّل الـ scores لـ <b>weights بين 0 و1</b> تمثل مقدار الاهتمام اللي كل كلمة تاخده.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 11</span><span class="qs"><span class="en-q">The contextual embedding of a word is computed by:</span><span class="ar-q">الـ contextual embedding بيتحسب إزاي؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Adding the queries</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Multiplying each word's Value vector by its weight and summing them up</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Dividing by d_k only</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Taking the maximum score</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>بضرب <b>Value</b> كل كلمة في <b>weight</b> بتاعها وجمعهم، فيطلع تمثيل واعي بالسياق.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 12</span><span class="qs"><span class="en-q">Multi-head attention means:</span><span class="ar-q">الـ multi-head attention معناها إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Doing self-attention once</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Doing self-attention multiple times in parallel with different Q, K, V matrices</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Removing the encoder</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Using one head only</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>بتعمل self-attention كذا مرة بالتوازي</b> بمصفوفات Q وK وV مختلفة، عشان تتعلم أنواع علاقات مختلفة زي النحوية والدلالية.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 13</span><span class="qs"><span class="en-q">In the big picture of the transformer, the encoder:</span><span class="ar-q">الـ encoder بيعمل إيه في الصورة الكبيرة؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Generates tokens one by one</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Reads the whole input in parallel and produces a memory</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Only does softmax</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Stores the dataset</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>N identical layers</b> بتقرأ المدخل كله <b>بالتوازي</b> وتنتج <b>memory</b>، والـ decoder بيعمل masked self-attention ثم cross-attention للـ memory.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 14</span><span class="qs"><span class="en-q">The transformer contains:</span><span class="ar-q">الـ transformer فيه إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Recurrence and convolution</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Only attention, feed-forward layers, residuals and normalisation</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Only convolution</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Only embeddings</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: <b>Only attention, feed-forward layers, residuals and normalisation. No recurrence, no convolution.</b></p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 15</span><span class="qs"><span class="en-q">In the attention formula, the Key vector represents:</span><span class="ar-q">الـ Key بيمثل إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">What am I looking for?</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">What do I offer?</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">What do I give if selected?</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">How long is the sentence?</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Key = What do I offer?</b> وبيتقارن بكل query، والـ Query = what am I looking for، والـ Value = what do I give if selected.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 16</span><span class="qs"><span class="en-q">LLMs are:</span><span class="ar-q">الـ LLMs إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Small models trained on little data</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Very large deep learning models pre-trained on vast amounts of data</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Rule-based chatbots</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Database engines</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Very large deep learning models</b> اتدربت مسبقًا على <b>كميات ضخمة من البيانات</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 17</span><span class="qs"><span class="en-q">Amazon Bedrock is:</span><span class="ar-q">الـ Amazon Bedrock إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">A database service</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">A fully managed service that offers a choice of high-performing foundation models through a single API</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">A virtual machine type</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">A storage class</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>fully managed service</b> بتوفر اختيار من <b>foundation models</b> عالية الأداء من شركات رائدة <b>عبر API واحد</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 18</span><span class="qs"><span class="en-q">Which companies' foundation models are named in the Bedrock slide?</span><span class="ar-q">أنهي شركات اتدكرت في سلايد Bedrock؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Only Amazon</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Anthropic, Cohere, DeepSeek, Luma, Meta, Mistral AI, Stability AI and Amazon's own models</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Google and Microsoft only</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">OpenAI only</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Anthropic · Cohere · DeepSeek · Luma · Meta · Mistral AI · Stability AI</b>، ومعاهم موديلات أمازون زي <b>Titan/Nova</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 19</span><span class="qs"><span class="en-q">Amazon Bedrock is serverless, which means:</span><span class="ar-q">كون Bedrock serverless معناه إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">You manage the GPUs</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">You don't have to manage any infrastructure</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">It runs on-premises</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">It needs a cluster</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>مش محتاج تدير أي infrastructure</b>، وتقدر تدمج وتنشر قدرات generative AI بأمان بالخدمات اللي تعرفها.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 20</span><span class="qs"><span class="en-q">Compared with SageMaker, Bedrock is more focused on:</span><span class="ar-q">بالمقارنة بـ SageMaker، Bedrock مركز على إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Building and training complex ML models</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Building generative AI apps</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Storing datasets</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Networking</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: SageMaker لبناء وتدريب موديلات ML معقدة، و<b>Bedrock أكثر تركيزًا على بناء تطبيقات generative AI</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 21</span><span class="qs"><span class="en-q">Agents for Amazon Bedrock were released to:</span><span class="ar-q">الـ Agents اتعملت لإيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Replace S3</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Designate and automate complex tasks for a model without the developer writing the code manually</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Train the model from scratch</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Store embeddings</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>لتحديد وأتمتة <b>مهام معقدة</b> للموديل من غير ما المطور يكتب الكود بنفسه.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 22</span><span class="qs"><span class="en-q">Amazon Titan models include:</span><span class="ar-q">موديلات Titan فيها إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A</span><span dir="ltr">Titan Text and Titan Embeddings</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Titan Vision and Titan Audio</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Titan SQL</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Titan Cache</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p><b>Titan Text</b> لتوليد النص، و<b>Titan Embeddings</b> لتحويل المدخلات النصية لتمثيلات رقمية.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 23</span><span class="qs"><span class="en-q">Bedrock handles unpredictable demand through:</span><span class="ar-q">Bedrock بيتعامل مع الطلب غير المتوقع إزاي؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Manual scaling</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Built-in scalability: automatic scaling, parallel workloads and global availability</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Fixed capacity</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Batch only</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Automatic scaling</b> · <b>parallel workloads</b> · <b>global availability</b>، فبيتعامل مع الـ spikes من غير تدخل يدوي.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 24</span><span class="qs"><span class="en-q">Which AWS service integration enables fine-tuning of foundation models?</span><span class="ar-q">أنهي خدمة بتدعم fine-tuning للموديلات؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A</span><span dir="ltr">Amazon SageMaker</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">AWS Lambda</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Amazon CloudWatch</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Amazon S3</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p><b>Amazon SageMaker</b>، وLambda للتطبيقات event-driven، وCloudWatch للمراقبة واللوجز، وS3 لتخزين الـ datasets.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 25</span><span class="qs"><span class="en-q">Guardrails for Amazon Bedrock is used to:</span><span class="ar-q">الـ Guardrails بتعمل إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Increase model size</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Block undesirable topics, filter harmful content and redact PII</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Speed up training</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Store the model</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>بتوفر مستوى ثابت من <b>AI safety</b>: منع مواضيع غير مرغوبة، فلترة محتوى ضار حسب سياسات responsible AI، و<b>redact PII</b> زي الأسماء والتليفونات والإيميلات وأرقام الكروت.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 26</span><span class="qs"><span class="en-q">Which is an application developers can make with Amazon Bedrock?</span><span class="ar-q">المطورين يعملوا إيه بـ Bedrock؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Only text summarization</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Text generation, conversational AI, text summarization and image generation</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Only chatbots</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Only speech-to-text</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد بيعد: <b>text generation · conversational AI · text summarization · image generation</b>.</p></div></details><div class="sec-foot"><button class="mark" data-mark="lecture-7#c7-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c7-recap"><div class="sec-head"><span class="sec-num">15</span><h2>خلاصة سريعة</h2></div><div class="recap"><h4>اللي لازم تخرج بيه من المحاضرة</h4>
+<ul>
+  <li>Discriminative بيفرّق بين الكلاسات، وgenerative بيتعلم إزاي البيانات بتتعمل ويولّد جديد.</li>
+  <li>Transformer: embedding ثم positional ثم self-attention بـ Q وK وV وsoftmax ثم multi-head.</li>
+  <li>Bedrock خدمة fully managed بتوفر foundation models عبر API واحد، وserverless.</li>
+  <li>بتتكامل مع SageMaker وLambda وCloudWatch وS3، وفيها Agents وGuardrails.</li>
+  <li>Guardrails بتمنع مواضيع غير مرغوبة وتفلتر المحتوى الضار وتشيل الـ PII.</li>
+</ul>
+</div><details class="recall"><summary>1. إيه الفرق بين Query وKey؟</summary><div class="ans">الـ Query بيقول إيه اللي الكلمة بتدور عليه، والـ Key بتقول إيه اللي الكلمة بتقدمه، والـ score بينهم هو اللي بيحدد وزن كل كلمة.</div></details><details class="recall"><summary>2. ليه multi-head مش head واحدة؟</summary><div class="ans">لأن كل head بتتعلم نوع علاقة مختلف (نحوية أو دلالية)، وبنجمعهم بعد كده بـ concatenate وlinear transform.</div></details><details class="recall"><summary>3. إيه فايدة Guardrails؟</summary><div class="ans">بتوفر AI safety ثابت: منع مواضيع، فلترة محتوى ضار، وredact للـ PII زي الأسماء والتليفونات والإيميلات وأرقام الكروت.</div></details><div class="sec-foot"><button class="mark" data-mark="lecture-7#c7-recap" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+  </main>
+</div>
+
+<button class="totop" id="toTop" aria-label="لفوق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js?v=2cf39d63"></script>
+<script src="assets/interactive.js?v=564d79ca"></script>
+</body>
+</html>

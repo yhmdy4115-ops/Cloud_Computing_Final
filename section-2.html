@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060a13">
+<title>سكشن 2 · EC2 | مراجعة Cloud</title>
+<meta name="description" content="مراجعة Cloud Computing: شرح بالعامية، ملخصات من السلايدز، خرائط ذهنية، وأسئلة بإجاباتها.">
+<link rel="stylesheet" href="assets/style.css?v=7ed9d83b">
+<script>try{var d=document.documentElement;try{localStorage.removeItem('osfinal.v1.en');}catch(e){}var t=localStorage.getItem('osfinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('osfinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
+</head>
+<body data-page="section-2">
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="index.html">
+    <span class="logo">CC</span>
+    <span class="bt"><b>مراجعة Cloud</b><span>CLOUD COMPUTING</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn" id="sideBtn" aria-label="إخفاء القائمة" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-panel" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M15 4v16"/></svg></button>
+  <button class="icon-btn" id="searchBtn" aria-label="بحث في المحتوى"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الفاتح والغامق" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-moon" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11z"/></svg><svg viewBox="0 0 24 24" class="ic-sun" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.1 6.1 4.5 4.5M19.5 19.5l-1.6-1.6M17.9 6.1l1.6-1.6M4.5 19.5l1.6-1.6"/></svg></button>
+  <div class="prog-pill" title="نسبة اللي خلصته"><span class="ring"></span><span class="pv">0%</span></div>
+</header>
+
+<div class="search-wrap" id="searchWrap">
+  <div class="search-box">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="دوّر في محتوى الصفحات… (Belady، safe sequence، LRU)" autocomplete="off" spellcheck="false">
+      <span class="search-kbd">ESC</span>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="sr-foot">البحث بيدوّر جوه الشرح والجداول، مش في العناوين بس.</div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head"><span>MENU</span>
+      <button class="icon-btn" id="closeMenu" aria-label="إغلاق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="side-scroll"><div class="nav-group"><p class="gl">الصفحات</p>
+<a class="nav-link" href="index.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></span><span class="nm">الرئيسية</span></a>
+</div>
+<div class="nav-group"><p class="gl">المحاضرات</p>
+<a class="nav-link" href="lecture-1.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">1 · Computing Paradigms</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">2 · Cloud Architecture</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-3.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">3 · AWS Compute</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-4.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">4 · AWS Storage</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-5.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">5 · Web Service</span><span class="tag">MCQ</span></a>
+</div>
+<div class="nav-group"><p class="gl">السكاشن</p>
+<a class="nav-link active" href="section-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">س2 · EC2</span><span class="tag">سكشن</span></a>
+<a class="nav-link" href="section-4-1.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">س4 · PEM/PPK/RDP</span><span class="tag">سكشن</span></a>
+<a class="nav-link" href="elb.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">ELB</span><span class="tag">سكشن</span></a>
+<a class="nav-link" href="placement-groups.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">Placement Groups</span><span class="tag">سكشن</span></a>
+</div>
+<div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
+<a href="#p2-def">إيه هي الـ EC2</a>
+<a href="#p2-chars">خصائص الـ EC2</a>
+<a href="#p2-families">عائلات الـ EC2</a>
+<a href="#p2-buy">خيارات شراء الـ instance</a>
+<a href="#p2-life">دورة حياة الـ instance والحساب</a>
+<a href="#p2-map">خريطة السكشن</a>
+<a href="#p2-qa">أسئلة السكشن بإجاباتها</a>
+<a href="#p2-recap">خلاصة سريعة</a>
+</nav></div></div>
+    <div class="side-foot"><b>المصدر:</b> سلايدز المحاضرات والسكاشن.</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <button class="side-handle" id="sideHandle" aria-label="إظهار القائمة"><svg viewBox="0 0 24 24" class="ic-panelopen" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/><path d="m14 9 3 3-3 3"/></svg><span>القائمة</span></button>
+
+  <main class="content">
+<div class="hero" id="top"><span class="eyebrow">CLOUD COMPUTING · SECTION 2</span><h1>EC2</h1><p class="lead">السكشن ده عن الـ EC2: معنى الاسم، خصائصه، عائلات الـ instances، خيارات الشراء، ودورة حياة الـ instance بالحساب.</p><div class="chips"><span class="chip"><span class="n">EC2</span>IaaS</span><span class="chip"><span class="n">Families</span>5</span><span class="chip"><span class="n">Purchasing</span>7</span><span class="chip"><span class="n">Lifecycle</span>6</span></div><div class="pbar" data-pagebar="section-2"><i></i></div><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">خلصت <span data-pagelabel>0%</span> من الصفحة دي</p></div>
+<section class="sec" id="p2-def"><div class="sec-head"><span class="sec-num">01</span><h2>إيه هي الـ EC2</h2></div>
+<p><b>EC2 = Elastic Compute Cloud</b>. الاسم نفسه بيشرح الخدمة:</p>
+<ul>
+  <li><b>Compute</b>: الموارد الحسابية (السيرفر) اللي بتتقدم لك.</li>
+  <li><b>Cloud</b>: السيرفرات دي مستضافة على السحابة، مش عندك.</li>
+  <li><b>Elastic</b>: تقدر تزوّد أو تقلل كمية الخدمة أوتوماتيك حسب الـ demand على التطبيق.</li>
+</ul>
+<p>في AWS الـ virtual server أو الـ VM اسمه <b>EC2 instance</b>، والخدمة دي ضمن نموذج <b>IaaS</b>.</p>
+<div class="key" data-label="اللي السلايد بيقوله حرفيًا"><p>Compute refers to the compute, server, or resources that are being presented. Elastic refers to the ability to increase or decrease the amount of service required by an application automatically according to the current demands.</p></div>
+<div class="sec-foot"><button class="mark" data-mark="section-2#p2-def" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="p2-chars"><div class="sec-head"><span class="sec-num">02</span><h2>خصائص الـ EC2</h2></div>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الخاصية</th><th>معناها</th></tr></thead><tbody><tr><th><span class="en">Pay as you go</span></th><td>بتدفع على اللي بتستخدمه بس، من غير شراء هاردوير</td></tr><tr><th><span class="en">Broad selection of the H.W</span></th><td>اختيار واسع في الـ <span class="en">CPU</span> · <span class="en">Memory</span> · <span class="en">Storage</span> · <span class="en">GPU</span></td></tr><tr><th><span class="en">OSs</span></th><td><span class="en">Windows</span> و <span class="en">Linux</span></td></tr><tr><th><span class="en">Global Hosting</span></th><td>تقدر تشغلها في <span class="en">regions</span> مختلفة في العالم</td></tr></tbody></table></div><p class="tbl-cap">الخصائص زي ما هي في السلايد</p>
+<p>الفكرة العملية: زي ما بتأجر VM، أنت بتختار <b>CPU · RAM · OS · Storage</b> على مقاس شغلك.</p>
+<div class="sec-foot"><button class="mark" data-mark="section-2#p2-chars" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="p2-families"><div class="sec-head"><span class="sec-num">03</span><h2>عائلات الـ EC2</h2></div>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>Category</th><th>Purpose</th><th>Ideal Use Cases</th><th>Example Families</th></tr></thead><tbody><tr><th><span class="en">General Purpose</span></th><td>توازن بين <span class="en">CPU</span> و<span class="en">memory</span> و<span class="en">networking</span></td><td><span class="en">Web servers</span> · <span class="en">dev environments</span> · <span class="en">small to medium databases</span></td><td><span class="en">T3</span> · <span class="en">T4g</span> · <span class="en">M5</span> · <span class="en">M6g</span></td></tr><tr><th><span class="en">Compute Optimized</span></th><td>قوة معالجة عالية</td><td><span class="en">Batch processing</span> · <span class="en">media transcoding</span> · <span class="en">HPC</span></td><td><span class="en">C5</span> · <span class="en">C6g</span></td></tr><tr><th><span class="en">Memory Optimized</span></th><td>أداء سريع للمعالجة الكبيرة في الـ <span class="en">memory</span></td><td><span class="en">High-performance databases</span> · <span class="en">in-memory caches</span></td><td><span class="en">R5</span> · <span class="en">R6g</span> · <span class="en">X1</span> · <span class="en">X1e</span></td></tr><tr><th><span class="en">Storage Optimized</span></th><td>قراءة وكتابة عالية ومتسلسلة على بيانات كبيرة</td><td><span class="en">OLTP</span> · <span class="en">relational</span>/<span class="en">NoSQL databases</span> · <span class="en">data warehousing</span></td><td><span class="en">I3</span> · <span class="en">D2</span> · <span class="en">H1</span></td></tr><tr><th><span class="en">Accelerated Computing</span></th><td><span class="en">Hardware acceleration</span></td><td><span class="en">Machine learning</span> · <span class="en">complex calculations</span> · <span class="en">graphics</span></td><td><span class="en">P3</span> · <span class="en">P4</span> · <span class="en">G4</span> · <span class="en">F1</span></td></tr></tbody></table></div><p class="tbl-cap">الجدول زي ما هو في السلايد</p>
+<div class="sec-foot"><button class="mark" data-mark="section-2#p2-families" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="p2-buy"><div class="sec-head"><span class="sec-num">04</span><h2>خيارات شراء الـ instance</h2></div>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الخيار</th><th>تفاصيله</th></tr></thead><tbody><tr><th><span class="en">On-Demand</span></th><td>بتدفع بالثانية على الـ <span class="en">instances</span> اللي بتشغلها</td></tr><tr><th><span class="en">Savings Plans</span></th><td>بتقلل التكلفة بالالتزام بمقدار استخدام ثابت (<span class="en">USD per hour</span>) لمدة سنة أو 3 سنين</td></tr><tr><th><span class="en">Reserved Instances</span></th><td>التزام بإعداد <span class="en">instance</span> ثابت، بما فيه النوع والـ <span class="en">Region</span>، لمدة سنة أو 3 سنين</td></tr><tr><th><span class="en">Spot Instances</span></th><td>بتطلب <span class="en">instances</span> مش مستخدمة، فالتكلفة تقل بشكل كبير</td></tr><tr><th><span class="en">Dedicated Hosts</span></th><td>بتدفع لهاردوير مخصص بالكامل وتجيب الـ <span class="en">per-socket</span>/<span class="en">per-core</span>/<span class="en">per-VM licenses</span> بتاعتك</td></tr><tr><th><span class="en">Dedicated Instances</span></th><td>بتدفع بالساعة على <span class="en">instances</span> على <span class="en">single-tenant hardware</span></td></tr><tr><th><span class="en">Capacity Reservations</span></th><td>بتحجز <span class="en">capacity</span> في <span class="en">Availability Zone</span> معينة لأي مدة</td></tr></tbody></table></div><p class="tbl-cap">الجدول زي ما هو في السلايد</p>
+<div class="sec-foot"><button class="mark" data-mark="section-2#p2-buy" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="p2-life"><div class="sec-head"><span class="sec-num">05</span><h2>دورة حياة الـ instance والحساب</h2></div>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>State</th><th>الوصف</th><th>الحساب</th></tr></thead><tbody><tr><th><span class="en">pending</span></th><td>بتجهز لدخول حالة <span class="en">running</span>: أول تشغيل أو تشغيل بعد <span class="en">stopped</span></td><td><span class="en">Not billed</span></td></tr><tr><th><span class="en">running</span></th><td>شغالة وجاهزة للاستخدام</td><td><span class="en">Billed</span></td></tr><tr><th><span class="en">stopping</span></th><td>بتجهز للـ <span class="en">stop</span> أو الـ <span class="en">stop-hibernate</span></td><td><span class="en">Not billed</span> لو هتقف · <span class="en">Billed</span> لو هتعمل <span class="en">hibernate</span></td></tr><tr><th><span class="en">stopped</span></th><td>متقفلة ومش بتشتغل، وتقدر تشغلها في أي وقت</td><td><span class="en">Not billed</span></td></tr><tr><th><span class="en">shutting-down</span></th><td>بتجهز للـ <span class="en">termination</span></td><td><span class="en">Not billed</span></td></tr><tr><th><span class="en">terminated</span></th><td>اتمسحت نهائيًا ومش هتقدر تشغلها تاني</td><td><span class="en">Not billed</span>، بس الـ <span class="en">Reserved Instances</span> المرتبطة بيها بتفضل تتحاسب لحد آخر الـ <span class="en">term</span></td></tr></tbody></table></div><p class="tbl-cap">الجدول زي ما هو في السلايد</p>
+<div class="warn" data-label="خد بالك"><p>الـ terminated هو الخطر: مفيش رجوع، ولو كان عليها Reserved Instance فالحساب مكمل لحد آخر المدة.</p></div>
+<div class="sec-foot"><button class="mark" data-mark="section-2#p2-life" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="p2-map"><div class="sec-head"><span class="sec-num">06</span><h2>خريطة السكشن</h2></div><div class="mm"><div class="mm-bar"><span class="mm-hint">اضغط على أي عقدة تفتحها</span><button class="btn mm-btn" data-mm="open">افتح الكل</button><button class="btn mm-btn" data-mm="close">اقفل الكل</button></div><div class="mm-root">EC2</div><div class="mm-tree"><details class="mm-node" open><summary>الاسم</summary><div class="mm-kids"><span class="mm-leaf">Elastic Compute Cloud</span><span class="mm-leaf">الـ VM اسمها EC2 instance</span><span class="mm-leaf">IaaS</span></div></details><details class="mm-node"><summary>الخصائص</summary><div class="mm-kids"><span class="mm-leaf">Pay as you go</span><span class="mm-leaf">HW واسع: CPU · Memory · Storage · GPU</span><span class="mm-leaf">Windows · Linux</span><span class="mm-leaf">Global Hosting</span></div></details><details class="mm-node"><summary>العائلات</summary><div class="mm-kids"><span class="mm-leaf">General · T3 T4g M5 M6g</span><span class="mm-leaf">Compute · C5 C6g</span><span class="mm-leaf">Memory · R5 R6g X1 X1e</span><span class="mm-leaf">Storage · I3 D2 H1</span><span class="mm-leaf">Accelerated · P3 P4 G4 F1</span></div></details><details class="mm-node"><summary>الشراء</summary><div class="mm-kids"><span class="mm-leaf">On-Demand · Savings Plans · Reserved</span><span class="mm-leaf">Spot · Dedicated Hosts · Dedicated Instances</span><span class="mm-leaf">Capacity Reservations</span></div></details><details class="mm-node"><summary>الحياة</summary><div class="mm-kids"><span class="mm-leaf">pending · running · stopping</span><span class="mm-leaf">stopped · shutting-down · terminated</span></div></details></div></div><div class="sec-foot"><button class="mark" data-mark="section-2#p2-map" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="p2-qa"><div class="sec-head"><span class="sec-num">07</span><h2>أسئلة السكشن بإجاباتها</h2></div><p>أسئلة على السكشن، بصيغة الإمتحان، وتحتها سطر عربي، والإجابة مع سببها من السلايد.</p>
+<div class="qhead"><h3>اختيار من متعدد</h3><span class="qscore">15 سؤال</span></div>
+<details class="qa-box"><summary><span class="qtag">MCQ 1</span><span class="qs"><span class="en-q">EC2 stands for:</span><span class="ar-q">EC2 اختصار إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A</span><span dir="ltr">Elastic Compute Cloud</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Elastic Container Cloud</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">External Compute Cluster</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Elastic Cache Cloud</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>السلايد: <b>EC2 = Elastic Compute Cloud</b>، واسم الـ virtual server في AWS هو EC2 instance.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 2</span><span class="qs"><span class="en-q">In EC2, the word Elastic refers to:</span><span class="ar-q">كلمة Elastic معناها إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">The billing model only</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">The ability to increase or decrease the amount of service automatically according to demand</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">The storage type</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">The operating system</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: <b>Elastic</b> = القدرة على زيادة أو تقليل كمية الخدمة المطلوبة أوتوماتيك حسب الـ demand الحالي على التطبيق.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 3</span><span class="qs"><span class="en-q">EC2 belongs to which service model?</span><span class="ar-q">EC2 تبع أنهي نموذج خدمة؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">SaaS</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">PaaS</span></li><li class="opt right"><span class="ltr">C</span><span dir="ltr">IaaS</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">FaaS</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p>السلايد بيقول <b>IaaS model</b>: بتاخد virtual server خام وتتحكم فيه.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 4</span><span class="qs"><span class="en-q">Which of these is a characteristic of EC2?</span><span class="ar-q">أي واحدة من خصائص EC2؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Fixed monthly price</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Pay as you go</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">One OS only</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Single region only</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>الخصائص في السلايد: <b>pay as you go</b>، اختيار واسع من الهاردوير (CPU · Memory · Storage · GPU)، أنظمة Windows وLinux، و<b>global hosting</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 5</span><span class="qs"><span class="en-q">Which EC2 family is best for web servers and small to medium databases?</span><span class="ar-q">أنهي عائلة مناسبة لسيرفرات الويب وقواعد البيانات الصغيرة والمتوسطة؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Compute Optimized</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">General Purpose</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Memory Optimized</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Storage Optimized</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>General Purpose</b> = توازن بين CPU وmemory وnetworking، أمثلتها T3 · T4g · M5 · M6g.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 6</span><span class="qs"><span class="en-q">Which family is designed for batch processing, media transcoding and HPC?</span><span class="ar-q">أنهي عائلة للـ batch processing وtranscoding وHPC؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A</span><span dir="ltr">Compute Optimized (C5, C6g)</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">General Purpose (T3)</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Storage Optimized (I3)</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Accelerated (P3)</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p><b>Compute Optimized</b> بقوة معالجة عالية، أمثلتها <b>C5 · C6g</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 7</span><span class="qs"><span class="en-q">High-performance databases and in-memory caches need which family?</span><span class="ar-q">قواعد البيانات عالية الأداء والـ in-memory caches محتاجة أنهي عائلة؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A</span><span dir="ltr">Memory Optimized (R5, R6g, X1, X1e)</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Compute Optimized (C5)</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">General Purpose (M5)</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Accelerated (F1)</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p><b>Memory Optimized</b> = أداء سريع للمعالجة الكبيرة في الـ memory، أمثلتها <b>R5 · R6g · X1 · X1e</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 8</span><span class="qs"><span class="en-q">Machine learning and graphics workloads fit which family?</span><span class="ar-q">شغل الـ ML والـ graphics يتبع أنهي عائلة؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Storage Optimized</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Accelerated Computing (P3, P4, G4, F1)</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">General Purpose</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Memory Optimized</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Accelerated Computing</b> بتستخدم hardware acceleration، أمثلتها <b>P3 · P4 · G4 · F1</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 9</span><span class="qs"><span class="en-q">On-Demand Instances are billed:</span><span class="ar-q">الـ On-Demand بتتحاسب إزاي؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">By the month</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">By the second for the instances you launch</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Only when stopped</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Per GB of storage</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: بتدفع <b>بالثانية</b> على الـ instances اللي بتشغلها، من غير أي commitment.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 10</span><span class="qs"><span class="en-q">Which option reserves capacity in a specific Availability Zone for any duration?</span><span class="ar-q">أنهي خيار بيحجز capacity في AZ معينة لأي مدة؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Savings Plans</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Spot Instances</span></li><li class="opt right"><span class="ltr">C</span><span dir="ltr">Capacity Reservations</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Dedicated Hosts</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p><b>Capacity Reservations</b> بتحجز capacity للـ instances في <b>Availability Zone</b> محددة لأي مدة.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 11</span><span class="qs"><span class="en-q">Spot Instances mean you:</span><span class="ar-q">الـ Spot Instances معناها إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Buy a physical host</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Request unused EC2 instances at a big discount</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Commit for 3 years</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Run on single-tenant hardware</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: بتطلب <b>unused EC2 instances</b>، وده بيقلل التكلفة بشكل كبير.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 12</span><span class="qs"><span class="en-q">Which option lets you bring your existing per-socket or per-core licenses?</span><span class="ar-q">أنهي خيار بيسمح تجيب الـ licenses بتاعتك؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Dedicated Instances</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Dedicated Hosts</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Savings Plans</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Reserved Instances</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Dedicated Hosts</b>: بتدفع لهاردوير مخصص بالكامل وتجيب معاك per-socket أو per-core أو per-VM licenses.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 13</span><span class="qs"><span class="en-q">An instance in the pending state is:</span><span class="ar-q">الـ instance وهي في حالة pending بتتحاسب؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Billed</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Not billed</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Billed at half price</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Billed only if hibernated</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>جدول السلايد: <b>pending = Not billed</b>، سواء أول تشغيل أو بعد ما كانت stopped.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 14</span><span class="qs"><span class="en-q">In the stopping state, billing depends on:</span><span class="ar-q">حالة stopping الحساب فيها بيعتمد على إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Nothing, it is always free</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Whether it is preparing to stop or to stop-hibernate</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">The instance family</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">The region</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: <b>Not billed if preparing to stop، Billed if preparing to hibernate</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 15</span><span class="qs"><span class="en-q">After termination, Reserved Instances that were applied to that instance:</span><span class="ar-q">بعد الـ termination، الـ Reserved Instances بتاعة الـ instance ده؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Stop being billed immediately</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Are billed until the end of their term according to their payment option</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Are refunded</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Move to another instance</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: بيفضلوا بيتحاسبوا <b>لحد آخر مدة الـ term</b> حسب خطة الدفع.</p></div></details><div class="sec-foot"><button class="mark" data-mark="section-2#p2-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="p2-recap"><div class="sec-head"><span class="sec-num">08</span><h2>خلاصة سريعة</h2></div><div class="recap"><h4>اللي لازم تخرج بيه من السكشن</h4>
+<ul>
+  <li>EC2 = Elastic Compute Cloud، والـ VM اسمها EC2 instance، ونموذجها IaaS.</li>
+  <li>خمس عائلات: General · Compute · Memory · Storage · Accelerated، وكل واحدة ليها أمثلة في السلايد.</li>
+  <li>سبع خيارات شراء، أهم فرق بينهم: commitment أو لا، ومين اللي بيختار الإعداد.</li>
+  <li>ست حالات في دورة الحياة، والحساب بيختلف من حالة لحالة.</li>
+</ul>
+</div><details class="recall"><summary>1. إيه الفرق بين On-Demand وReserved؟</summary><div class="ans">On-Demand بتدفع بالثانية من غير التزام، وReserved بتلتزم بإعداد instance ونوعه وRegion لمدة سنة أو 3 سنين مقابل تكلفة أقل.</div></details><details class="recall"><summary>2. امتى أختار Memory Optimized؟</summary><div class="ans">لما الشغل يكون معتمد على الـ memory زي قواعد البيانات عالية الأداء والـ in-memory caches، وأمثلتها R5 وX1.</div></details><details class="recall"><summary>3. ليه الـ terminated خطير؟</summary><div class="ans">لأنه مسح نهائي ومفيش رجوع، والـ Reserved Instance بتفضل تتحاسب لحد آخر الـ term.</div></details><div class="sec-foot"><button class="mark" data-mark="section-2#p2-recap" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+  </main>
+</div>
+
+<button class="totop" id="toTop" aria-label="لفوق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js?v=2cf39d63"></script>
+<script src="assets/interactive.js?v=564d79ca"></script>
+</body>
+</html>

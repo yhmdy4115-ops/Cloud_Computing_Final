@@ -1506,11 +1506,19 @@ html[data-theme="light"] .vplayer .vrow.playing{background:rgba(168,100,0,.10); 
 
 /* ---- term clip block ---- */
 .termvid{margin:14px 0;padding:12px 14px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.02)}
-.termvid video{display:block;width:100%;height:auto;border-radius:10px;background:#000}
 .termvid .vz-t{font-size:13px;font-weight:700;color:var(--gold,#ffb545);margin-bottom:8px}
 .termvid .vz-cap{margin:10px 0 0;font-size:13.5px;line-height:1.7;color:var(--dim,#9aa7b4)}
-.termvid .sound{margin-top:10px;cursor:pointer;font:inherit;font-size:13px;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,181,69,.5);background:rgba(255,181,69,.12);color:inherit}
-.termvid .sound[aria-pressed="true"]{border-color:rgba(127,220,170,.7);background:rgba(127,220,170,.14)}
-.termvid .sound:before{content:"\25B6\00a0"}
-.termvid .sound[aria-pressed="true"]:before{content:"\23F8\00a0"}
+.tv-card{position:relative;display:block;width:100%;padding:0;border:0;background:#000;border-radius:10px;overflow:hidden;cursor:pointer;line-height:0;font:inherit;color:inherit}
+.tv-card[hidden]{display:none}
+.tv-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;opacity:.82}
+.tv-card:hover img{opacity:.95}
+.tv-badge{position:absolute;top:10px;right:10px;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.75);color:var(--gold,#ffb545);border:1px solid rgba(255,181,69,.55);line-height:1.5}
+.tv-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.tv-play>span{width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.62);border:2px solid rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;color:#fff;font-size:19px;padding-right:3px}
+.tv-video{display:block;width:100%;height:auto;border-radius:10px;background:#000}
+.tv-video[hidden]{display:none}
+.tv-ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tv-ctl[hidden]{display:none}
+.tv-ctl button{cursor:pointer;font:inherit;font-size:13px;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,181,69,.5);background:rgba(255,181,69,.12);color:inherit}
+.tv-ctl .tv-close{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.05)}
 .sound-standalone{margin-top:12px}

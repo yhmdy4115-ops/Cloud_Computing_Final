@@ -124,52 +124,38 @@
 
   /* ---------- term clips: play in view, pause out of view ---------- */
   function wireTerms() {
-    var io = null;
-    if ('IntersectionObserver' in window) {
-      io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          var box = en.target, v = box.querySelector('video');
-          if (!v) return;
-          if (en.isIntersecting) {
-            if (!box.dataset.audioOn) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
-          } else { v.pause(); }
-        });
-      }, { threshold: 0.35 });
-    }
-    Array.prototype.forEach.call(document.querySelectorAll('.termvid'), function (box) {
-      if (io) io.observe(box);
-      var btn = box.querySelector('.sound');
-      var v = box.querySelector('video');
-      var audio = null;
-      if (btn) {
-        btn.addEventListener('click', function () {
-          var src = btn.getAttribute('data-audio');
-          if (!src) return;
-          if (!audio) {
-            audio = new Audio(src);
-            audio.addEventListener('ended', function () {
-              btn.setAttribute('aria-pressed', 'false');
-              btn.textContent = btn.getAttribute('data-label') || 'اسمع الشرح';
-              delete box.dataset.audioOn;
-              if (v) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
-            });
-          }
-          if (!audio.paused) {
-            audio.pause();
-            btn.setAttribute('aria-pressed', 'false');
-            btn.textContent = btn.getAttribute('data-label') || 'اسمع الشرح';
-            delete box.dataset.audioOn;
-            if (v) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
-            return;
-          }
-          box.dataset.audioOn = '1';
-          if (v) v.pause();
-          btn.setAttribute('aria-pressed', 'true');
-          btn.textContent = 'اقفل الصوت';
-          audio.currentTime = 0;
-          var pp = audio.play(); if (pp && pp.catch) pp.catch(function () {});
-        });
-      }
+    Array.prototype.forEach.call(document.querySelectorAll('.termvid[data-src]'), function (box) {
+      var card = box.querySelector('.tv-card');
+      var v = box.querySelector('.tv-video');
+      var ctl = box.querySelector('.tv-ctl');
+      if (!card || !v) return;
+      var replay = box.querySelector('.tv-replay');
+      var close = box.querySelector('.tv-close');
+      card.addEventListener('click', function () {
+        if (!v.getAttribute('src')) v.setAttribute('src', box.getAttribute('data-src'));
+        card.hidden = true;
+        ctl.hidden = true;
+        v.hidden = false;
+        v.muted = false;
+        try { v.currentTime = 0; } catch (e) {}
+        var pr = v.play();
+        if (pr && pr.catch) pr.catch(function () {});
+      });
+      v.addEventListener('ended', function () { ctl.hidden = false; });
+      if (replay) replay.addEventListener('click', function () {
+        ctl.hidden = true;
+        try { v.currentTime = 0; } catch (e) {}
+        var pr = v.play();
+        if (pr && pr.catch) pr.catch(function () {});
+      });
+      if (close) close.addEventListener('click', function () {
+        v.pause();
+        v.removeAttribute('src');
+        try { v.load(); } catch (e) {}
+        v.hidden = true;
+        ctl.hidden = true;
+        card.hidden = false;
+      });
     });
   }
 

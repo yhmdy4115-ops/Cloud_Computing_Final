@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060a13">
+<title>محاضرة 5 · Web Service | مراجعة Cloud</title>
+<meta name="description" content="مراجعة Cloud Computing: شرح بالعامية، ملخصات من السلايدز، خرائط ذهنية، وأسئلة بإجاباتها.">
+<link rel="stylesheet" href="assets/style.css?v=7ed9d83b">
+<script>try{var d=document.documentElement;try{localStorage.removeItem('osfinal.v1.en');}catch(e){}var t=localStorage.getItem('osfinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('osfinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
+</head>
+<body data-page="lecture-5">
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="index.html">
+    <span class="logo">CC</span>
+    <span class="bt"><b>مراجعة Cloud</b><span>CLOUD COMPUTING</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn" id="sideBtn" aria-label="إخفاء القائمة" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-panel" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M15 4v16"/></svg></button>
+  <button class="icon-btn" id="searchBtn" aria-label="بحث في المحتوى"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الفاتح والغامق" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-moon" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11z"/></svg><svg viewBox="0 0 24 24" class="ic-sun" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.1 6.1 4.5 4.5M19.5 19.5l-1.6-1.6M17.9 6.1l1.6-1.6M4.5 19.5l1.6-1.6"/></svg></button>
+  <div class="prog-pill" title="نسبة اللي خلصته"><span class="ring"></span><span class="pv">0%</span></div>
+</header>
+
+<div class="search-wrap" id="searchWrap">
+  <div class="search-box">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="دوّر في محتوى الصفحات… (Belady، safe sequence، LRU)" autocomplete="off" spellcheck="false">
+      <span class="search-kbd">ESC</span>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="sr-foot">البحث بيدوّر جوه الشرح والجداول، مش في العناوين بس.</div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head"><span>MENU</span>
+      <button class="icon-btn" id="closeMenu" aria-label="إغلاق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="side-scroll"><div class="nav-group"><p class="gl">الصفحات</p>
+<a class="nav-link" href="index.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></span><span class="nm">الرئيسية</span></a>
+</div>
+<div class="nav-group"><p class="gl">المحاضرات</p>
+<a class="nav-link" href="lecture-1.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">1 · Computing Paradigms</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">2 · Cloud Architecture</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-3.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">3 · AWS Compute</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-4.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">4 · AWS Storage</span><span class="tag">MCQ</span></a>
+<a class="nav-link active" href="lecture-5.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">5 · Web Service</span><span class="tag">MCQ</span></a>
+</div>
+<div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
+<a href="#c5-def">إيه هي الـ Web Service</a>
+<a href="#c5-api">Web Service مقابل API</a>
+<a href="#c5-steps">خطوات الطلب الثلاثة</a>
+<a href="#c5-wsdl">WSDL</a>
+<a href="#c5-soaprest">SOAP و REST</a>
+<a href="#c5-aws">خدمات AWS المرتبطة</a>
+<a href="#c5-map">خريطة المحاضرة</a>
+<a href="#c5-qa">أسئلة المحاضرة بإجاباتها</a>
+<a href="#c5-recap">خلاصة سريعة</a>
+</nav></div></div>
+    <div class="side-foot"><b>المصدر:</b> سلايدز المحاضرات والسكاشن.</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <button class="side-handle" id="sideHandle" aria-label="إظهار القائمة"><svg viewBox="0 0 24 24" class="ic-panelopen" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/><path d="m14 9 3 3-3 3"/></svg><span>القائمة</span></button>
+
+  <main class="content">
+<div class="hero" id="top"><span class="eyebrow">CLOUD COMPUTING · LECTURE 5</span><h1>الـ Web Service</h1><p class="lead">المحاضرة دي بتشرح إيه الـ web service، والفرق بينها وبين الـ API، خطوات الطلب الثلاثة، الـ WSDL، الفرق بين SOAP و REST، وشوية خدمات AWS مرتبطة.</p><div class="chips"><span class="chip"><span class="n">API</span>الفرق</span><span class="chip"><span class="n">WSDL</span>تعريف</span><span class="chip"><span class="n">SOAP</span>XML</span><span class="chip"><span class="n">REST</span>HTTP</span></div><div class="pbar" data-pagebar="lecture-5"><i></i></div><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">خلصت <span data-pagelabel>0%</span> من الصفحة دي</p></div>
+<section class="sec" id="c5-def"><div class="sec-head"><span class="sec-num">01</span><h2>إيه هي الـ Web Service</h2></div>
+<p>الـ web services نوع من <b>internet software</b> بيستخدم <b>standardized messaging protocols</b>، وبيتقدم من web server بتاع مزوّد الخدمة عشان عميل أو برامج تانية تستخدمه.</p>
+<p>بتخلي منظمات وتطبيقات من مصادر مختلفة تتواصل <b>من غير ما تشارك بيانات حساسة أو IT infrastructure</b>. ومش مرتبطة بلغة برمجة واحدة ولا بنظام تشغيل واحد.</p>
+<p>ومثال عليها: Google (Search و Maps)، وAmazon.</p>
+<div class="def" data-label="تعريف تاني في السلايد">الـ Web Service = مجموعة قواعد أو إرشادات بتمكّن التواصل بين تطبيقات مختلفة عن طريق الـ World Wide Web (الإنترنت).</div>
+<h3>مثال المطعم</h3>
+<p>بتدخل المطعم وتطلب الأكل (الخدمة)، الويتر بياخد الطلب للمطبخ ويرجعلك الأكل جاهز. هنا <b>الويتر = الـ web service</b>، <b>أنت = العميل</b>، و<b>المطبخ = التطبيق</b>.</p>
+<div class="sec-foot"><button class="mark" data-mark="lecture-5#c5-def" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c5-api"><div class="sec-head"><span class="sec-num">02</span><h2>Web Service مقابل API</h2></div>
+<p>الـ web service بتستخدم مجموعة protocols مفتوحة لتبادل البيانات بين التطبيقات، أما الـ API فبتعمل كـ <b>interface</b> بين تطبيقين عشان يسهّل التفاعل بينهم.</p>
+<p>مثال السلايد: تطبيق توصيل أكل من غير تتبع للدليفري. الـ API بتحل المشكلة: التطبيق بيطلب من Google Maps عبر API، والرد بيرجعله، وبكده بيعرف مكان الدليفري.</p>
+<div class="onething"><span class="lbl">★ لو مش فاكر غير حاجة واحدة</span><p>
+القاعدة اللي لازم تحفظها بالحرف: <b>كل الـ web services هي APIs، لكن مش كل الـ APIs هي web services</b>.
+</p></div>
+<div class="sec-foot"><button class="mark" data-mark="lecture-5#c5-api" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c5-steps"><div class="sec-head"><span class="sec-num">03</span><h2>خطوات الطلب الثلاثة</h2></div>
+<ol>
+  <li><b>العميل بيبعت request</b> للسيرفر فيه التفاصيل والبيانات اللي الـ web service محتاجها، بأي صيغة شائعة زي JSON أو XML.</li>
+  <li><b>السيرفر بيستقبل</b> الطلب ويتحقق منه (authenticate)، ويفك التفاصيل، ويعالجه، ويوصل للنتائج.</li>
+  <li><b>السيرفر بيرجع النتائج</b> لتطبيق العميل، والتطبيق بيعرضها بالشكل المناسب له.</li>
+</ol>
+<div class="sec-foot"><button class="mark" data-mark="lecture-5#c5-steps" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c5-wsdl"><div class="sec-head"><span class="sec-num">04</span><h2>WSDL</h2></div>
+<p><b>WSDL = Web Services Description Language</b>: مستند XML فيه قواعد التواصل بين البرامج المختلفة، وبيعرّف:</p>
+<ul>
+  <li>إزاي النظام التاني يوصل للخدمة.</li>
+  <li>اسم الخدمة.</li>
+  <li>الـ parameters المطلوبة ونوع الإرجاع.</li>
+  <li>رسائل الأخطاء اللي بتظهر لو حصلت مشكلة.</li>
+</ul>
+<div class="sec-foot"><button class="mark" data-mark="lecture-5#c5-wsdl" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c5-soaprest"><div class="sec-head"><span class="sec-num">05</span><h2>SOAP و REST</h2></div>
+<p><b>REST</b> أسلوب معماري (architectural style) بيشتغل على HTTP، و<b>SOAP</b> بروتوكول بقواعد صارمة ومناسب للعمليات المعقدة في الأنظمة الكبيرة.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>SOAP</th><th>REST</th></tr></thead><tbody><tr><th><span class="en">SOAP</span> (<span class="en">Simple Object Access Protocol</span>)</th><td><span class="en">REST</span> (<span class="en">Representational State Transfer</span>)</td></tr><tr><th>مبني على <span class="en">XML</span>، مستقل عن اللغة وبيشتغل على أي منصة</th><td>مستقل عن اللغة والمنصة، وأسرع من <span class="en">SOAP</span></td></tr><tr><th>بيدعم <span class="en">stateful</span> و <span class="en">stateless</span></th><td>أكتر استخدامًا دلوقتي، وبيرجع <span class="en">JSON</span> أو <span class="en">XML</span></td></tr><tr><th>شركات زي <span class="en">IBM</span> و<span class="en">Microsoft</span> بتعمل <span class="en">implementation</span> له</th><td>بيعمل <span class="en">caching</span> فبيقلل عدد الطلبات للسيرفر</td></tr></tbody></table></div><p class="tbl-cap">المقارنة زي ما هي في السلايد</p>
+<h3>جدول الفرق بين SOAP API و REST API</h3>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>SOAP API</th><th>REST API</th></tr></thead><tbody><tr><th>بيعتمد على <span class="en">SOAP</span></th><td>بيعتمد على <span class="en">REST architecture</span> عبر <span class="en">HTTP</span></td></tr><tr><th>بينقل البيانات في <span class="en">XML</span></th><td>بينقل البيانات في <span class="en">JSON</span> غالبًا، ومبني على <span class="en">URI</span></td></tr><tr><th>بيشتغل مع <span class="en">WSDL</span></th><td>بيشتغل بـ <span class="en">GET</span> · <span class="en">POST</span> · <span class="en">PUT</span> · <span class="en">DELETE</span></td></tr><tr><th>بيشتغل على <span class="en">HTTP</span> · <span class="en">HTTPS</span> · <span class="en">SMTP</span> · <span class="en">XMPP</span></th><td>بيشتغل على <span class="en">HTTP</span> و <span class="en">HTTPS</span></td></tr><tr><th><span class="en">Highly structured</span> / <span class="en">typed</span></th><td><span class="en">Less structured</span></td></tr><tr><th>مصمم لتطبيقات المؤسسات الكبيرة</th><td>مصمم لأجهزة الموبايل</td></tr></tbody></table></div><p class="tbl-cap">الجدول زي ما هو في السلايد</p>
+<div class="sec-foot"><button class="mark" data-mark="lecture-5#c5-soaprest" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c5-aws"><div class="sec-head"><span class="sec-num">06</span><h2>خدمات AWS المرتبطة</h2></div>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الخدمة</th><th>بتعمل إيه</th></tr></thead><tbody><tr><th><span class="en">AWS ElastiCache</span></th><td><span class="en">in-memory caching service fully managed</span>؛ بيحسّن الأداء ويقلل الحمل على قواعد البيانات؛ بيدعم <span class="en">Redis</span> و <span class="en">Memcached</span></td></tr><tr><th><span class="en">AWS Outposts</span></th><td>بتخلي الـ <span class="en">on-premises</span> امتداد للـ <span class="en">VPC</span> بتاعك، برفوف <span class="en">compute</span> و <span class="en">storage</span> من <span class="en">AWS</span>، بنفس الـ <span class="en">APIs</span> والأدوات</td></tr></tbody></table></div><p class="tbl-cap">الخدمتين زي ما هما في السلايد</p>
+<div class="sec-foot"><button class="mark" data-mark="lecture-5#c5-aws" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c5-map"><div class="sec-head"><span class="sec-num">07</span><h2>خريطة المحاضرة</h2></div><div class="mm"><div class="mm-bar"><span class="mm-hint">اضغط على أي عقدة تفتحها</span><button class="btn mm-btn" data-mm="open">افتح الكل</button><button class="btn mm-btn" data-mm="close">اقفل الكل</button></div><div class="mm-root">Web Service</div><div class="mm-tree"><details class="mm-node" open><summary>التعريف</summary><div class="mm-kids"><span class="mm-leaf">internet software + standardized messaging protocols</span><span class="mm-leaf">مش مرتبطة بلغة أو OS</span><span class="mm-leaf">مثال: Google · Amazon</span></div></details><details class="mm-node"><summary>Web Service vs API</summary><div class="mm-kids"><span class="mm-leaf">كل الـ web services APIs</span><span class="mm-leaf">مش كل الـ APIs web services</span></div></details><details class="mm-node"><summary>الخطوات الثلاثة</summary><div class="mm-kids"><span class="mm-leaf">request من العميل (JSON/XML)</span><span class="mm-leaf">استقبال + authenticate + معالجة</span><span class="mm-leaf">رد للسيرفر للعميل</span></div></details><details class="mm-node"><summary>WSDL</summary><div class="mm-kids"><span class="mm-leaf">XML document</span><span class="mm-leaf">اسم الخدمة · parameters · return type · errors</span></div></details><details class="mm-node"><summary>SOAP</summary><div class="mm-kids"><span class="mm-leaf">XML-based · stateful & stateless</span><span class="mm-leaf">WSDL · SMTP/XMPP</span></div></details><details class="mm-node"><summary>REST</summary><div class="mm-kids"><span class="mm-leaf">HTTP · JSON/XML · أسرع</span><span class="mm-leaf">GET/POST/PUT/DELETE · caching</span></div></details></div></div><div class="sec-foot"><button class="mark" data-mark="lecture-5#c5-map" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c5-qa"><div class="sec-head"><span class="sec-num">08</span><h2>أسئلة المحاضرة بإجاباتها</h2></div><p>أسئلة على المحاضرة، بصيغة الإمتحان، وتحتها سطر عربي، والإجابة مع سببها من السلايد.</p>
+<div class="qhead"><h3>اختيار من متعدد</h3><span class="qscore">14 سؤال</span></div>
+<details class="qa-box"><summary><span class="qtag">MCQ 1</span><span class="qs"><span class="en-q">A web service is:</span><span class="ar-q">الـ web service إيه هي؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">A hardware device</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Internet software that uses standardized messaging protocols</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">A database engine</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">A programming language</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: نوع من <b>internet software</b> بيستخدم <b>standardized messaging protocols</b>، وبيتقدم من web server لمزوّد الخدمة.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 2</span><span class="qs"><span class="en-q">Which statement about web services is correct?</span><span class="ar-q">أي جملة عن الـ web services صح؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">They work with one programming language only</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">They are not specific to one programming language or operating system</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">They require sharing IT infrastructure</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">They need the same OS on both sides</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>الـ web services مش مرتبطة بلغة برمجة واحدة ولا بنظام تشغيل واحد، وبتخلي منظمات وتطبيقات تتواصل من غير مشاركة بيانات حساسة أو infrastructure.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 3</span><span class="qs"><span class="en-q">In the restaurant example from the slides, the waiter represents:</span><span class="ar-q">في مثال المطعم، الويتر بيمثل إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">The client</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">The web service</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">The kitchen</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">The food</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>الويتر هو اللي بينقل الطلب من العميل للمطبخ ويرجع بالأكل: فهو <b>الـ web service</b>، والعميل هو المستخدم، والمطبخ هو التطبيق.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 4</span><span class="qs"><span class="en-q">Which statement about APIs and web services is correct?</span><span class="ar-q">إيه العلاقة بين الـ API والـ web service؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">All APIs are web services</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">All web services are APIs but not all APIs are web services</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">They are the same thing</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Neither uses protocols</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: <b>كل الـ web services هي APIs، لكن مش كل الـ APIs web services</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 5</span><span class="qs"><span class="en-q">What is the role of an API in the delivery-app example?</span><span class="ar-q">دور الـ API في مثال تطبيق التوصيل إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">It stores the orders</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">It acts as a mediator that lets two applications interact</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">It replaces the web service protocol</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">It caches the location</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>الـ API بيعمل <b>mediator</b> بين تطبيقين: التطبيق بيطلب من Google Maps وياخد رد، وبكده نعرف مكان الدليفري.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 6</span><span class="qs"><span class="en-q">In the three-step web service process, the client sends data in:</span><span class="ar-q">العميل بيبعت البيانات في أي صيغة؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Only JSON</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Only XML</span></li><li class="opt right"><span class="ltr">C</span><span dir="ltr">Any common format such as JSON or XML</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Binary only</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p>السلايد: البيانات ممكن تكون بأي صيغة شائعة زي <b>JSON أو XML</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 7</span><span class="qs"><span class="en-q">What does WSDL stand for?</span><span class="ar-q">WSDL اختصار إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Web Service Data Layer</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Web Services Description Language</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Web Standard Definition Language</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Wide Service Delivery Layer</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Web Services Description Language</b>: مستند XML فيه قواعد التواصل بين البرامج المختلفة.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 8</span><span class="qs"><span class="en-q">Which of these does WSDL define?</span><span class="ar-q">الـ WSDL بيعرّف إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">The server hardware</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">How the service is accessed, its name, parameters and error messages</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">The database schema</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">The client UI</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>بيعرّف: إزاي الخدمة تتوصل، اسم الخدمة، الـ parameters المطلوبة ونوع الإرجاع، ورسائل الأخطاء.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 9</span><span class="qs"><span class="en-q">REST is best described as:</span><span class="ar-q">REST توصف إزاي؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">A protocol with strict standards</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">An architectural style that works over HTTP</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">A database model</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">A programming language</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>REST</b> = architectural style بتشتغل على HTTP، بينما <b>SOAP</b> بروتوكول بقواعد صارمة ومناسب للعمليات المعقدة.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 10</span><span class="qs"><span class="en-q">Which is true about SOAP?</span><span class="ar-q">أي جملة عن SOAP صح؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">It is based on JSON</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">It is XML-based, language independent and runs on any platform</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">It only supports stateless operations</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">It is faster than REST</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>SOAP</b> مبني على XML، مستقل عن اللغة وبيشتغل على أي منصة، ويدعم stateful و stateless.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 11</span><span class="qs"><span class="en-q">Which is faster according to the slides?</span><span class="ar-q">مين أسرع حسب السلايد؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">SOAP</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">RESTful web services</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">They are equal</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Neither is fast</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: RESTful أسرع من SOAP، وأكتر استخدامًا دلوقتي، وبيرجع JSON أو XML، وبيعمل caching.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 12</span><span class="qs"><span class="en-q">Which is an advantage of REST caching mentioned in the slides?</span><span class="ar-q">إيه فايدة الـ caching في REST؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">It encrypts data</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">It reduces the number of requests sent to the server</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">It removes the need for HTTP</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">It enforces XML format</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>بيحسن الأداء لأنه <b>بيقلل عدد الطلبات</b> اللي بتوصل للسيرفر.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 13</span><span class="qs"><span class="en-q">AWS ElastiCache supports which caching engines?</span><span class="ar-q">ElastiCache بتدعم أنهي محركات كاش؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A</span><span dir="ltr">Redis and Memcached</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">MySQL and Oracle</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Kafka and RabbitMQ</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">S3 and EBS</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p><b>Redis و Memcached</b>، وكلاهما open-source، لتحسين أداء الـ read-intensive workloads.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 14</span><span class="qs"><span class="en-q">AWS Outposts allows you to:</span><span class="ar-q">Outposts بتعمل إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A</span><span dir="ltr">Run AWS infrastructure on-premises as an extension of your VPC</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Replace S3 with a local disk</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Host RDS only</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Move data to Glacier</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p><b>Outposts</b> بتخلي الـ on-premises امتداد للـ VPC بتاعك، برفوف من compute و storage بتشغّل عليها AWS infrastructure، بنفس الـ APIs والأدوات.</p></div></details><div class="sec-foot"><button class="mark" data-mark="lecture-5#c5-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c5-recap"><div class="sec-head"><span class="sec-num">09</span><h2>خلاصة سريعة</h2></div><div class="recap"><h4>اللي لازم تخرج بيه من المحاضرة</h4>
+<ul>
+  <li>الـ web service = قواعد تواصل بين تطبيقات مختلفة عبر الإنترنت، من غير مشاركة infrastructure.</li>
+  <li>كل الـ web services APIs، والعكس مش صحيح.</li>
+  <li>WSDL بيعرّف الوصول والاسم والـ parameters والأخطاء.</li>
+  <li>SOAP = XML + WSDL + قواعد صارمة، REST = HTTP + JSON/XML + أسرع و caching.</li>
+</ul>
+</div><details class="recall"><summary>1. إيه الفرق الأساسي بين SOAP و REST؟</summary><div class="ans">SOAP بروتوكول بقواعد صارمة ومبني على XML ومعاه WSDL، وREST architectural style على HTTP بيستخدم JSON/XML وأسرع وبيدعم caching.</div></details><details class="recall"><summary>2. إيه وظيفة WSDL؟</summary><div class="ans">مستند XML بيعرّف إزاي تتوصل للخدمة، اسمها، الـ parameters المطلوبة ونوع الإرجاع، ورسائل الأخطاء.</div></details><details class="recall"><summary>3. إيه مثال الـ API في السلايد؟</summary><div class="ans">تطبيق توصيل أكل بيطلب مكان الدليفري من Google Maps عبر API، والرد بيرجع للتطبيق.</div></details><div class="sec-foot"><button class="mark" data-mark="lecture-5#c5-recap" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+  </main>
+</div>
+
+<button class="totop" id="toTop" aria-label="لفوق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js?v=d6042783"></script>
+<script src="assets/interactive.js?v=41406ab1"></script>
+</body>
+</html>

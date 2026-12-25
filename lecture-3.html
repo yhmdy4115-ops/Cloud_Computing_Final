@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060a13">
+<title>محاضرة 3 · AWS Compute Services | مراجعة Cloud</title>
+<meta name="description" content="مراجعة Cloud Computing: شرح بالعامية، ملخصات من السلايدز، خرائط ذهنية، وأسئلة بإجاباتها.">
+<link rel="stylesheet" href="assets/style.css?v=7ed9d83b">
+<script>try{var d=document.documentElement;try{localStorage.removeItem('osfinal.v1.en');}catch(e){}var t=localStorage.getItem('osfinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('osfinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
+</head>
+<body data-page="lecture-3">
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="index.html">
+    <span class="logo">CC</span>
+    <span class="bt"><b>مراجعة Cloud</b><span>CLOUD COMPUTING</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn" id="sideBtn" aria-label="إخفاء القائمة" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-panel" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M15 4v16"/></svg></button>
+  <button class="icon-btn" id="searchBtn" aria-label="بحث في المحتوى"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الفاتح والغامق" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-moon" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11z"/></svg><svg viewBox="0 0 24 24" class="ic-sun" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.1 6.1 4.5 4.5M19.5 19.5l-1.6-1.6M17.9 6.1l1.6-1.6M4.5 19.5l1.6-1.6"/></svg></button>
+  <div class="prog-pill" title="نسبة اللي خلصته"><span class="ring"></span><span class="pv">0%</span></div>
+</header>
+
+<div class="search-wrap" id="searchWrap">
+  <div class="search-box">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="دوّر في محتوى الصفحات… (Belady، safe sequence، LRU)" autocomplete="off" spellcheck="false">
+      <span class="search-kbd">ESC</span>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="sr-foot">البحث بيدوّر جوه الشرح والجداول، مش في العناوين بس.</div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head"><span>MENU</span>
+      <button class="icon-btn" id="closeMenu" aria-label="إغلاق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="side-scroll"><div class="nav-group"><p class="gl">الصفحات</p>
+<a class="nav-link" href="index.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></span><span class="nm">الرئيسية</span></a>
+</div>
+<div class="nav-group"><p class="gl">المحاضرات</p>
+<a class="nav-link" href="lecture-1.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">1 · Computing Paradigms</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">2 · Cloud Architecture</span><span class="tag">MCQ</span></a>
+<a class="nav-link active" href="lecture-3.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">3 · AWS Compute</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-4.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">4 · AWS Storage</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-5.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">5 · Web Service</span><span class="tag">MCQ</span></a>
+</div>
+<div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
+<a href="#c3-list">خدمات الحوسبة الخمسة</a>
+<a href="#c3-ec2">EC2 و Lightsail</a>
+<a href="#c3-containers">ECR و ECS و Containers</a>
+<a href="#c3-bean">Elastic Beanstalk</a>
+<a href="#c3-lambda">AWS Lambda</a>
+<a href="#c3-map">خريطة المحاضرة</a>
+<a href="#c3-qa">أسئلة المحاضرة بإجاباتها</a>
+<a href="#c3-recap">خلاصة سريعة</a>
+</nav></div></div>
+    <div class="side-foot"><b>المصدر:</b> سلايدز المحاضرات والسكاشن.</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <button class="side-handle" id="sideHandle" aria-label="إظهار القائمة"><svg viewBox="0 0 24 24" class="ic-panelopen" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/><path d="m14 9 3 3-3 3"/></svg><span>القائمة</span></button>
+
+  <main class="content">
+<div class="hero" id="top"><span class="eyebrow">CLOUD COMPUTING · LECTURE 3</span><h1>خدمات الحوسبة في AWS</h1><p class="lead">المحاضرة دي بتعدّد خدمات الحوسبة في AWS: من EC2 اللي بتتحكم في مواردها، لحد Lambda اللي بتشغّل كودك من غير سيرفر تديره. والملخص كله من السلايدز.</p><div class="chips"><span class="chip"><span class="n">EC2</span>تحكم كامل</span><span class="chip"><span class="n">Lightsail</span>VPS بسيط</span><span class="chip"><span class="n">ECS/ECR</span>containers</span><span class="chip"><span class="n">Lambda</span>serverless</span></div><div class="pbar" data-pagebar="lecture-3"><i></i></div><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">خلصت <span data-pagelabel>0%</span> من الصفحة دي</p></div>
+<section class="sec" id="c3-list"><div class="sec-head"><span class="sec-num">01</span><h2>خدمات الحوسبة الخمسة</h2></div>
+<p>السلايد بيبدأ بقائمة الخدمات اللي AWS بتقدمها، وكلها cost-effective و flexible:</p>
+<ul>
+  <li>Amazon Elastic Compute Cloud (EC2)</li>
+  <li>Amazon Elastic Container Service (ECS)</li>
+  <li>Amazon Lightsail</li>
+  <li>AWS Batch</li>
+  <li>AWS Lambda</li>
+</ul>
+<p>والفرق الأساسي بينهم: في خدمات زي <b>EC2</b> عندك تحكم واسع في الموارد اللي تحتها، وفي خدمات تانية <b>AWS</b> هي اللي بتتحكم بالكامل.</p>
+<div class="sec-foot"><button class="mark" data-mark="lecture-3#c3-list" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c3-ec2"><div class="sec-head"><span class="sec-num">02</span><h2>EC2 و Lightsail</h2></div>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الخدمة</th><th>إيه هي</th></tr></thead><tbody><tr><th><span class="en">Amazon EC2</span></th><td><span class="en">on-demand computing service</span>، الـ <span class="en">capacity</span> بتاعتها قابلة للتغيير (<span class="en">resizable</span>)، وتقدر تظبط الـ <span class="en">RAM</span> والـ <span class="en">ROM</span> والـ <span class="en">storage</span> حسب المهمة</td></tr><tr><th><span class="en">Amazon Lightsail</span></th><td><span class="en">virtual private server</span>؛ تكويناته أقل من <span class="en">EC2</span>، وحل سريع وبسيط لتطبيقات صغيرة زي المدونات وصفحات البورتفوليو</td></tr></tbody></table></div><p class="tbl-cap">الفرق زي ما هو في السلايد</p>
+<p>السلايد كمان ذكر <b>on-spot instance</b> كنوع من الـ instances في EC2.</p>
+<div class="sec-foot"><button class="mark" data-mark="lecture-3#c3-ec2" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c3-containers"><div class="sec-head"><span class="sec-num">03</span><h2>ECR و ECS و Containers</h2></div>
+<p><b>ECR</b> = fully-managed Docker container registry: بتخزن وتدير وتنشر صور الـ Docker، وبتستخدم <b>resource-based permissions</b> تحدد مين يوصل لأي repository ويعمل إيه.</p>
+<p><b>ECS</b> = fully managed service من AWS، بتستخدم أساسًا لنشر containers مبنية على Docker.</p>
+<div class="def" data-label="تعريف الـ Container">الـ container = package فيه التطبيق وكل الـ dependencies والـ libraries اللي محتاجها عشان يشتغل. والـ containers مستقلة عن الـ OS اللي تحتها، وعشان كده تطبيقاتها portable و flexible و scalable.</div>
+<div class="sec-foot"><button class="mark" data-mark="lecture-3#c3-containers" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c3-bean"><div class="sec-head"><span class="sec-num">04</span><h2>Elastic Beanstalk</h2></div>
+<p>خدمة AWS-managed لتطبيقات الويب: هي <b>سيرفر EC2 مُعد مسبقًا</b> بياخد كود التطبيق وإعدادات البيئة، ويعمل <b>provision ونشر</b> للموارد المطلوبة جوه AWS تلقائيًا.</p>
+<p>وهي <b>PaaS</b>، لأن المستخدم بيستخدم سيرفر جاهز مُعد مسبقًا لتطبيقه من غير ما يدير البنية.</p>
+<div class="sec-foot"><button class="mark" data-mark="lecture-3#c3-bean" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c3-lambda"><div class="sec-head"><span class="sec-num">05</span><h2>AWS Lambda</h2></div>
+<p><b>Serverless</b>: بتشغّل الكود ردًا على أحداث من غير ما تدير الـ infrastructure. وبتدعم تطبيقات event-driven بتتطلق من أحداث زي HTTP requests.</p>
+<p>وبتعمل scaling تلقائي مع الترافيك، وبتتولى server management و auto-scaling و security patching و monitoring.</p>
+<p><b>الفاتورة</b>: pay-per-use، على الوقت اللي الكود اشتغل فيه.</p>
+<h3>حالات الاستخدام في السلايد</h3>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الحالة</th><th>إزاي</th></tr></thead><tbody><tr><th><span class="en">File Processing</span></th><td>ملف يتحط في <span class="en">S3</span> فيتطلق <span class="en">Lambda</span> يعالجه</td></tr><tr><th><span class="en">Web Applications</span></th><td>تطبيق ويب مع <span class="en">Lambda</span> بيكبر ويصغر تلقائي مع الترافيك</td></tr><tr><th><span class="en">IoT</span></th><td>تحليل البيانات الجاية من تطبيقات الـ <span class="en">IoT</span></td></tr></tbody></table></div><p class="tbl-cap">حالات الاستخدام زي ما هي في السلايد</p><div class="onething"><span class="lbl">★ لو مش فاكر غير حاجة واحدة</span><p>
+لو هتحفظ حاجة: <b>EC2 = سيرفر بتتحكم فيه · Beanstalk = سيرفر جاهز (PaaS) · Lambda = مفيش سيرفر أصلًا (serverless) وبتدفع على وقت التنفيذ</b>.
+</p></div>
+<div class="sec-foot"><button class="mark" data-mark="lecture-3#c3-lambda" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c3-map"><div class="sec-head"><span class="sec-num">06</span><h2>خريطة المحاضرة</h2></div><div class="mm"><div class="mm-bar"><span class="mm-hint">اضغط على أي عقدة تفتحها</span><button class="btn mm-btn" data-mm="open">افتح الكل</button><button class="btn mm-btn" data-mm="close">اقفل الكل</button></div><div class="mm-root">AWS Compute Services</div><div class="mm-tree"><details class="mm-node" open><summary>القائمة</summary><div class="mm-kids"><span class="mm-leaf">EC2</span><span class="mm-leaf">ECS</span><span class="mm-leaf">Lightsail</span><span class="mm-leaf">Batch</span><span class="mm-leaf">Lambda</span></div></details><details class="mm-node"><summary>EC2</summary><div class="mm-kids"><span class="mm-leaf">on-demand · resizable</span><span class="mm-leaf">RAM/ROM/storage حسب الحاجة</span><span class="mm-leaf">on-spot instance</span></div></details><details class="mm-node"><summary>Lightsail</summary><div class="mm-kids"><span class="mm-leaf">virtual private server</span><span class="mm-leaf">تكوينات أقل · تطبيقات صغيرة</span></div></details><details class="mm-node"><summary>Containers</summary><div class="mm-kids"><span class="mm-leaf">ECR = Docker registry + resource-based permissions</span><span class="mm-leaf">ECS = نشر containers</span><span class="mm-leaf">Container = app + dependencies · portable</span></div></details><details class="mm-node"><summary>Elastic Beanstalk</summary><div class="mm-kids"><span class="mm-leaf">EC2 مُعد مسبقًا</span><span class="mm-leaf">provision + deploy تلقائي</span><span class="mm-leaf">PaaS</span></div></details><details class="mm-node"><summary>Lambda</summary><div class="mm-kids"><span class="mm-leaf">serverless · event-driven</span><span class="mm-leaf">auto scaling + patching + monitoring</span><span class="mm-leaf">pay-per-use (وقت التنفيذ)</span></div></details></div></div><div class="sec-foot"><button class="mark" data-mark="lecture-3#c3-map" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c3-qa"><div class="sec-head"><span class="sec-num">07</span><h2>أسئلة المحاضرة بإجاباتها</h2></div><p>أسئلة على المحاضرة، بصيغة الإمتحان، وتحتها سطر عربي، والإجابة مع سببها من السلايد.</p>
+<div class="qhead"><h3>اختيار من متعدد</h3><span class="qscore">10 سؤال</span></div>
+<details class="qa-box"><summary><span class="qtag">MCQ 1</span><span class="qs"><span class="en-q">Which AWS service is an on-demand computing service with resizable capacity?</span><span class="ar-q">أنهي خدمة حوسبة on-demand وبتكبر وتصغر؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">AWS Lambda</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Amazon EC2</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Amazon ECR</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">AWS Storage Gateway</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: <b>EC2</b> on-demand computing service، وليه resizable capacity، وتقدر تظبط الـ RAM والـ ROM والـ storage حسب الحاجة.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 2</span><span class="qs"><span class="en-q">Amazon Lightsail is described in the slides as:</span><span class="ar-q">Lightsail بتوصفها السلايدز إزاي؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">A container registry</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">A virtual private server</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">A serverless service</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">A data warehouse</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Lightsail = virtual private server</b>، تكويناته أقل من EC2، ومقصود بيها حل سريع وبسيط لتطبيقات صغيرة زي المدونات.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 3</span><span class="qs"><span class="en-q">Which service is a fully-managed Docker container registry?</span><span class="ar-q">أنهي خدمة registry للـ Docker containers؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">ECS</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">ECR</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">EKS</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Lambda</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>ECR</b>: fully-managed Docker container registry لتخزين وإدارة ونشر صور الـ containers، وبتستخدم resource-based permissions.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 4</span><span class="qs"><span class="en-q">Amazon ECS is mainly used to:</span><span class="ar-q">الـ ECS بتستخدم أساسًا في إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A</span><span dir="ltr">Deploy Docker-based containers</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Host relational databases</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Archive data</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Route internet traffic</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p><b>ECS</b> fully managed service لنشر <b>containers</b> مبنية على Docker.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 5</span><span class="qs"><span class="en-q">Why are container applications described as portable?</span><span class="ar-q">ليه تطبيقات الـ containers بتوصف بأنها portable؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">They need the same OS</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">They are independent of the underlying operating system</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">They run only on EC2</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">They require no dependencies</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>لأن الـ container بيحمل التطبيق وكل الـ dependencies بتاعته، ومستقل عن الـ OS اللي تحته، فبيتنقل بسهولة.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 6</span><span class="qs"><span class="en-q">AWS Elastic Beanstalk is which type of service?</span><span class="ar-q">Elastic Beanstalk نوعها إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">IaaS</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">PaaS</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">SaaS</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">FaaS</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: <b>PaaS</b> · سيرفر EC2 مُعد مسبقًا بياخد كودك وإعداداتك ويعمل provision وينشر الموارد المطلوبة.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 7</span><span class="qs"><span class="en-q">AWS Lambda is described as:</span><span class="ar-q">Lambda بتوصفها السلايدز إزاي؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">A virtual private server</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">A serverless computing service</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">A block storage service</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">A container registry</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Lambda</b> serverless: بتشغّل الكود ردًا على events من غير ما تدير infrastructure، وبتتعامل مع الـ scaling و الـ patching والـ monitoring.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 8</span><span class="qs"><span class="en-q">How is AWS Lambda priced?</span><span class="ar-q">الـ Lambda بتتحاسب إزاي؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Per month per instance</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Per GB stored</span></li><li class="opt right"><span class="ltr">C</span><span dir="ltr">Based on the time taken to execute the code</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Per API call only</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p><b>Pay-per-use</b>: الفاتورة على الوقت اللي الكود اشتغل فيه.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 9</span><span class="qs"><span class="en-q">Which is a stated use case for AWS Lambda in the slides?</span><span class="ar-q">من حالات استخدام Lambda في السلايد؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A</span><span dir="ltr">File processing triggered by S3</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Managing EBS snapshots</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Hosting MySQL</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Serving static DNS</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>السلايد ذكر: <b>File processing</b> لما ملف يتحط في S3، وWeb applications اللي بتكبر وتصغر مع الترافيك، وتطبيقات IoT.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 10</span><span class="qs"><span class="en-q">Which statement about control is correct per the slides?</span><span class="ar-q">مين بيتحكم في الموارد؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">AWS has full control of EC2</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">You have extensive control of EC2 while AWS has full control of some other services</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">You control every AWS service fully</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">No service gives you control</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: في خدمات زي <b>EC2</b> عندك تحكم واسع في الموارد، وفي خدمات تانية <b>AWS</b> هي اللي بتتحكم بالكامل.</p></div></details><div class="sec-foot"><button class="mark" data-mark="lecture-3#c3-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c3-recap"><div class="sec-head"><span class="sec-num">08</span><h2>خلاصة سريعة</h2></div><div class="recap"><h4>اللي لازم تخرج بيه من المحاضرة</h4>
+<ul>
+  <li>EC2: on-demand، resizable، وتتحكم في مواردها.</li>
+  <li>Lightsail: VPS بسيط ورخيص لتطبيقات صغيرة.</li>
+  <li>ECR = Docker registry، ECS = نشر containers.</li>
+  <li>Elastic Beanstalk = PaaS على EC2 جاهز.</li>
+  <li>Lambda = serverless، event-driven، والدفع على وقت التنفيذ.</li>
+</ul>
+</div><details class="recall"><summary>1. إيه الفرق بين EC2 و Lambda في كلمة؟</summary><div class="ans">EC2 سيرفر بتتحكم في موارده، وLambda بتشغّل كود من غير سيرفر تديره وبتدفع على وقت التنفيذ.</div></details><details class="recall"><summary>2. ليه الـ containers portable؟</summary><div class="ans">لأن الـ container شايل التطبيق وكل الـ dependencies بتاعته، ومستقل عن الـ OS اللي تحته.</div></details><details class="recall"><summary>3. Elastic Beanstalk نوعها إيه؟</summary><div class="ans">PaaS: سيرفر EC2 مُعد مسبقًا بياخد كودك ويعمل provision وينشر الموارد تلقائيًا.</div></details><div class="sec-foot"><button class="mark" data-mark="lecture-3#c3-recap" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+  </main>
+</div>
+
+<button class="totop" id="toTop" aria-label="لفوق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js?v=d6042783"></script>
+<script src="assets/interactive.js?v=41406ab1"></script>
+</body>
+</html>

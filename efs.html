@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060a13">
+<title>Amazon EFS | مراجعة Cloud</title>
+<meta name="description" content="مراجعة Cloud Computing: شرح بالعامية، ملخصات من السلايدز، خرائط ذهنية، وأسئلة بإجاباتها.">
+<link rel="stylesheet" href="assets/style.css?v=7ed9d83b">
+<script>try{var d=document.documentElement;try{localStorage.removeItem('osfinal.v1.en');}catch(e){}var t=localStorage.getItem('osfinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('osfinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
+</head>
+<body data-page="efs">
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="index.html">
+    <span class="logo">CC</span>
+    <span class="bt"><b>مراجعة Cloud</b><span>CLOUD COMPUTING</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn" id="sideBtn" aria-label="إخفاء القائمة" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-panel" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M15 4v16"/></svg></button>
+  <button class="icon-btn" id="searchBtn" aria-label="بحث في المحتوى"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الفاتح والغامق" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-moon" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11z"/></svg><svg viewBox="0 0 24 24" class="ic-sun" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.1 6.1 4.5 4.5M19.5 19.5l-1.6-1.6M17.9 6.1l1.6-1.6M4.5 19.5l1.6-1.6"/></svg></button>
+  <div class="prog-pill" title="نسبة اللي خلصته"><span class="ring"></span><span class="pv">0%</span></div>
+</header>
+
+<div class="search-wrap" id="searchWrap">
+  <div class="search-box">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="دوّر في محتوى الصفحات… (Belady، safe sequence، LRU)" autocomplete="off" spellcheck="false">
+      <span class="search-kbd">ESC</span>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="sr-foot">البحث بيدوّر جوه الشرح والجداول، مش في العناوين بس.</div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head"><span>MENU</span>
+      <button class="icon-btn" id="closeMenu" aria-label="إغلاق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="side-scroll"><div class="nav-group"><p class="gl">الصفحات</p>
+<a class="nav-link" href="index.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></span><span class="nm">الرئيسية</span></a>
+</div>
+<div class="nav-group"><p class="gl">المحاضرات</p>
+<a class="nav-link" href="lecture-1.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">1 · Computing Paradigms</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">2 · Cloud Architecture</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-3.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">3 · AWS Compute</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-4.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">4 · AWS Storage</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-5.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">5 · Web Service</span><span class="tag">MCQ</span></a>
+</div>
+<div class="nav-group"><p class="gl">السكاشن</p>
+<a class="nav-link" href="section-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">س2 · EC2</span><span class="tag">سكشن</span></a>
+<a class="nav-link" href="section-4-1.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">س4 · PEM/PPK/RDP</span><span class="tag">سكشن</span></a>
+<a class="nav-link" href="storage-ebs-s3-efs.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">EBS/S3/EFS</span><span class="tag">سكشن</span></a>
+<a class="nav-link active" href="efs.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">EFS</span><span class="tag">سكشن</span></a>
+<a class="nav-link" href="elb.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">ELB</span><span class="tag">سكشن</span></a>
+<a class="nav-link" href="placement-groups.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">Placement Groups</span><span class="tag">سكشن</span></a>
+</div>
+<div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
+<a href="#efs-def">إيه هو الـ EFS</a>
+<a href="#efs-feat">الخصائص الأساسية</a>
+<a href="#efs-zone">Regional مقابل One Zone</a>
+<a href="#efs-perf">أوضاع الأداء (Performance Modes)</a>
+<a href="#efs-thru">أوضاع الـ Throughput</a>
+<a href="#efs-conn">إزاي الـ EC2 بيتوصل بالـ EFS</a>
+<a href="#efs-vpc">الـ VPC</a>
+<a href="#efs-map">خريطة السكشن</a>
+<a href="#efs-qa">أسئلة السكشن بإجاباتها</a>
+<a href="#efs-recap">خلاصة سريعة</a>
+</nav></div></div>
+    <div class="side-foot"><b>المصدر:</b> سلايدز المحاضرات والسكاشن.</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <button class="side-handle" id="sideHandle" aria-label="إظهار القائمة"><svg viewBox="0 0 24 24" class="ic-panelopen" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/><path d="m14 9 3 3-3 3"/></svg><span>القائمة</span></button>
+
+  <main class="content">
+<div class="hero" id="top"><span class="eyebrow">CLOUD COMPUTING · EFS</span><h1>Amazon EFS</h1><p class="lead">السكشن ده عن التخزين المشترك: إيه هو EFS، خصائصه، Regional مقابل One Zone، أوضاع الأداء والـ throughput، وإزاي الـ EC2 بيتوصل بيه.</p><div class="chips"><span class="chip"><span class="n">NFS</span>TCP 2049</span><span class="chip"><span class="n">Regional</span>multi-AZ</span><span class="chip"><span class="n">One Zone</span>أرخص</span></div><div class="pbar" data-pagebar="efs"><i></i></div><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">خلصت <span data-pagelabel>0%</span> من الصفحة دي</p></div>
+<section class="sec" id="efs-def"><div class="sec-head"><span class="sec-num">01</span><h2>إيه هو الـ EFS</h2></div>
+<ul>
+  <li><b>EFS = Elastic File System</b>.</li>
+  <li><b>Fully managed file storage service</b> من AWS.</li>
+  <li><b>Shared storage</b>: كذا EC2 instance بيوصلوا له في نفس الوقت.</li>
+  <li>الملفات بتتوصل عليها عبر الشبكة باستخدام <b>NFS</b> (Network File System).</li>
+</ul>
+<div class="key" data-label="الفكرة في سطر"><p><b>Many EC2 instances → one shared file system</b>: سيرفرات كتير على نظام ملفات واحد.</p></div>
+<div class="sec-foot"><button class="mark" data-mark="efs#efs-def" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="efs-feat"><div class="sec-head"><span class="sec-num">02</span><h2>الخصائص الأساسية</h2></div>
+<ul>
+  <li><b>Shared file storage</b> للـ EC2 instances.</li>
+  <li>بيتوصل بـ instances في <b>أكتر من AZ</b>.</li>
+  <li><b>Supports only Linux EC2 instances</b>.</li>
+  <li><b>Pay as you use</b>.</li>
+  <li><b>Scalability</b>: من غير ما تعمل provision للـ storage.</li>
+  <li><b>Standard class</b> و<b>IA storage class</b>.</li>
+  <li><b>EFS Lifecycle Management</b>.</li>
+</ul>
+<div class="sec-foot"><button class="mark" data-mark="efs#efs-feat" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="efs-zone"><div class="sec-head"><span class="sec-num">03</span><h2>Regional مقابل One Zone</h2></div>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>Regional</th><th>One Zone</th></tr></thead><tbody><tr><th>البيانات بتتخزن <b><span class="en">redundantly</span></b> على أكتر من <span class="en">AZ</span> في نفس الـ <span class="en">Region</span></th><td>البيانات في <b><span class="en">AZ</span> واحدة</b></td></tr><tr><th>أعلى <b><span class="en">availability</span></b> ومقاومة لفشل الـ <span class="en">AZ</span></th><td><b><span class="en">Lower-cost</span></b></td></tr><tr><th>عادةً أغلى من <span class="en">One Zone</span></th><td>أقل <span class="en">availability</span> ومقاومة لفشل الـ <span class="en">AZ</span></td></tr></tbody></table></div><p class="tbl-cap">المقارنة زي ما هي في السلايد</p>
+<div class="warn" data-label="خد بالك من الجملة دي"><p><b>Regional / One Zone</b> بيوصفوا <b>طريقة تخزين بيانات EFS</b>، مش بالضرورة مكان تشغيل الـ EC2 instances.</p></div>
+<div class="sec-foot"><button class="mark" data-mark="efs#efs-zone" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="efs-perf"><div class="sec-head"><span class="sec-num">04</span><h2>أوضاع الأداء (Performance Modes)</h2></div>
+<p>أوضاع الأداء بتحدد خصائص الأداء، خصوصًا الـ <b>latency</b> والقدرة على تحمل عمليات الـ I/O.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>General Purpose</th><th>Max I/O</th></tr></thead><tbody><tr><th><b><span class="en">Default performance mode</span></b></th><td><b><span class="en">Previous-generation mode</span></b></td></tr><tr><th><b><span class="en">Lowest latency</span></b></th><td>معمول لـ <b><span class="en">higher aggregate IOPS</span> و<span class="en">throughput</span></b></td></tr><tr><th>مناسب لأغلب الـ <span class="en">workloads</span></th><td><b><span class="en">Higher latency</span></b> من <span class="en">General Purpose</span></td></tr><tr><th>أمثلة: <span class="en">Web Servers</span> · <span class="en">General File Serving</span></th><td>مش للشغل اللي الـ <span class="en">low latency</span> هو المطلب الأساسي فيه</td></tr></tbody></table></div><p class="tbl-cap">من السلايد</p>
+<div class="sec-foot"><button class="mark" data-mark="efs#efs-perf" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="efs-thru"><div class="sec-head"><span class="sec-num">05</span><h2>أوضاع الـ Throughput</h2></div>
+<p>أوضاع الـ throughput بتحدد إزاي النظام بيوفر معدل نقل البيانات.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>Elastic</th><th>Provisioned</th><th>Bursting</th></tr></thead><tbody><tr><th>بيتظبط على الـ <span class="en">demand</span> الفعلي: <span class="en">demand</span> عالي = <span class="en">throughput</span> أعلى، <span class="en">demand</span> قليل = أقل</th><td>أنت بتحدد المعدل المطلوب</td><td>مرتبط بحجم البيانات المخزنة</td></tr><tr><th><b>موصى بيه لأغلب الـ <span class="en">workloads</span></b></th><td>مستقل عن حجم البيانات، فمفيد لو محتاج معدل ثابت ومتوقع (مثال السلايد: 256 <span class="en">MiB</span>/<span class="en">s</span>) سواء خزنت 10 <span class="en">GB</span> أو 1 <span class="en">TB</span></td><td>بيانات أكتر = <span class="en">baseline</span> أعلى، والـ <b><span class="en">burst credits</span></b> بتسمح تتخطى الـ <span class="en">baseline</span> لفترة محدودة</td></tr></tbody></table></div><p class="tbl-cap">التلات أوضاع زي ما هي في السلايد</p>
+<div class="sec-foot"><button class="mark" data-mark="efs#efs-thru" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="efs-conn"><div class="sec-head"><span class="sec-num">06</span><h2>إزاي الـ EC2 بيتوصل بالـ EFS</h2></div>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الخطوة</th><th>التفاصيل</th></tr></thead><tbody><tr><th>1</th><td>الـ <span class="en">EC2</span> محتاج <b><span class="en">network access</span></b> للـ <span class="en">EFS</span></td></tr><tr><th>2</th><td>الـ <span class="en">EFS</span> بيوفر <span class="en">network endpoint</span> اسمه <b><span class="en">Mount Target</span></b></td></tr><tr><th>3</th><td>الـ <span class="en">EC2</span> بيتوصل بالـ <span class="en">Mount Target</span> باستخدام بروتوكول <b><span class="en">NFS</span></b> على <b><span class="en">TCP</span> 2049</b></td></tr><tr><th>4</th><td>الاتصال لازم يكون مسموح بقواعد الـ <b><span class="en">Security Group</span></b></td></tr></tbody></table></div><p class="tbl-cap">من السلايد</p>
+<div class="sec-foot"><button class="mark" data-mark="efs#efs-conn" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="efs-vpc"><div class="sec-head"><span class="sec-num">07</span><h2>الـ VPC</h2></div>
+<ul>
+  <li><b>VPC = Virtual Private Cloud</b>.</li>
+  <li>شبكة افتراضية <b>logically isolated</b> في AWS.</li>
+  <li>بتنظّم الموارد وتتحكم في إعدادات الشبكة بتاعتها.</li>
+  <li>الـ <b>EC2 instances</b> والـ <b>EFS Mount Targets</b> بيتواصلوا من خلال شبكة الـ VPC، وكل واحد في <b>Subnet</b> جوه الـ AZ بتاعته.</li>
+</ul>
+<div class="sec-foot"><button class="mark" data-mark="efs#efs-vpc" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="efs-map"><div class="sec-head"><span class="sec-num">08</span><h2>خريطة السكشن</h2></div><div class="mm"><div class="mm-bar"><span class="mm-hint">اضغط على أي عقدة تفتحها</span><button class="btn mm-btn" data-mm="open">افتح الكل</button><button class="btn mm-btn" data-mm="close">اقفل الكل</button></div><div class="mm-root">EFS</div><div class="mm-tree"><details class="mm-node" open><summary>التعريف</summary><div class="mm-kids"><span class="mm-leaf">Elastic File System</span><span class="mm-leaf">fully managed · shared</span><span class="mm-leaf">NFS</span></div></details><details class="mm-node"><summary>الخصائص</summary><div class="mm-kids"><span class="mm-leaf">Linux بس · multi-AZ</span><span class="mm-leaf">pay as you use · scalability</span><span class="mm-leaf">Standard · IA · Lifecycle</span></div></details><details class="mm-node"><summary>التخزين</summary><div class="mm-kids"><span class="mm-leaf">Regional · redundant · أغلى</span><span class="mm-leaf">One Zone · أرخص · أقل availability</span></div></details><details class="mm-node"><summary>الأداء</summary><div class="mm-kids"><span class="mm-leaf">General Purpose · أقل latency</span><span class="mm-leaf">Max I/O · IOPS أعلى · latency أعلى</span></div></details><details class="mm-node"><summary>Throughput</summary><div class="mm-kids"><span class="mm-leaf">Elastic · على الـ demand</span><span class="mm-leaf">Provisioned · مستقل عن الحجم</span><span class="mm-leaf">Bursting · مرتبط بالحجم + credits</span></div></details><details class="mm-node"><summary>الاتصال</summary><div class="mm-kids"><span class="mm-leaf">Mount Target + NFS TCP 2049</span><span class="mm-leaf">Security Group</span><span class="mm-leaf">VPC · Subnets</span></div></details></div></div><div class="sec-foot"><button class="mark" data-mark="efs#efs-map" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="efs-qa"><div class="sec-head"><span class="sec-num">09</span><h2>أسئلة السكشن بإجاباتها</h2></div><p>أسئلة على السكشن، بصيغة الإمتحان، وتحتها سطر عربي، والإجابة مع سببها من السلايد.</p>
+<div class="qhead"><h3>اختيار من متعدد</h3><span class="qscore">17 سؤال</span></div>
+<details class="qa-box"><summary><span class="qtag">MCQ 1</span><span class="qs"><span class="en-q">EFS stands for:</span><span class="ar-q">EFS اختصار إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A</span><span dir="ltr">Elastic File System</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Elastic File Storage</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">External File Service</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Elastic Format Storage</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p><b>EFS = Elastic File System</b>، خدمة file storage مُدارة بالكامل من AWS.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 2</span><span class="qs"><span class="en-q">EFS is described as:</span><span class="ar-q">الـ EFS توصف إزاي؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">A block device for one instance</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">A fully managed file storage service shared by many EC2 instances</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">An object store</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">A database engine</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Fully managed file storage</b>، و<b>shared storage</b>: كذا EC2 instance بيوصلوا له في نفس الوقت.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 3</span><span class="qs"><span class="en-q">Files on EFS are accessed over the network using:</span><span class="ar-q">الملفات بتتوصل عليها إزاي؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">SMB</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">NFS (Network File System)</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">FTP</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">SSH</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>NFS = Network File System</b> عبر الشبكة.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 4</span><span class="qs"><span class="en-q">EFS supports which EC2 instances?</span><span class="ar-q">الـ EFS بتدعم أنهي instances؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Windows only</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Linux only</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Both Linux and Windows</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Only GPU instances</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: <b>Supports only Linux EC2 instances</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 5</span><span class="qs"><span class="en-q">Which is true about EFS scalability?</span><span class="ar-q">الـ scalability في EFS؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">You must provision storage in advance</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">No need to provision storage</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">It caps at 1 TB</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">It grows only nightly</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Scalability (no need to provision storage)</b>: بتكبر لوحدها، وبتدفع على اللي بتستخدمه.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 6</span><span class="qs"><span class="en-q">EFS storage classes mentioned are:</span><span class="ar-q">أنهي storage classes في السلايد؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A</span><span dir="ltr">Standard and IA</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Hot and Cold</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">gp2 and io1</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Regional and Global</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p><b>Standard class</b> و<b>IA storage class</b>، ومعاهم <b>EFS Lifecycle Management</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 7</span><span class="qs"><span class="en-q">A Regional EFS file system stores data:</span><span class="ar-q">الـ Regional بيخزن البيانات فين؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">In a single AZ</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Redundantly across multiple AZs in one Region</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">In multiple Regions</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">On one instance</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Redundantly across multiple AZs</b> في نفس الـ Region، فبيبقى أعلى availability وأغلى من One Zone.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 8</span><span class="qs"><span class="en-q">One Zone is:</span><span class="ar-q">الـ One Zone إيه وضعها؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">More expensive and more resilient</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Lower-cost with lower availability and resilience to an AZ failure</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">The default</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Multi-Region</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Lower-cost</b>، بس <b>lower availability and resilience</b> لو الـ AZ وقعت، لأن البيانات في AZ واحدة.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 9</span><span class="qs"><span class="en-q">Regional and One Zone describe:</span><span class="ar-q">Regional وOne Zone بيوصفوا إيه بالظبط؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Where your EC2 instances run</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">How EFS data is stored</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">The VPC layout</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">The NFS version</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: بيوصفوا <b>طريقة تخزين بيانات EFS</b>، مش مكان تشغيل الـ EC2 instances بالضرورة.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 10</span><span class="qs"><span class="en-q">Which performance mode is the default with the lowest latency?</span><span class="ar-q">أنهي performance mode هو الافتراضي وأقل latency؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Max I/O</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">General Purpose</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Bursting</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Provisioned</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>General Purpose</b>: الافتراضي، أقل latency، ومناسب لأغلب الـ workloads زي web servers والـ file serving.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 11</span><span class="qs"><span class="en-q">Max I/O performance mode is:</span><span class="ar-q">الـ Max I/O إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">The default</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">A previous-generation mode built for higher aggregate IOPS and throughput with higher latency</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">For low latency only</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Only for Windows</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Previous-generation</b>، معمول لـ <b>higher aggregate IOPS وthroughput</b>، بس latency أعلى، ومش للشغل اللي الـ latency فيه هو الأهم.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 12</span><span class="qs"><span class="en-q">Elastic throughput mode:</span><span class="ar-q">الـ Elastic throughput بيعمل إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Needs you to pick a rate</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Adjusts automatically to actual application demand</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Is linked to stored data</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Is fixed at 256 MiB/s</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>بيتظبط أوتوماتيك على الـ demand</b>، وبيزيد وينقص مع الـ workload، وهو الموصى بيه لأغلب الحالات.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 13</span><span class="qs"><span class="en-q">Provisioned throughput means:</span><span class="ar-q">الـ Provisioned throughput معناه إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Throughput follows stored data</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">You specify the required throughput independent of stored data</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Throughput is always 256 MiB/s</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Throughput bursts only</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>أنت بتحدد الـ throughput، وهو <b>مستقل عن حجم البيانات</b>، فبيبقى مفيد لو محتاج معدل ثابت ومتوقع.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 14</span><span class="qs"><span class="en-q">In Bursting throughput:</span><span class="ar-q">الـ Bursting بيمشي إزاي؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Throughput is independent of data</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Throughput is linked to the amount of data stored, and burst credits allow exceeding the baseline</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">You set a fixed rate</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">It is the default mode</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>مرتبط بحجم البيانات المخزنة</b>: بيانات أكتر = baseline أعلى، والـ <b>burst credits</b> بتسمح تتخطى الـ baseline لفترات محدودة.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 15</span><span class="qs"><span class="en-q">Which port does NFS use for the EFS connection?</span><span class="ar-q">الـ NFS بيستخدم أنهي port؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">TCP 22</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">TCP 2049</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">TCP 3389</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">TCP 443</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: <b>NFS (TCP 2049)</b> بين الـ EC2 والـ Mount Target.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 16</span><span class="qs"><span class="en-q">A Mount Target is:</span><span class="ar-q">الـ Mount Target إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">The EFS storage itself</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">A network endpoint that EC2 connects to</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">A security group</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">A subnet</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Network endpoint</b> بيوفره الـ EFS، والـ EC2 بيتوصل بيه بـ NFS، والاتصال لازم يكون مسموح بقواعد الـ <b>Security Group</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 17</span><span class="qs"><span class="en-q">VPC stands for:</span><span class="ar-q">VPC اختصار إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A</span><span dir="ltr">Virtual Private Cloud</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Virtual Public Cluster</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Verified Private Connection</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Virtual Protocol Container</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p><b>Virtual Private Cloud</b>: شبكة افتراضية معزولة منطقيًا في AWS، والـ EC2 والـ Mount Targets بيتواصلوا من خلالها.</p></div></details><div class="sec-foot"><button class="mark" data-mark="efs#efs-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="efs-recap"><div class="sec-head"><span class="sec-num">10</span><h2>خلاصة سريعة</h2></div><div class="recap"><h4>اللي لازم تخرج بيه من السكشن</h4>
+<ul>
+  <li>EFS = file storage مشترك عبر NFS، مُدار بالكامل، ولينكس بس.</li>
+  <li>Regional = بيانات على أكتر من AZ وأعلى availability، One Zone = أرخص وأقل مقاومة.</li>
+  <li>Performance: General Purpose (افتراضي، أقل latency) وMax I/O (IOPS أعلى، latency أعلى).</li>
+  <li>Throughput: Elastic (الأفضل لأغلب الحالات) · Provisioned (رقم تحدده) · Bursting (مرتبط بالحجم).</li>
+  <li>الاتصال: Mount Target + NFS على TCP 2049 + قواعد Security Group، كله جوه VPC.</li>
+</ul>
+</div><details class="recall"><summary>1. إمتى أختار Provisioned throughput؟</summary><div class="ans">لما أحتاج معدل نقل ثابت ومتوقع مش متأثر بحجم البيانات المخزنة.</div></details><details class="recall"><summary>2. إيه دور الـ Mount Target؟</summary><div class="ans">هو الـ network endpoint اللي الـ EC2 بيتوصل بيه بالـ EFS عبر NFS، والـ Security Group بتحدد هل الاتصال مسموح.</div></details><div class="sec-foot"><button class="mark" data-mark="efs#efs-recap" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+  </main>
+</div>
+
+<button class="totop" id="toTop" aria-label="لفوق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js?v=2cf39d63"></script>
+<script src="assets/interactive.js?v=564d79ca"></script>
+</body>
+</html>

@@ -1468,3 +1468,38 @@ html[data-theme="light"] .vplayer .vrow.playing{background:rgba(168,100,0,.10); 
 /* mark-done sits at the end of the card, after the content */
 .sec-foot{display:flex; justify-content:flex-end; margin-top:16px; padding-top:2px}
 .sec-foot .mark{height:32px; padding:0 12px}
+
+/* ---- operational visuals for hard terms ---- */
+.viz{margin:14px 0;padding:12px 14px;border:1px solid var(--line,rgba(255,255,255,.1));border-radius:14px;background:rgba(255,255,255,.02)}
+.viz svg{display:block;width:100%;height:auto;max-width:640px;margin:0 auto}
+.viz figcaption{margin-top:10px;font-size:13.5px;line-height:1.7;color:var(--dim,#9aa7b4)}
+.viz .vz-t{font-size:13px;font-weight:700;color:var(--gold,#ffb545);margin-bottom:6px}
+.viz text{font-family:inherit}
+/* ---- active recall at the end of a section ---- */
+.ask{margin-top:16px;border:1px solid rgba(255,181,69,.28);border-radius:14px;padding:12px 14px;background:rgba(255,181,69,.05)}
+.ask>p{margin:0 0 8px;font-weight:700}
+.ask details summary{cursor:pointer;color:var(--gold,#ffb545);font-weight:600;font-size:14px}
+.ask .ans{margin:8px 0 0;line-height:1.8}
+/* ---- rating buttons ---- */
+.rate{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.rate button{cursor:pointer;font:inherit;font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:transparent;color:inherit}
+.rate button[aria-pressed="true"]{border-color:rgba(255,181,69,.7);background:rgba(255,181,69,.16)}
+.rate .r-again[aria-pressed="true"]{border-color:rgba(255,120,120,.7);background:rgba(255,120,120,.16)}
+.rate .r-easy[aria-pressed="true"]{border-color:rgba(120,220,170,.7);background:rgba(120,220,170,.16)}
+/* ---- mcq feedback ---- */
+.qa-box .opt{cursor:pointer}
+.qa-box .opt.pick-right{border-color:rgba(120,220,170,.8);background:rgba(120,220,170,.14)}
+.qa-box .opt.pick-wrong{border-color:rgba(255,120,120,.8);background:rgba(255,120,120,.14)}
+.qa-box .fb{display:none;margin-top:8px;font-size:13.5px;font-weight:700}
+.qa-box.answered .fb{display:block}
+.qa-box .fb.ok{color:#7fdcaa}
+.qa-box .fb.no{color:#ff8f8f}
+.retry-wrong{margin:14px 0 4px;cursor:pointer;font:inherit;font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,181,69,.5);background:rgba(255,181,69,.12);color:inherit}
+.retry-wrong[hidden]{display:none}
+/* ---- home queue ---- */
+.due{margin:0;padding:0;list-style:none}
+.due li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:14px}
+.due li:last-child{border-bottom:0}
+.due a{color:var(--gold,#ffb545);text-decoration:none;font-weight:600}
+.due .d-when{font-size:12px;color:var(--dim,#9aa7b4)}
+.due-empty{color:var(--dim,#9aa7b4);font-size:14px;margin:0}

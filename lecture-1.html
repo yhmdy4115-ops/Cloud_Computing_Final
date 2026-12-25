@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060a13">
+<title>محاضرة 1 · Computing Paradigms | مراجعة Cloud</title>
+<meta name="description" content="مراجعة Cloud Computing: شرح بالعامية، ملخصات من السلايدز، خرائط ذهنية، وأسئلة بإجاباتها.">
+<link rel="stylesheet" href="assets/style.css?v=f49f0d8d">
+<script>try{var d=document.documentElement;try{localStorage.removeItem('osfinal.v1.en');}catch(e){}var t=localStorage.getItem('osfinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('osfinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
+</head>
+<body data-page="lecture-1">
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="index.html">
+    <span class="logo">CC</span>
+    <span class="bt"><b>مراجعة Cloud</b><span>CLOUD COMPUTING</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn" id="sideBtn" aria-label="إخفاء القائمة" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-panel" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M15 4v16"/></svg></button>
+  <button class="icon-btn" id="searchBtn" aria-label="بحث في المحتوى"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الفاتح والغامق" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-moon" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11z"/></svg><svg viewBox="0 0 24 24" class="ic-sun" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.1 6.1 4.5 4.5M19.5 19.5l-1.6-1.6M17.9 6.1l1.6-1.6M4.5 19.5l1.6-1.6"/></svg></button>
+  <div class="prog-pill" title="نسبة اللي خلصته"><span class="ring"></span><span class="pv">0%</span></div>
+</header>
+
+<div class="search-wrap" id="searchWrap">
+  <div class="search-box">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="دوّر في محتوى الصفحات… (Belady، safe sequence، LRU)" autocomplete="off" spellcheck="false">
+      <span class="search-kbd">ESC</span>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="sr-foot">البحث بيدوّر جوه الشرح والجداول، مش في العناوين بس.</div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head"><span>MENU</span>
+      <button class="icon-btn" id="closeMenu" aria-label="إغلاق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="side-scroll"><div class="nav-group"><p class="gl">الصفحات</p>
+<a class="nav-link" href="index.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></span><span class="nm">الرئيسية</span></a>
+</div>
+<div class="nav-group"><p class="gl">المحاضرات</p>
+<a class="nav-link active" href="lecture-1.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 1 · Computing Paradigms</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 2 · Cloud Architecture</span><span class="tag">MCQ</span></a>
+</div>
+<div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
+<a href="#c1-what">المحاضرة دي بتتكلم عن إيه</a>
+<a href="#c1-def">تعريف الـ Cloud Computing</a>
+<a href="#c1-char">الخمس خصائص بتاعة NIST</a>
+<a href="#c1-deploy">نماذج النشر الأربعة</a>
+<a href="#c1-service">نماذج الخدمة: IaaS و PaaS و SaaS</a>
+<a href="#c1-map">خريطة المحاضرة</a>
+<a href="#c1-qa">أسئلة المحاضرة بإجاباتها</a>
+<a href="#c1-recap">خلاصة سريعة</a>
+</nav></div></div>
+    <div class="side-foot"><b>المصدر:</b> سلايدز د. وائل وملفات الـ Summary والـ MCQs وملف المراجعة النهائي.</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <button class="side-handle" id="sideHandle" aria-label="إظهار القائمة"><svg viewBox="0 0 24 24" class="ic-panelopen" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/><path d="m14 9 3 3-3 3"/></svg><span>القائمة</span></button>
+
+  <main class="content">
+<div class="hero" id="top"><span class="eyebrow">CLOUD COMPUTING · LECTURE 1</span><h1>مقدمة الـ Cloud Computing</h1><p class="lead">المحاضرة دي بتعرّف الـ cloud من الأول: مكونات الـ on-premise، تعريف الـ cloud، تاريخها، الخمس خصائص بتاعة NIST، نماذج النشر الأربعة، ونماذج الخدمة التلاتة. الملخص ده مبني على سلايدز المحاضرة نفسها.</p><div class="chips"><span class="chip"><span class="n">01</span>الـ on-premise</span><span class="chip"><span class="n">05</span>خصائص NIST</span><span class="chip"><span class="n">4</span>نماذج نشر</span><span class="chip"><span class="n">3</span>نماذج خدمة</span></div><div class="pbar" data-pagebar="lecture-1"><i></i></div><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">خلصت <span data-pagelabel>0%</span> من الصفحة دي</p></div>
+<section class="sec" id="c1-what"><div class="sec-head"><span class="sec-num">01</span><h2>المحاضرة دي بتتكلم عن إيه</h2></div>
+<p>المحاضرة بتجاوب على سؤال واحد: <b>إيه اللي بيتغير لما نسيب السيرفرات اللي عندنا ونروح للسحابة؟</b> عشان تجاوب، لازم تعرف الأول إيه اللي كان موجود قبلها.</p>
+<h3>قبل السحابة: الـ On-premise</h3>
+<p>كل حاجة عندك في المكان بتاعك، ومقسومة تلات حتت:</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>المكوّن</th><th>فيه إيه</th></tr></thead><tbody><tr><th><span class="en">Infrastructure</span></th><td><span class="en">Data Center</span>، <span class="en">Power Supply</span>، <span class="en">Physical Security</span></td></tr><tr><th><span class="en">Hardware</span></th><td><span class="en">Servers</span>، <span class="en">Storage Devices</span>، <span class="en">Network Equipment</span>، <span class="en">Power</span> و <span class="en">Cooling</span></td></tr><tr><th><span class="en">Software</span></th><td><span class="en">Operating Systems</span>، <span class="en">Database Management Systems</span>، <span class="en">Network Management Software</span>، <span class="en">Security Software</span></td></tr></tbody></table></div><p class="tbl-cap">مكونات الـ <span class="en">on-premise</span> زي ما هي في السلايد</p>
+<p>الخلاصة: كل حاجة بتبنيها وتشتريها وتصونها بنفسك. الـ cloud جت تنقل الجزء ده لمزوّد خارجي.</p>
+<div class="sec-foot"><button class="mark" data-mark="lecture-1#c1-what" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c1-def"><div class="sec-head"><span class="sec-num">02</span><h2>تعريف الـ Cloud Computing</h2></div>
+<p>التعريف البسيط في السلايد: <b>تخزين والوصول للبيانات والبرامج عن طريق الإنترنت من مكان بعيد، بدل الهارد بتاع جهازك</b>.</p>
+<p>والتعريف الرسمي:</p>
+<div class="quote" data-label="NIST">«a paradigm for enabling network access to a scalable and elastic pool of shareable physical or virtual resources with self-service provisioning and administration on-demand»</div>
+<p>يعني إيه بالبلدي: pool من الموارد (فيزيائية أو افتراضية) بتتشارك، بتكبر وتصغر على حسب الطلب، والمستخدم بيطلبها بنفسه من غير ما حد ينفذله حاجة بإيده.</p>
+<h3>التاريخ في سطرين</h3>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>السنة</th><th>الحدث</th></tr></thead><tbody><tr><th>2002</th><td><span class="en">Amazon Web Services</span> (<span class="en">AWS</span>) · خلّت المطورين يبنوا تطبيقات بشكل مستقل</td></tr><tr><th>2006</th><td><span class="en">Amazon S3</span> و <span class="en">Amazon EC2</span></td></tr><tr><th>2008</th><td><span class="en">NASA</span> أول <span class="en">open-source software</span> لنشر <span class="en">private</span> و <span class="en">hybrid clouds</span></td></tr><tr><th>2010</th><td><span class="en">Microsoft Azure</span></td></tr><tr><th>2011</th><td><span class="en">IBM SmartCloud</span></td></tr></tbody></table></div><p class="tbl-cap">الخط الزمني زي ما هو مرسوم في السلايد</p>
+<div class="sec-foot"><button class="mark" data-mark="lecture-1#c1-def" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c1-char"><div class="sec-head"><span class="sec-num">03</span><h2>الخمس خصائص بتاعة NIST</h2></div>
+<p>الـ NIST عرّفت الـ cloud بخمس خصائص. أي حاجة ناقصة فيها، مش cloud بالتعريف ده.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الخاصية</th><th>معناها</th></tr></thead><tbody><tr><th><span class="en">On-Demand Self-Service</span></th><td>المستخدم بيطلب الخدمة وياخدها من غير أدمن ينفذها بإيده؛ الطلب والتنفيذ <span class="en">automated</span></td></tr><tr><th><span class="en">Broad Network Access</span></th><td>الخدمة متاحة بشبكة عادية، ومن أجهزة كتير: لابتوب، ديسكتوب، تابلت، موبايل</td></tr><tr><th><span class="en">Resource Pooling</span></th><td>الموارد اللي مش مستخدمة عند عميل بتتستخدم عند عميل تاني، وغالبًا بيتحقق بالـ <span class="en">virtualization</span></td></tr><tr><th><span class="en">Rapid Elasticity</span></th><td>بتكبر مع الطلب وبتصغر لما الطلب يقل، والاتنين بيتعملوا تلقائي بـ <span class="en">trigger</span></td></tr><tr><th><span class="en">Measured Service</span></th><td>الاستخدام بيتقاس (وقت، <span class="en">bandwidth</span>، بيانات)، وده اللي بيخلي الـ <span class="en">pay as you go</span> ممكن</td></tr></tbody></table></div><p class="tbl-cap">الخمس خصائص بتاعة <span class="en">NIST</span> بشرح السلايد</p><div class="onething"><span class="lbl">★ لو مش فاكر غير حاجة واحدة</span><p>
+لو نسيت الخمسة، افتكرهم كده: <b>أنا بطلب لوحدي (self-service) · من أي جهاز (broad access) · موارد مشتركة (pooling) · بتكبر وتصغر لوحدها (elasticity) · وبندفع على اللي استخدمناه (measured)</b>.
+</p></div>
+<div class="sec-foot"><button class="mark" data-mark="lecture-1#c1-char" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c1-deploy"><div class="sec-head"><span class="sec-num">04</span><h2>نماذج النشر الأربعة</h2></div>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>النموذج</th><th>مين بيملكه وفين</th></tr></thead><tbody><tr><th><span class="en">Public</span></th><td>كل الأنظمة والموارد عند مزوّد خارجي، وبتتشارك بين منظمات كتير عبر الإنترنت</td></tr><tr><th><span class="en">Private</span></th><td>مبنية ومدارة ومملوكة لمنظمة واحدة، ومستضافة في الداتا سنترز بتاعتها (<span class="en">on-prem</span>)؛ تحكم وأمان أكتر</td></tr><tr><th><span class="en">Hybrid</span></th><td>اتنين أو أكتر من النماذج مع بعض، لكن كل سحابة منفصلة ومترابطة مش مخلوطة</td></tr><tr><th><span class="en">Community</span></th><td>سحابة <span class="en">semi-public</span> بين مجموعة منظمات ليها نفس الاهتمامات، وبيتشاركوا مسؤولية الصيانة</td></tr></tbody></table></div><p class="tbl-cap">نماذج النشر زي ما هي في السلايد</p>
+<p>الفرق العملي بينهم في كلمتين: <b>مين بيملك</b> و<b>مين بيشارك</b>. الـ public بتشارك كل الناس، الـ private ليك لوحدك، الـ community لمجموعة محددة، والـ hybrid خليط من غير خلط.</p>
+<div class="sec-foot"><button class="mark" data-mark="lecture-1#c1-deploy" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c1-service"><div class="sec-head"><span class="sec-num">05</span><h2>نماذج الخدمة: IaaS و PaaS و SaaS</h2></div>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>النموذج</th><th>بيوفر إيه</th><th>أنت مسؤول عن</th></tr></thead><tbody><tr><th><span class="en">IaaS</span></th><td>خدمات <span class="en">infrastructure</span> أساسية: ماشينز فيزيائية أو افتراضية، <span class="en">networking</span>، <span class="en">storage</span> · وبيحل محل الداتا سنتر بتاعك</td><td>الـ <span class="en">OS</span> والـ <span class="en">platform</span> والتطبيق</td></tr><tr><th><span class="en">PaaS</span></th><td><span class="en">operating system</span> أو <span class="en">development platform</span> أو <span class="en">database platform</span></td><td>التطبيق بس</td></tr><tr><th><span class="en">SaaS</span></th><td>التطبيق والبيانات وكل الـ <span class="en">platforms</span> والـ <span class="en">infrastructure</span> اللي وراها</td><td>التطبيق والبيانات بس (حسب سؤال السلايد)</td></tr></tbody></table></div><p class="tbl-cap">نماذج الخدمة الثلاثة كما في السلايد</p>
+<p>السلايد بيقول حاجة مهمة: <b>SaaS هو الـ original cloud service model</b>، وهو الأكثر انتشارًا وليه أكبر عدد من المزوّدين.</p>
+<div class="sec-foot"><button class="mark" data-mark="lecture-1#c1-service" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c1-map"><div class="sec-head"><span class="sec-num">06</span><h2>خريطة المحاضرة</h2></div><div class="mm"><div class="mm-bar"><span class="mm-hint">اضغط على أي عقدة تفتحها</span><button class="btn mm-btn" data-mm="open">افتح الكل</button><button class="btn mm-btn" data-mm="close">اقفل الكل</button></div><div class="mm-root">Cloud Computing Intro</div><div class="mm-tree"><details class="mm-node" open><summary>قبل السحابة: On-premise</summary><div class="mm-kids"><span class="mm-leaf">Infrastructure: Data Center · Power · Physical Security</span><span class="mm-leaf">Hardware: Servers · Storage · Network · Cooling</span><span class="mm-leaf">Software: OS · DBMS · Network Management · Security</span></div></details><details class="mm-node"><summary>التعريف</summary><div class="mm-kids"><span class="mm-leaf">تخزين ووصول للبيانات والبرامج عبر الإنترنت</span><span class="mm-leaf">NIST: scalable and elastic pool · self-service · on-demand</span></div></details><details class="mm-node"><summary>الخمس خصائص</summary><div class="mm-kids"><span class="mm-leaf">On-Demand Self-Service</span><span class="mm-leaf">Broad Network Access</span><span class="mm-leaf">Resource Pooling (virtualization)</span><span class="mm-leaf">Rapid Elasticity</span><span class="mm-leaf">Measured Service (pay as you go)</span></div></details><details class="mm-node"><summary>نماذج النشر</summary><div class="mm-kids"><span class="mm-leaf">Public</span><span class="mm-leaf">Private (on-prem)</span><span class="mm-leaf">Hybrid</span><span class="mm-leaf">Community</span></div></details><details class="mm-node"><summary>نماذج الخدمة</summary><div class="mm-kids"><span class="mm-leaf">IaaS: machines · network · storage</span><span class="mm-leaf">PaaS: OS · development platform · database</span><span class="mm-leaf">SaaS: application + data (the original model)</span></div></details><details class="mm-node"><summary>الخط الزمني</summary><div class="mm-kids"><span class="mm-leaf">2002 AWS</span><span class="mm-leaf">2006 S3 + EC2</span><span class="mm-leaf">2008 NASA open-source</span><span class="mm-leaf">2010 Azure</span><span class="mm-leaf">2011 IBM SmartCloud</span></div></details></div></div><div class="sec-foot"><button class="mark" data-mark="lecture-1#c1-map" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c1-qa"><div class="sec-head"><span class="sec-num">07</span><h2>أسئلة المحاضرة بإجاباتها</h2></div><p>أسئلة المحاضرة زي ما هي في السلايد، وتحتها سطر عربي، والإجابة الصحيحة مع سببها من نفس السلايد.</p>
+<div class="qhead"><h3>اختيار من متعدد</h3><span class="qscore">14 سؤال</span></div>
+<details class="qa-box"><summary><span class="qtag">MCQ 1</span><span class="qs"><span class="en-q">Storing and accessing data and programs over the Internet instead of the computer's hard drive is called:</span><span class="ar-q">تخزين وتشغيل البرامج عن طريق الإنترنت بدل الهارد بتاعك اسمه إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">On-premise computing</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Cloud computing</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Virtualization</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Grid computing</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>ده تعريف السلايد الأول للـ cloud: بنخزن ونوصل للبيانات والبرامج عن طريق الإنترنت من مكان بعيد بدل الهارد بتاعنا.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 2</span><span class="qs"><span class="en-q">Which of the following is a NIST cloud characteristic?</span><span class="ar-q">أنهي واحدة من خصائص الـ cloud الخمسة عند NIST؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A</span><span dir="ltr">On-demand self-service</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Manual provisioning</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Dedicated physical hosts</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Fixed capacity</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>الخمسة هم: on-demand self-service، broad network access، resource pooling، rapid elasticity، measured service. الباقي عكسهم.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 3</span><span class="qs"><span class="en-q">Which characteristic means a consumer can get a service without an administrator doing it manually?</span><span class="ar-q">أنهي خاصية معناها إن المستخدم بياخد الخدمة من غير ما أدمن ينفذها بإيده؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Measured service</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Rapid elasticity</span></li><li class="opt right"><span class="ltr">C</span><span dir="ltr">On-demand self-service</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Resource pooling</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p><b>On-demand self-service</b>: الطلب والتنفيذ كلهم automated، من غير موظف دعم.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 4</span><span class="qs"><span class="en-q">Which characteristic is what enables the pay-as-you-go feature of cloud computing?</span><span class="ar-q">أنهي خاصية هي اللي بتخلي الـ pay as you go ممكن؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Broad network access</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Measured service</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Resource pooling</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Rapid elasticity</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Measured service</b>: بنقيس الاستخدام (وقت، bandwidth، بيانات) وبندفع على اللي استخدمناه.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 5</span><span class="qs"><span class="en-q">Resource pooling is often achieved using:</span><span class="ar-q">الـ resource pooling بيتحقق عادةً بإيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A</span><span dir="ltr">Virtualization</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Deduplication</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Compression</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Replication</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>السلايد: الـ resource pooling بيتعمل غالبًا بـ <b>virtualization</b>، فموارد جهاز واحد بتتحول لـ pool يخدم أكتر من نظام.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 6</span><span class="qs"><span class="en-q">In a public cloud deployment, resources are:</span><span class="ar-q">في الـ public cloud الموارد بتكون إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Exclusively used by a single organization</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Shared by multiple organizations</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Located on-premises</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Managed by the customer</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>سؤال الدكتور: الموارد <b>shared by multiple organizations</b>، وكلها عند مزوّد خارجي.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 7</span><span class="qs"><span class="en-q">Which deployment model offers the greatest level of control over data and security?</span><span class="ar-q">أنهي نموذج نشر بيدي أكبر تحكم في البيانات والأمان؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Public cloud</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Private cloud</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Hybrid cloud</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Multi-cloud</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Private cloud</b>: مبنية ومدارة ومملوكة لمنظمة واحدة في داتا سنترز بتاعتها، فبتحكم وأمان أكتر.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 8</span><span class="qs"><span class="en-q">Which of the following is a key advantage of a public cloud?</span><span class="ar-q">إيه ميزة الـ public cloud الأساسية؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">High upfront costs</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Scalability and elasticity</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Complete control over infrastructure</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Enhanced security due to isolation</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>بتدي <b>scalability و elasticity</b> من غير تكلفة تأسيس كبيرة زي الـ on-premise.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 9</span><span class="qs"><span class="en-q">A community cloud is typically used by:</span><span class="ar-q">الـ community cloud بيستخدمها مين عادةً؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">The general public</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Organizations with shared interests or requirements</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">A single large enterprise</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Small individual users</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Community cloud</b> = سحابة semi-public بين مجموعة منظمات ليها نفس الاهتمامات أو المتطلبات، وبيتشاركوا مسؤولية الصيانة.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 10</span><span class="qs"><span class="en-q">Which deployment model might be preferred for applications with strict regulatory compliance requirements?</span><span class="ar-q">التطبيقات اللي عليها متطلبات تنظيمية صارمة تفضّل أنهي نموذج؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Public cloud</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Private cloud</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Hybrid cloud</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Multi-cloud</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Private cloud</b>: تحكم كامل في مكان البيانات ومين بيوصلها، وده اللي المتطلبات التنظيمية بتطلبه.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 11</span><span class="qs"><span class="en-q">In which service model is the customer responsible for only the application and the data?</span><span class="ar-q">في أنهي نموذج العميل مسؤول عن التطبيق والبيانات بس؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">IaaS</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">PaaS</span></li><li class="opt right"><span class="ltr">C</span><span dir="ltr">SaaS</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">IaaS and PaaS</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p>سؤال الدكتور: <b>SaaS</b>، لأن المزوّد بيدي التطبيق والبيانات وكل الـ platforms والـ infrastructure.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 12</span><span class="qs"><span class="en-q">Which service model provides pre-built development tools and runtime environments?</span><span class="ar-q">أنهي نموذج بيوفر أدوات تطوير وبيئة تشغيل جاهزة؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">IaaS</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">PaaS</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">SaaS</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">SaaS and PaaS</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>PaaS</b>: بيدي operating system أو development platform أو database platform، فتطور من غير ما تبني infrastructure.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 13</span><span class="qs"><span class="en-q">IaaS provides:</span><span class="ar-q">الـ IaaS بيوفر إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Applications and data services</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Basic infrastructure services such as physical and virtual machines</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Only a database platform</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Only an operating system</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>IaaS</b> = خدمات infrastructure أساسية: ماشينز فيزيائية أو افتراضية، networking، storage، أو خليط منهم.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 14</span><span class="qs"><span class="en-q">Which cloud service model is described in the slides as the original cloud service model?</span><span class="ar-q">أنهي نموذج خدمة السلايد وصفته بأنه الأصل؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">IaaS</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">PaaS</span></li><li class="opt right"><span class="ltr">C</span><span dir="ltr">SaaS</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">FaaS</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p>السلايد: <b>SaaS</b> هو الـ original cloud service model وأكتر نموذج منتشر وليه أكبر عدد من المزوّدين.</p></div></details><div class="sec-foot"><button class="mark" data-mark="lecture-1#c1-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c1-recap"><div class="sec-head"><span class="sec-num">08</span><h2>خلاصة سريعة</h2></div><div class="recap"><h4>اللي لازم تخرج بيه من المحاضرة</h4>
+<ul>
+  <li>الـ cloud = موارد بتتشارك، بتكبر وتصغر، وأنا بطلبها بنفسي وأدفع على اللي استخدمته.</li>
+  <li>الخمس خصائص: self-service · broad access · pooling · elasticity · measured.</li>
+  <li>النشر: public · private · hybrid · community.</li>
+  <li>الخدمة: IaaS (ماشينز وشبكة وتخزين) · PaaS (منصة تطوير) · SaaS (تطبيق وبيانات جاهزين).</li>
+</ul>
+</div><details class="recall"><summary>1. إيه الفرق بين الـ public والـ private في سطر؟</summary><div class="ans">الـ public موارد عند مزوّد خارجي وبتتشارك بين منظمات كتير، والـ private مملوكة لمنظمة واحدة ومستضافة عندها، فتحكم وأمان أكتر.</div></details><details class="recall"><summary>2. ليه الـ measured service مهمة؟</summary><div class="ans">لأنها اللي بتخلي الـ pay as you go ممكن: بنقيس الوقت والـ bandwidth والبيانات، وبندفع على قدر الاستخدام.</div></details><details class="recall"><summary>3. مين المسؤول عن إيه في الـ SaaS؟</summary><div class="ans">المزوّد بيدي التطبيق والبيانات وكل الـ platform والـ infrastructure، والعميل مسؤول عن التطبيق والبيانات بتاعته بس.</div></details><div class="sec-foot"><button class="mark" data-mark="lecture-1#c1-recap" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+  </main>
+</div>
+
+<button class="totop" id="toTop" aria-label="لفوق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js?v=d6042783"></script>
+<script src="assets/interactive.js?v=41406ab1"></script>
+</body>
+</html>

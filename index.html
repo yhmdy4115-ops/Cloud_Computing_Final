@@ -1,1 +1,187 @@
-<!DOCTYPE html><html><head><meta charset=utf-8><title>Cloud Computing Revision</title></head><body><p>Cloud Computing revision site.</p></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060a13">
+<title>الصفحة الرئيسية | مراجعة Cloud Computing</title>
+<meta name="description" content="مراجعة Cloud Computing: شرح بالعامية، ملخصات من السلايدز، خرائط ذهنية، وأسئلة بإجاباتها.">
+<link rel="stylesheet" href="assets/style.css?v=f49f0d8d">
+<script>try{var d=document.documentElement;try{localStorage.removeItem('osfinal.v1.en');}catch(e){}var t=localStorage.getItem('osfinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('osfinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
+</head>
+<body data-page="index">
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="index.html">
+    <span class="logo">CC</span>
+    <span class="bt"><b>مراجعة Cloud</b><span>CLOUD COMPUTING</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn" id="sideBtn" aria-label="إخفاء القائمة" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-panel" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M15 4v16"/></svg></button>
+  <button class="icon-btn" id="searchBtn" aria-label="بحث في المحتوى"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الفاتح والغامق" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-moon" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11z"/></svg><svg viewBox="0 0 24 24" class="ic-sun" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.1 6.1 4.5 4.5M19.5 19.5l-1.6-1.6M17.9 6.1l1.6-1.6M4.5 19.5l1.6-1.6"/></svg></button>
+  <div class="prog-pill" title="نسبة اللي خلصته"><span class="ring"></span><span class="pv">0%</span></div>
+</header>
+
+<div class="search-wrap" id="searchWrap">
+  <div class="search-box">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="دوّر في محتوى الصفحات… (Belady، safe sequence، LRU)" autocomplete="off" spellcheck="false">
+      <span class="search-kbd">ESC</span>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="sr-foot">البحث بيدوّر جوه الشرح والجداول، مش في العناوين بس.</div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head"><span>MENU</span>
+      <button class="icon-btn" id="closeMenu" aria-label="إغلاق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="side-scroll"><div class="nav-group"><p class="gl">الصفحات</p>
+<a class="nav-link active" href="index.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></span><span class="nm">الرئيسية</span></a>
+</div>
+<div class="nav-group"><p class="gl">المحاضرات</p>
+<a class="nav-link" href="lecture-1.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 1 · Computing Paradigms</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 2 · Cloud Architecture</span><span class="tag">MCQ</span></a>
+</div>
+<div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
+<a href="#i-exam">خريطة الامتحان</a>
+<a href="#i-start">ابدأ من هنا</a>
+<a href="#i-plan">المنهج · إيه اللي في الفاينل</a>
+<a href="#i-how">إزاي تستخدم الموقع</a>
+<a href="#i-note">قبل ما تعتمد على أي حاجة هنا</a>
+</nav></div></div>
+    <div class="side-foot"><b>المصدر:</b> سلايدز د. وائل وملفات الـ Summary والـ MCQs وملف المراجعة النهائي.</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <button class="side-handle" id="sideHandle" aria-label="إظهار القائمة"><svg viewBox="0 0 24 24" class="ic-panelopen" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/><path d="m14 9 3 3-3 3"/></svg><span>القائمة</span></button>
+
+  <main class="content">
+<div class="mbar">
+  <a href="https://drive.google.com/drive/folders/1Wr3NPSOmygunAQ0V625OJfN7vl9sy0eE" target="_blank" rel="noopener"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2.5h8.5A1.5 1.5 0 0 1 21 10v7.5A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg></span><span><b>درايف المادة</b><span class="who">سلايدات وملفات د. وائل</span></span></a>
+  <a href="https://drive.google.com/drive/folders/1I2zNRMewhOB1jNP7eYWkj_Fp38wTBtb9" target="_blank" rel="noopener"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2.5h8.5A1.5 1.5 0 0 1 21 10v7.5A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg></span><span><b>درايف ياسمين</b><span class="who">ملخصات إضافية</span></span></a>
+</div>
+<div class="hero" id="top">
+  <span class="eyebrow">CLOUD COMPUTING</span>
+  <h1>مراجعة الـ OS للفاينل</h1>
+  <p class="lead">الـ 15 درجة بتاعة المقالي سؤالين بس، وأنت عارفهم قبل ما تدخل. الصفحة دي بتجمع الشرح بالعامية، والأمثلة محلولة <b>سطر بسطر بجدول</b>، والأسئلة بإجاباتها · من سلايدز د. وائل وملفات المراجعة بتاعته.</p>
+  <div class="chips">
+    <span class="chip"><span class="n">6</span> Banker's Algorithm</span>
+    <span class="chip"><span class="n">9</span> Page Replacement</span>
+    <span class="chip t">35 MCQ</span>
+    <span class="chip v">شرح بالعامية</span>
+  </div>
+  <div class="pbar" data-pagebar="index"><i></i></div>
+  <p style="margin:8px 0 0;font-size:12px;color:var(--dim)">خلصت <span data-pagelabel>0%</span> من الصفحة دي</p>
+</div>
+<section class="sec" id="i-exam"><div class="sec-head"><span class="sec-num">01</span><h2>خريطة الامتحان</h2></div>
+<div class="examgrid">
+  <div class="examcell gold"><span class="big">50</span><span class="lbl">الدرجة الكلية</span></div>
+  <div class="examcell teal"><span class="big">15</span><span class="lbl">المقالي · سؤالين</span></div>
+  <div class="examcell viol"><span class="big">35</span><span class="lbl">اختيار من متعدد</span></div>
+  <div class="examcell mute"><span class="big">2</span><span class="lbl">سؤال مقالي بس</span></div>
+</div>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>البند</th><th>التفاصيل</th></tr></thead><tbody><tr><th>الدرجة الكلية</th><td class="txt">50 درجة</td></tr><tr><th>المقالي</th><td class="txt">15 درجة · سؤالين بس</td></tr><tr><th>السؤال الأول</th><td class="txt"><span class="en">Banker's Algorithm</span> · <b>6 درجات</b></td></tr><tr><th>السؤال الثاني</th><td class="txt"><span class="en">Page Replacement</span> · <b>9 درجات</b> (3 خوارزميات × 3 درجات: <span class="en">FIFO</span>، <span class="en">Optimal</span>، <span class="en">LRU</span>)</td></tr><tr><th>الاختيار من متعدد</th><td class="txt">35 درجة</td></tr></tbody></table></div><p class="tbl-cap">الأرقام دي من ملف «<span class="en">Review of essay questions and multiple-choice questions for the final exam</span>» بتاع الدكتور.</p>
+<p>يعني إيه ده عملياً؟ <b>30% من الدرجة</b> في سؤالين أنت عارف شكلهم قبل ما تدخل، ومش محتاجين حفظ · محتاجين إنك تعمل جدول صح. لو اتدربت على الجدولين بإيدك 3 أو 4 مرات، الـ 15 درجة دول بيبقوا أسهل حاجة في الورقة.</p>
+<div class="sec-foot"><button class="mark" data-mark="index#i-exam" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="i-start"><div class="sec-head"><span class="sec-num">02</span><h2>ابدأ من هنا</h2></div><div class="cards">
+<a class="card" href="lecture-1.html">
+  <div class="c-top"><span class="c-badge">MCQ</span></div>
+  <h3>محاضرة 1 · أساسيات الـ OS</h3>
+  <p>يعني إيه نظام تشغيل ووظايفه، مكونات الحاسب الأربعة، أنواع الأنظمة، طبقات السوفت وير، الـ controller والـ driver، الـ interrupt ودورته الكاملة، وهرمية التخزين.</p>
+  <div class="c-foot"><span>12 قسم · خريطة تفاعلية · 20 MCQ</span><span class="arrow"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
+</a>
+<a class="card" href="lecture-2.html">
+  <div class="c-top"><span class="c-badge">MCQ</span></div>
+  <h3>محاضرة 2 · أنواع الأنظمة و Dual-mode</h3>
+  <p>Uniprogramming و Multiprogramming و Multitasking، الـ dual-mode والـ mode bit، Protection مقابل Security، الـ virtualization والـ VMM، المعماريات والـ clusters، والـ cloud بـ SaaS و PaaS و IaaS.</p>
+  <div class="c-foot"><span>13 قسم · خريطة تفاعلية · 13 فيديو · 20 MCQ</span><span class="arrow"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
+</a>
+<a class="card" href="lecture-3.html">
+  <div class="c-top"><span class="c-badge">MCQ</span></div>
+  <h3>محاضرة 3 · خدمات النظام و System Calls</h3>
+  <p>خدمات الـ OS للمستخدم ولنفسه، الـ system calls وأنواعها الستة، الـ API والـ system-call interface، تصميم النظام و policy مقابل mechanism، وهياكل الـ OS من MS-DOS للـ microkernel والـ hybrid.</p>
+  <div class="c-foot"><span>14 قسم · خريطة تفاعلية · 13 فيديو · 20 MCQ</span><span class="arrow"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
+</a>
+<a class="card" href="lecture-4.html">
+  <div class="c-top"><span class="c-badge">MCQ</span></div>
+  <h3>محاضرة 4 · العمليات و PCB</h3>
+  <p>البرنامج مقابل العملية، أقسام الذاكرة الأربعة، الحالات الخمسة والفرق بين Ready و Waiting، محتويات الـ PCB، الطوابير والـ context switch، و fork و exec و wait و exit مع zombie و orphan.</p>
+  <div class="c-foot"><span>13 قسم · خريطة تفاعلية · 12 فيديو · 20 MCQ</span><span class="arrow"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
+</a>
+<a class="card" href="lecture-5.html">
+  <div class="c-top"><span class="c-badge">MCQ</span></div>
+  <h3>محاضرة 5 · CPU Scheduling</h3>
+  <p>معايير الجدولة، معادلتا TAT و WT، و FCFS مع convoy effect، و SJF و SRTF، و Round Robin والـ time quantum، و Priority مع starvation و aging. كل مثال محلول بجدول Gantt وأرقام محسوبة.</p>
+  <div class="c-foot"><span>14 قسم · خريطة تفاعلية · 14 فيديو · 20 MCQ</span><span class="arrow"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
+</a>
+<a class="card" href="lecture-6.html">
+  <div class="c-top"><span class="c-badge">REVISION</span></div>
+  <h3>مراجعة الميدتيرم</h3>
+  <p>مش محاضرة شرح: ملف مراجعة الدكتور للميدتيرم، 100 سؤال اختيار من متعدد على المحاضرات 1 لـ 5، كلهم بإجاباتهم وأسبابهم، مجموعين محاضرة محاضرة.</p>
+  <div class="c-foot"><span>8 أقسام · 100 سؤال بإجاباتهم · ملف المراجعة</span><span class="arrow"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
+</a>
+<a class="card" href="lecture-7.html">
+  <div class="c-top"><span class="c-badge">6 MARKS</span></div>
+  <h3>محاضرة 7 · Deadlocks و Banker</h3>
+  <p>خريطة المحاضرة كاملة، شرح الشروط الأربعة والرسم البياني، الـ Banker بـ 3 أمثلة محلولة (فيهم واحد بـ 4 أنواع موارد)، حالة طلب بيتوافق عليه وحالة بيترفض، وملخص للمراجعة.</p>
+  <div class="c-foot"><span>12 قسم · خريطة تفاعلية · تجربة عملية · 20 MCQ</span><span class="arrow"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
+</a>
+<a class="card" href="lecture-8-9.html">
+  <div class="c-top"><span class="c-badge">9 MARKS</span></div>
+  <h3>محاضرة 8 و9 · الذاكرة و Page Replacement</h3>
+  <p>المحاضرتين مع بعض: العنوان المنطقي والفيزيائي، الـ MMU، first/best/worst fit، الـ fragmentation، الـ paging و p و d، الـ segmentation، وبتات العنوان · وبعدها الذاكرة الافتراضية والـ page fault وخوارزميات FIFO و Optimal و LRU على string الدكتور بجداول 22 خطوة و Belady's anomaly.</p>
+  <div class="c-foot"><span>24 قسم · خريطتين تفاعليتين · تجربتين عمليتين · 20 MCQ</span><span class="arrow"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
+</a>
+<a class="card" href="lecture-10.html">
+  <div class="c-top"><span class="c-badge">FINAL</span></div>
+  <h3>مراجعة الفاينل</h3>
+  <p>السؤالين المقاليين بتوع الفاينل محلولين كاملين: Banker (الجزءين) و Page Replacement (الـ string بتاع الدكتور + جدول 1 لـ 7 فريمات)، وبنك الـ MCQ مجمّع، وخطة ليلة الامتحان.</p>
+  <div class="c-foot"><span>8 أقسام · خريطة تفاعلية · ملف المراجعة</span><span class="arrow"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
+</a>
+</div><div class="sec-foot"><button class="mark" data-mark="index#i-start" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="i-plan"><div class="sec-head"><span class="sec-num">03</span><h2>المنهج · إيه اللي في الفاينل</h2></div>
+<p>فولدر السلايدز فيه المحاضرات 1، 2، 3، 4، 5، 7، 8، و 9. الـ 15 درجة المقالي بيجوا من محاضرة 7 (Banker) ومحاضرة 8 و9 (Page Replacement)، والموقع فيه كمان صفحتين مراجعة عملهم الدكتور: <b>مراجعة الميدتيرم</b> و<b>مراجعة الفاينل</b>.</p>
+<div class="lec on"><span class="n">1</span><span class="t"><b>مقدمة في الـ OS</b><span>مكونات الحاسب، أنواع الأنظمة، طبقات السوفت وير، المقاطعات، هرمية التخزين · خريطة + ملخص + MCQ</span></span><span class="st">متاح</span></div>
+<div class="lec on"><span class="n">2</span><span class="t"><b>أنواع الأنظمة</b><span>Uni/Multi-programming، Multitasking، Dual-mode، الحماية والأمان، Virtualization، Cloud · خريطة + ملخص + MCQ</span></span><span class="st">متاح</span></div>
+<div class="lec on"><span class="n">3</span><span class="t"><b>خدمات النظام</b><span>System Calls وأنواعها، Policy vs Mechanism، هياكل الـ OS · خريطة + ملخص + MCQ</span></span><span class="st">متاح</span></div>
+<div class="lec on"><span class="n">4</span><span class="t"><b>العمليات</b><span>حالات العملية، PCB، الطوابير، Context Switch، fork / exec / wait · خريطة + ملخص + MCQ</span></span><span class="st">متاح</span></div>
+<div class="lec on"><span class="n">5</span><span class="t"><b>CPU Scheduling</b><span>FCFS، SJF، SRTF، Priority، Round Robin، حساب الـ Gantt · خريطة + ملخص + MCQ</span></span><span class="st">متاح</span></div>
+<div class="lec on"><span class="n">★</span><span class="t"><b>مراجعة الميدتيرم</b><span>محاضرة مراجعة من الدكتور، مش محاضرة شرح: 100 سؤال MCQ على المحاضرات 1 لـ 5، بإجاباتهم وأسبابهم · ملف المراجعة</span></span><a class="st" href="lecture-6.html">متاح</a></div>
+<div class="lec on"><span class="n">7</span><span class="t"><b>Deadlocks + Banker's Algorithm</b><span>الشروط الأربعة، الرسم البياني، Prevention، Banker كامل، Detection و Recovery · خريطة + ملخص + MCQ</span></span><span class="st">متاح</span></div>
+<div class="lec on"><span class="n">8·9</span><span class="t"><b>Memory Management + Page Replacement</b><span>عنوان منطقي وفيزيائي، MMU، first/best/worst fit، fragmentation، Paging، Segmentation · والذاكرة الافتراضية و FIFO / Optimal / LRU و Belady's anomaly · خريطة + ملخص + MCQ</span></span><span class="st">متاح</span></div>
+<div class="lec on"><span class="n">★</span><span class="t"><b>مراجعة الفاينل</b><span>السؤالين المقاليين (Banker و Page Replacement) محلولين كاملين بأرقام الملف، بنك الـ MCQ، وخطة ليلة الامتحان · خريطة + ملف المراجعة</span></span><a class="st" href="lecture-10.html">متاح</a></div>
+<div class="sec-foot"><button class="mark" data-mark="index#i-plan" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="i-how"><div class="sec-head"><span class="sec-num">04</span><h2>إزاي تستخدم الموقع</h2></div>
+<ol>
+  <li><b>اقرأ «القاعدة الثابتة» الأول.</b> في أول كل صفحة فيه قسم فيه الخطوات الخمس (أو الأربعة) اللي بتتعمل على أي بيانات. لو حفظت الخطوات دي، الباقي تدريب.</li>
+  <li><b>شوف المثال محلول، وبعدين سكّر الشاشة وحلّه بإيدك.</b> الفرق بين اللي بيقرأ الحل واللي بيعمله بإيده هو الفرق بين 3 درجات و6.</li>
+  <li><b>علّم على اللي خلصته.</b> زر «تم» جنب كل قسم بيحفظ تقدمك في المتصفح، فتقدر تقفل وتفتح وتكمل من نفس المكان.</li>
+  <li><b>اختبر نفسك في الآخر.</b> كل صفحة بتقفل بأسئلة مقالي بإجاباتها وMCQ بتاع الدكتور · اضغط على الاختيار وشوف صح ولا غلط.</li>
+</ol>
+<div class="tip" data-label="حاجتين صغيرين يوفرولك وقت">
+<p><b>البحث</b> (أو اضغط <span class="mono">/</span>) بيدوّر جوه الشرح والجداول، مش في العناوين بس. لو فاكر رقم أو مصطلح ومش فاكر مكانه، اكتبه وهو هيجيبك.</p>
+</div><div class="sec-foot"><button class="mark" data-mark="index#i-how" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="i-note"><div class="sec-head"><span class="sec-num">05</span><h2>قبل ما تعتمد على أي حاجة هنا</h2></div>
+<p>كل رقم في الموقع ده اتعاد حسابه من الأول: مصفوفات الـ Need، تسلسلات السلامة، وعدّ الـ page faults لكل خوارزمية في كل جدول. مفيش رقم منقول من غير ما يتحسب تاني، والأمثلة اللي من ملف الدكتور اتأكدت إنها بتطلع نفس تسلسله بالحرف.</p>
+<p>ولو لقيت أي حاجة مش واضحة أو مش مظبوطة، قول عليها · تتصلح في دقايق.</p>
+<div class="sec-foot"><button class="mark" data-mark="index#i-note" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<div class="foot">
+<p><b>المصدر:</b> سلايدز د. وائل (محاضرات 1، 2، 3، 4، 5، 7، 8، 9)، ملفات الـ Summary and MCQs، وملف Review of essay questions and multiple-choice questions for the final exam.</p>
+<div class="row"><span>الموقع شغال من غير إنترنت</span><span>·</span><span>الخطوط محفوظة جوه الفولدر</span><span>·</span><span>تقدمك محفوظ في المتصفح بس</span></div>
+</div>
+  </main>
+</div>
+
+<button class="totop" id="toTop" aria-label="لفوق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js?v=d6042783"></script>
+<script src="assets/interactive.js?v=41406ab1"></script>
+</body>
+</html>

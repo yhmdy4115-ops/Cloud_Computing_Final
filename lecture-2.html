@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#060a13">
 <title>محاضرة 2 · Cloud Architecture | مراجعة Cloud</title>
 <meta name="description" content="مراجعة Cloud Computing: شرح بالعامية، ملخصات من السلايدز، خرائط ذهنية، وأسئلة بإجاباتها.">
-<link rel="stylesheet" href="assets/style.css?v=7ed9d83b">
+<link rel="stylesheet" href="assets/style.css?v=7c41b9de">
 <script>try{var d=document.documentElement;try{localStorage.removeItem('osfinal.v1.en');}catch(e){}var t=localStorage.getItem('osfinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('osfinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
 </head>
 <body data-page="lecture-2">
@@ -54,6 +54,9 @@
 <a class="nav-link" href="lecture-6.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">6 · AWS SageMaker</span><span class="tag">MCQ</span></a>
 <a class="nav-link" href="lecture-7.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">7 · AWS Bedrock</span><span class="tag">MCQ</span></a>
 </div>
+<div class="nav-group"><p class="gl">الامتحان</p>
+<a class="nav-link" href="scenario.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/><path d="M9 12h6M9 15.5h4"/></svg></span><span class="nm">سيناريو الامتحان</span><span class="tag">ESSAY</span></a>
+</div>
 <div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
 <a href="#c2-arch">الـ Architecture والـ Anatomy</a>
 <a href="#c2-layers">الأربع Layers</a>
@@ -63,6 +66,7 @@
 <a href="#c2-micro">Monolithic مقابل Microservices</a>
 <a href="#c2-map">خريطة المحاضرة</a>
 <a href="#c2-qa">أسئلة المحاضرة بإجاباتها</a>
+<a href="#c2-tf">صح / خطأ</a>
 <a href="#c2-recap">خلاصة سريعة</a>
 </nav></div></div>
     <div class="side-foot"><b>المصدر:</b> سلايدز المحاضرات.</div>
@@ -124,7 +128,7 @@
 <div class="sec-foot"><button class="mark" data-mark="lecture-2#c2-micro" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
 <section class="sec" id="c2-map"><div class="sec-head"><span class="sec-num">07</span><h2>خريطة المحاضرة</h2></div><div class="mm"><div class="mm-bar"><span class="mm-hint">اضغط على أي عقدة تفتحها</span><button class="btn mm-btn" data-mm="open">افتح الكل</button><button class="btn mm-btn" data-mm="close">اقفل الكل</button></div><div class="mm-root">Cloud Architecture & Management</div><div class="mm-tree"><details class="mm-node" open><summary>مصطلحات</summary><div class="mm-kids"><span class="mm-leaf">Architecture = hierarchical view + dependencies</span><span class="mm-leaf">Anatomy = core structure (part of architecture)</span><span class="mm-leaf">Management = QoS</span></div></details><details class="mm-node"><summary>الأربع layers</summary><div class="mm-kids"><span class="mm-leaf">1 User/Client</span><span class="mm-leaf">2 Network</span><span class="mm-leaf">3 Cloud Management</span><span class="mm-leaf">4 Hardware Resource</span></div></details><details class="mm-node"><summary>Network Connectivity</summary><div class="mm-kids"><span class="mm-leaf">Public access · Private access</span><span class="mm-leaf">Intracloud (public/private)</span><span class="mm-leaf">Path for Internet traffic</span></div></details><details class="mm-node"><summary>التطبيقات</summary><div class="mm-kids"><span class="mm-leaf">Stand-alone</span><span class="mm-leaf">Web (client-server)</span><span class="mm-leaf">Cloud</span></div></details><details class="mm-node"><summary>Migration</summary><div class="mm-kids"><span class="mm-leaf">Phases: Evaluation · Strategy · Prototyping · Provisioning · Testing</span><span class="mm-leaf">Approaches: migrate · scratch · separate company · buy vendor</span></div></details><details class="mm-node"><summary>البنية</summary><div class="mm-kids"><span class="mm-leaf">Monolithic</span><span class="mm-leaf">Microservices</span></div></details></div></div><div class="sec-foot"><button class="mark" data-mark="lecture-2#c2-map" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
 <section class="sec" id="c2-qa"><div class="sec-head"><span class="sec-num">08</span><h2>أسئلة المحاضرة بإجاباتها</h2></div><p>أسئلة على المحاضرة، بصيغة الإمتحان، وتحتها سطر عربي، والإجابة مع سببها من السلايد.</p>
-<div class="qhead"><h3>اختيار من متعدد</h3><span class="qscore">12 سؤال</span></div>
+<div class="qhead"><h3>اختيار من متعدد</h3><span class="qscore">14 سؤال</span></div>
 <details class="qa-box"><summary><span class="qtag">MCQ 1</span><span class="qs"><span class="en-q">Cloud architecture is best described as:</span><span class="ar-q">الـ cloud architecture تتوصف إزاي؟</span></span></summary>
 <div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">The physical servers only</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">A hierarchical view of the technology and its components</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">The billing model</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">The network cables</span></li></ol>
 <p class="ans"><b>الإجابة: B</b></p>
@@ -172,8 +176,66 @@
 <details class="qa-box"><summary><span class="qtag">MCQ 12</span><span class="qs"><span class="en-q">In the monolithic approach described in the slides, functions are:</span><span class="ar-q">في الـ monolithic كل الوظايف بتبقى إيه؟</span></span></summary>
 <div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Independent and isolated</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">All interconnected</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Run on separate clouds</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Stateless</span></li></ol>
 <p class="ans"><b>الإجابة: B</b></p>
-<p>كل الوظايف (order creation, payment, confirmation, shipping) <b>مترابطة مع بعضها</b> في نظام واحد.</p></div></details><div class="sec-foot"><button class="mark" data-mark="lecture-2#c2-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
-<section class="sec" id="c2-recap"><div class="sec-head"><span class="sec-num">09</span><h2>خلاصة سريعة</h2></div><div class="recap"><h4>اللي لازم تخرج بيه من المحاضرة</h4>
+<p>كل الوظايف (order creation, payment, confirmation, shipping) <b>مترابطة مع بعضها</b> في نظام واحد.</p></div></details><details class="qa-box"><summary><span class="qtag">MCQ 13</span><span class="qs"><span class="en-q">Public cloud access networking, private cloud access networking and intracloud networking are all topics under:</span><span class="ar-q">الـ public cloud access networking والـ private cloud access networking والـ intracloud networking كلهم تحت:</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Cloud migration</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Network connectivity</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Types of applications</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Cloud anatomy</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>دي عناوين قسم الـ Network Connectivity زي ما هي في السلايد.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 14</span><span class="qs"><span class="en-q">Cloud management is important mainly because of:</span><span class="ar-q">إدارة الـ cloud مهمة أساسًا بسبب:</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">The number of architecture layers</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">The quality of service (QoS) factors involved</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">The cost of physical hardware</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">The number of cloud providers</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: الإدارة مهمة بسبب عوامل الـ QoS اللي داخلة في الـ cloud.</p></div></details><div class="sec-foot"><button class="mark" data-mark="lecture-2#c2-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c2-tf"><div class="sec-head"><span class="sec-num">09</span><h2>صح / خطأ</h2></div>
+<p>نفس أفكار المحاضرة، بس بصيغة حكم: اقرأ الجملة، قرّر صح ولا غلط، وبعدين افتح السبب. السبب مكتوب من السلايد.</p>
+<div class="qhead"><h3>True / False</h3><span class="qscore">12 سؤال</span></div>
+<details class="qa-box"><summary><span class="qtag">T/F 1</span><span class="qs"><span class="en-q">Cloud architecture is a hierarchical view that includes the components the technology is built on and the components that depend on it.</span><span class="ar-q">الـ cloud architecture عرض هرمي بيشمل المكونات اللي التقنية مبنية عليها والمكونات اللي بتعتمد عليها.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>ده تعريف السلايد للـ architecture بالحرف.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 2</span><span class="qs"><span class="en-q">Anatomy and architecture mean the same thing in the cloud.</span><span class="ar-q">الـ anatomy والـ architecture نفس الحاجة في السحابة.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt right"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: False</b></p>
+<p>الـ anatomy وصف بنية الـ cloud الأساسية وممكن متشملش أي dependency، فهي جزء من الـ architecture مش نفسها.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 3</span><span class="qs"><span class="en-q">The cloud architecture is divided into four layers based on how the user accesses the cloud.</span><span class="ar-q">الـ cloud architecture متقسمة أربع layers على أساس طريقة وصول المستخدم للسحابة.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد: التقسيم لأربع layers مبني على الـ access بتاع المستخدم.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 4</span><span class="qs"><span class="en-q">Layer 1 in the cloud architecture is the network layer.</span><span class="ar-q">Layer 1 في الـ cloud architecture هي الـ network layer.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt right"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: False</b></p>
+<p>Layer 1 هي الـ User/Client Layer، والـ Network هي Layer 2.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 5</span><span class="qs"><span class="en-q">A stand-alone application uses only the machine it is installed on and does not need the network.</span><span class="ar-q">التطبيق الـ stand-alone بيستخدم الجهاز اللي متسطّب عليه بس ومش محتاج شبكة.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد: مكتوب يشتغل على نظام واحد من غير شبكة، وبيعتمد على موارد الجهاز نفسه.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 6</span><span class="qs"><span class="en-q">A web application is based on client-server architecture and depends totally on the network.</span><span class="ar-q">الـ web application مبنية على client-server وبتعتمد على الشبكة بالكامل.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>ده وصف السلايد للـ web application بالحرف.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 7</span><span class="qs"><span class="en-q">The first phase of cloud migration is provisioning.</span><span class="ar-q">أول مرحلة في الـ cloud migration هي الـ provisioning.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt right"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: False</b></p>
+<p>الترتيب في السلايد: Evaluation، بعدها Migration strategy، بعدها Prototyping، بعدها Provisioning، وأخيرًا Testing.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 8</span><span class="qs"><span class="en-q">Buying an existing cloud vendor is one of the approaches for cloud migration.</span><span class="ar-q">شراء cloud vendor موجود من ضمن طرق الـ migration.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد بيعد أربع طرق: نقل التطبيقات الموجودة، البدء من الصفر، شركة منفصلة، وشراء vendor موجود.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 9</span><span class="qs"><span class="en-q">In a microservices architecture the order system is broken into independent services such as order, payment, notification and shipping.</span><span class="ar-q">في الـ microservices نظام الأوردر بيتقسم services مستقلة زي order وpayment وnotification وshipping.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>ده مثال السلايد نفسه: بدل نظام واحد مترابط، كل وظيفة بقت service لوحدها.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 10</span><span class="qs"><span class="en-q">In the monolithic approach the order functions are not interconnected.</span><span class="ar-q">في الـ monolithic وظايف الأوردر مش مترابطة ببعضها.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt right"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: False</b></p>
+<p>العكس: في الـ monolithic كل حاجة (order creation، payment، confirmation، shipping) مترابطة في نظام واحد.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 11</span><span class="qs"><span class="en-q">Cloud management matters because of the quality of service (QoS) factors involved.</span><span class="ar-q">إدارة الـ cloud مهمة بسبب عوامل الـ quality of service (QoS) اللي داخلة فيها.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد بيربط أهمية الإدارة بعوامل الـ QoS.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 12</span><span class="qs"><span class="en-q">Anatomy can be considered as a part of architecture.</span><span class="ar-q">الـ anatomy ممكن تتعتبر جزء من الـ architecture.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد بيقولها صريح في آخر مقارنة الـ anatomy والـ architecture.</p></div></details>
+<div class="sec-foot"><button class="mark" data-mark="lecture-2#c2-tf" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section><section class="sec" id="c2-recap"><div class="sec-head"><span class="sec-num">10</span><h2>خلاصة سريعة</h2></div><div class="recap"><h4>اللي لازم تخرج بيه من المحاضرة</h4>
 <ul>
   <li>Architecture = hierarchical view + الاعتماديات؛ Anatomy = الهيكل الأساسي، وهي جزء من الـ architecture.</li>
   <li>أربع layers: User → Network → Management → Hardware.</li>

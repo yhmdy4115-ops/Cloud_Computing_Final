@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#060a13">
 <title>محاضرة 1 · Computing Paradigms | مراجعة Cloud</title>
 <meta name="description" content="مراجعة Cloud Computing: شرح بالعامية، ملخصات من السلايدز، خرائط ذهنية، وأسئلة بإجاباتها.">
-<link rel="stylesheet" href="assets/style.css?v=1d4cc761">
+<link rel="stylesheet" href="assets/style.css?v=7c41b9de">
 <script>try{var d=document.documentElement;try{localStorage.removeItem('osfinal.v1.en');}catch(e){}var t=localStorage.getItem('osfinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('osfinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
 </head>
 <body data-page="lecture-1">
@@ -54,6 +54,9 @@
 <a class="nav-link" href="lecture-6.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">6 · AWS SageMaker</span><span class="tag">MCQ</span></a>
 <a class="nav-link" href="lecture-7.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">7 · AWS Bedrock</span><span class="tag">MCQ</span></a>
 </div>
+<div class="nav-group"><p class="gl">الامتحان</p>
+<a class="nav-link" href="scenario.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/><path d="M9 12h6M9 15.5h4"/></svg></span><span class="nm">سيناريو الامتحان</span><span class="tag">ESSAY</span></a>
+</div>
 <div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
 <a href="#c1-what">المحاضرة دي بتتكلم عن إيه</a>
 <a href="#c1-def">تعريف الـ Cloud Computing</a>
@@ -62,6 +65,7 @@
 <a href="#c1-service">نماذج الخدمة: IaaS و PaaS و SaaS</a>
 <a href="#c1-map">خريطة المحاضرة</a>
 <a href="#c1-qa">أسئلة المحاضرة بإجاباتها</a>
+<a href="#c1-tf">صح / خطأ</a>
 <a href="#c1-recap">خلاصة سريعة</a>
 </nav></div></div>
     <div class="side-foot"><b>المصدر:</b> سلايدز المحاضرات.</div>
@@ -108,7 +112,7 @@
 <div class="termvid" data-src="video-terms/iaas-paas-saas.mp4"><div class="vz-t">IaaS و PaaS و SaaS: مين مسؤول عن أنهي طبقة</div><button class="tv-card" type="button" aria-label="شغّل فيديو توضيح المصطلح"><img src="video-terms/iaas-paas-saas.jpg" alt="" loading="lazy"><span class="tv-badge">فيديو توضيح للمصطلح</span><span class="tv-play"><span>▶</span></span></button><video class="tv-video" preload="none" playsinline controls hidden></video><p class="vz-cap">الخط الدهبي هو آخر حاجة <b>أنت</b> مسؤول عنها: كل اللي فوقه عليك، وكل اللي تحته على المزوّد. في <b>IaaS</b> الخط واطي، يعني أنت مسؤول عن التطبيق والـ platform ونظام التشغيل. في <b>PaaS</b> بيطلع لفوق، والتطبيق بس اللي عليك. وفي <b>SaaS</b> بيوصل للقمة، لأن المزوّد بقى شايل كل حاجة.</p><div class="tv-ctl" hidden><button class="tv-replay" type="button">شغّله تاني</button><button class="tv-close" type="button">اقفل الفيديو</button></div></div><div class="ask"><p>في IaaS أنت مسؤول عن إيه بالظبط؟</p><details><summary>اعرض الإجابة</summary><div class="ans">السلايد بيقول: أنت مسؤول عن الـ OS والـ platform والتطبيق، والمزوّد بيديك الـ infrastructure الأساسية: ماشينز فيزيائية أو افتراضية، networking، وstorage.</div></details></div><div class="sec-foot"><button class="mark" data-mark="lecture-1#c1-service" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
 <section class="sec" id="c1-map"><div class="sec-head"><span class="sec-num">06</span><h2>خريطة المحاضرة</h2></div><div class="mm"><div class="mm-bar"><span class="mm-hint">اضغط على أي عقدة تفتحها</span><button class="btn mm-btn" data-mm="open">افتح الكل</button><button class="btn mm-btn" data-mm="close">اقفل الكل</button></div><div class="mm-root">Cloud Computing Intro</div><div class="mm-tree"><details class="mm-node" open><summary>قبل السحابة: On-premise</summary><div class="mm-kids"><span class="mm-leaf">Infrastructure: Data Center · Power · Physical Security</span><span class="mm-leaf">Hardware: Servers · Storage · Network · Cooling</span><span class="mm-leaf">Software: OS · DBMS · Network Management · Security</span></div></details><details class="mm-node"><summary>التعريف</summary><div class="mm-kids"><span class="mm-leaf">تخزين ووصول للبيانات والبرامج عبر الإنترنت</span><span class="mm-leaf">NIST: scalable and elastic pool · self-service · on-demand</span></div></details><details class="mm-node"><summary>الخمس خصائص</summary><div class="mm-kids"><span class="mm-leaf">On-Demand Self-Service</span><span class="mm-leaf">Broad Network Access</span><span class="mm-leaf">Resource Pooling (virtualization)</span><span class="mm-leaf">Rapid Elasticity</span><span class="mm-leaf">Measured Service (pay as you go)</span></div></details><details class="mm-node"><summary>نماذج النشر</summary><div class="mm-kids"><span class="mm-leaf">Public</span><span class="mm-leaf">Private (on-prem)</span><span class="mm-leaf">Hybrid</span><span class="mm-leaf">Community</span></div></details><details class="mm-node"><summary>نماذج الخدمة</summary><div class="mm-kids"><span class="mm-leaf">IaaS: machines · network · storage</span><span class="mm-leaf">PaaS: OS · development platform · database</span><span class="mm-leaf">SaaS: application + data (the original model)</span></div></details><details class="mm-node"><summary>الخط الزمني</summary><div class="mm-kids"><span class="mm-leaf">2002 AWS</span><span class="mm-leaf">2006 S3 + EC2</span><span class="mm-leaf">2008 NASA open-source</span><span class="mm-leaf">2010 Azure</span><span class="mm-leaf">2011 IBM SmartCloud</span></div></details></div></div><div class="sec-foot"><button class="mark" data-mark="lecture-1#c1-map" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
 <section class="sec" id="c1-qa"><div class="sec-head"><span class="sec-num">07</span><h2>أسئلة المحاضرة بإجاباتها</h2></div><p>أسئلة المحاضرة زي ما هي في السلايد، وتحتها سطر عربي، والإجابة الصحيحة مع سببها من نفس السلايد.</p>
-<div class="qhead"><h3>اختيار من متعدد</h3><span class="qscore">14 سؤال</span></div>
+<div class="qhead"><h3>اختيار من متعدد</h3><span class="qscore">16 سؤال</span></div>
 <details class="qa-box"><summary><span class="qtag">MCQ 1</span><span class="qs"><span class="en-q">Storing and accessing data and programs over the Internet instead of the computer's hard drive is called:</span><span class="ar-q">تخزين وتشغيل البرامج عن طريق الإنترنت بدل الهارد بتاعك اسمه إيه؟</span></span></summary>
 <div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">On-premise computing</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Cloud computing</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Virtualization</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Grid computing</span></li></ol>
 <p class="ans"><b>الإجابة: B</b></p>
@@ -164,8 +168,66 @@
 <details class="qa-box"><summary><span class="qtag">MCQ 14</span><span class="qs"><span class="en-q">Which cloud service model is described in the slides as the original cloud service model?</span><span class="ar-q">أنهي نموذج خدمة السلايد وصفته بأنه الأصل؟</span></span></summary>
 <div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">IaaS</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">PaaS</span></li><li class="opt right"><span class="ltr">C</span><span dir="ltr">SaaS</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">FaaS</span></li></ol>
 <p class="ans"><b>الإجابة: C</b></p>
-<p>السلايد: <b>SaaS</b> هو الـ original cloud service model وأكتر نموذج منتشر وليه أكبر عدد من المزوّدين.</p></div></details><div class="sec-foot"><button class="mark" data-mark="lecture-1#c1-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
-<section class="sec" id="c1-recap"><div class="sec-head"><span class="sec-num">08</span><h2>خلاصة سريعة</h2></div><div class="recap"><h4>اللي لازم تخرج بيه من المحاضرة</h4>
+<p>السلايد: <b>SaaS</b> هو الـ original cloud service model وأكتر نموذج منتشر وليه أكبر عدد من المزوّدين.</p></div></details><details class="qa-box"><summary><span class="qtag">MCQ 15</span><span class="qs"><span class="en-q">In which year were Amazon S3 and Amazon EC2 released?</span><span class="ar-q">سنة كام نزل Amazon S3 وAmazon EC2؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">2002</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">2006</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">2008</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">2010</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>الخط الزمني في السلايد: 2002 AWS نفسها، 2006 نزل S3 وEC2، 2008 NASA، 2010 Azure.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 16</span><span class="qs"><span class="en-q">In a hybrid cloud deployment:</span><span class="ar-q">في الـ hybrid cloud:</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">The clouds are mixed together into one pool</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Each cloud is separate but they are linked together</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">All resources are housed at an external provider</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">The cloud is shared between organizations with shared interests</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: الـ hybrid مزيج من نموذجين أو أكتر، والسحابات نفسها مش مخلوطة، كل واحدة منفصلة لكنهم مترابطين.</p></div></details><div class="sec-foot"><button class="mark" data-mark="lecture-1#c1-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c1-tf"><div class="sec-head"><span class="sec-num">08</span><h2>صح / خطأ</h2></div>
+<p>نفس أفكار المحاضرة، بس بصيغة حكم: اقرأ الجملة، قرّر صح ولا غلط، وبعدين افتح السبب. السبب مكتوب من السلايد.</p>
+<div class="qhead"><h3>True / False</h3><span class="qscore">12 سؤال</span></div>
+<details class="qa-box"><summary><span class="qtag">T/F 1</span><span class="qs"><span class="en-q">In an on-premise environment the cloud provider owns the data center, the power supply and physical security.</span><span class="ar-q">في الـ on-premise المزوّد هو اللي بيملك الداتا سنتر والكهربا والأمن الفيزيكال.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt right"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: False</b></p>
+<p>العكس: في on-premise كله بتاعك أنت. السلايد بيحط Data Center وPower Supply وPhysical Security جوه مكونات الـ infrastructure اللي أنت مسؤول عنها.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 2</span><span class="qs"><span class="en-q">NIST defines cloud computing as a paradigm for enabling network access to a scalable and elastic pool of shareable physical or virtual resources with self-service provisioning and administration on-demand.</span><span class="ar-q">تعريف NIST بيقول إن الـ cloud بارادايم بيسمح بالوصول الشبكي لبوول موارد قابلة للتوسع والمرونة، بتقديم وإدارة self-service وon-demand.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>ده نص تعريف NIST زي ما هو في السلايد، بالحرف.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 3</span><span class="qs"><span class="en-q">Amazon S3 and Amazon EC2 were both released in 2006.</span><span class="ar-q">Amazon S3 وAmazon EC2 نزلوا الاتنين سنة 2006.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>الخط الزمني في السلايد: 2002 AWS نفسها، و2006 نزل S3 وEC2 مع بعض.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 4</span><span class="qs"><span class="en-q">NASA released the first open-source software for deploying private and hybrid clouds in 2008.</span><span class="ar-q">NASA نزّلت أول open-source software لنشر private وhybrid clouds سنة 2008.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد بيحط 2008 عند NASA، وده أول software مفتوح المصدر للنشر private وhybrid.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 5</span><span class="qs"><span class="en-q">Measured service is the characteristic that makes the pay-as-you-go model possible.</span><span class="ar-q">الـ measured service هي الخاصية اللي بتخلي الـ pay as you go ممكن.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد بيقولها صريح: الاستخدام بيتقاس (وقت، bandwidth، بيانات)، والقياس ده هو اللي بيفتح باب الدفع على الاستخدام.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 6</span><span class="qs"><span class="en-q">Broad network access means the service can only be used from desktop and laptop computers.</span><span class="ar-q">الـ broad network access معناها إن الخدمة بتتستخدم من الديسكتوب واللابتوب بس.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt right"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: False</b></p>
+<p>الخاصية دي معناها إن أي جهاز بوصلة شبكة عادية يقدر يوصل للخدمة: لابتوب، ديسكتوب، تابلت، موبايل.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 7</span><span class="qs"><span class="en-q">In a hybrid cloud the clouds are mixed together into one pool.</span><span class="ar-q">في الـ hybrid cloud السحابات بتتخلط مع بعض في بوول واحد.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt right"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: False</b></p>
+<p>السلايد بيقول العكس: السحابات نفسها مش مخلوطة، كل واحدة منفصلة (separate) لكنهم مترابطين (linked).</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 8</span><span class="qs"><span class="en-q">A community cloud is shared between organizations with common interests, and they share the responsibility of maintaining it.</span><span class="ar-q">الـ community cloud بتتشارك بين منظمات ليها نفس الاهتمامات، وبيتشاركوا مسؤولية صيانتها.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد بيوصفها semi-public بين مجموعة منظمات، وكل واحدة مش عايزة تشيل الصيانة لوحدها فبتتشاركها مع الباقي.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 9</span><span class="qs"><span class="en-q">In IaaS the customer is responsible for the operating system, the platform and the application.</span><span class="ar-q">في الـ IaaS العميل مسؤول عن الـ OS والـ platform والتطبيق.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد: الـ IaaS بتديك الماشينز والـ networking والـ storage، وأنت مسؤول عن الـ OS والـ platform والتطبيق.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 10</span><span class="qs"><span class="en-q">SaaS is the newest cloud service model and has the fewest providers.</span><span class="ar-q">الـ SaaS هو أحدث نموذج خدمة وليه أقل عدد من المزوّدين.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt right"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: False</b></p>
+<p>السلايد بيقول SaaS هو الـ original cloud service model، وأكتر واحد منتشر وليه أكبر عدد من المزوّدين.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 11</span><span class="qs"><span class="en-q">In a private cloud the organization is responsible for managing and administering the systems that provide the service.</span><span class="ar-q">في الـ private cloud المنظمة هي المسؤولة عن إدارة الأنظمة اللي بتقدم الخدمة.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد: الـ private مبنية ومدارة ومملوكة لمنظمة واحدة، وهي المسؤولة عن الإدارة والصيانة.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 12</span><span class="qs"><span class="en-q">Resource pooling is often achieved using virtualization.</span><span class="ar-q">الـ resource pooling بيتحقق غالبًا بالـ virtualization.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد: موارد النظام الفيزيكال بتتحط في pool يستخدمه أكتر من نظام افتراضي، وده الـ virtualization.</p></div></details>
+<div class="sec-foot"><button class="mark" data-mark="lecture-1#c1-tf" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section><section class="sec" id="c1-recap"><div class="sec-head"><span class="sec-num">09</span><h2>خلاصة سريعة</h2></div><div class="recap"><h4>اللي لازم تخرج بيه من المحاضرة</h4>
 <ul>
   <li>الـ cloud = موارد بتتشارك، بتكبر وتصغر، وأنا بطلبها بنفسي وأدفع على اللي استخدمته.</li>
   <li>الخمس خصائص: self-service · broad access · pooling · elasticity · measured.</li>

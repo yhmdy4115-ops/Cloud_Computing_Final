@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#060a13">
 <title>محاضرة 6 · AWS SageMaker | مراجعة Cloud</title>
 <meta name="description" content="مراجعة Cloud Computing: شرح بالعامية، ملخصات من السلايدز، خرائط ذهنية، وأسئلة بإجاباتها.">
-<link rel="stylesheet" href="assets/style.css?v=7ed9d83b">
+<link rel="stylesheet" href="assets/style.css?v=7c41b9de">
 <script>try{var d=document.documentElement;try{localStorage.removeItem('osfinal.v1.en');}catch(e){}var t=localStorage.getItem('osfinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('osfinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
 </head>
 <body data-page="lecture-6">
@@ -54,6 +54,9 @@
 <a class="nav-link active" href="lecture-6.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">6 · AWS SageMaker</span><span class="tag">MCQ</span></a>
 <a class="nav-link" href="lecture-7.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">7 · AWS Bedrock</span><span class="tag">MCQ</span></a>
 </div>
+<div class="nav-group"><p class="gl">الامتحان</p>
+<a class="nav-link" href="scenario.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/><path d="M9 12h6M9 15.5h4"/></svg></span><span class="nm">سيناريو الامتحان</span><span class="tag">ESSAY</span></a>
+</div>
 <div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
 <a href="#c6-what">المحاضرة دي بتتكلم عن إيه</a>
 <a href="#c6-def">إيه هو Amazon SageMaker</a>
@@ -68,6 +71,7 @@
 <a href="#c6-benefits">مزايا Amazon SageMaker</a>
 <a href="#c6-map">خريطة المحاضرة</a>
 <a href="#c6-qa">أسئلة المحاضرة بإجاباتها</a>
+<a href="#c6-tf">صح / خطأ</a>
 <a href="#c6-recap">خلاصة سريعة</a>
 </nav></div></div>
     <div class="side-foot"><b>المصدر:</b> سلايدز المحاضرات.</div>
@@ -240,7 +244,66 @@
 <div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Only batch inference</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Integrated development environment with Jupyter Notebooks</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">No monitoring</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Fixed pricing only</span></li></ol>
 <p class="ans"><b>الإجابة: B</b></p>
 <p>السلايد بيعد المزايا: <b>IDE متكامل (Jupyter Notebooks)</b>، تدريب وتحسين (TensorFlow · PyTorch)، Ground Truth، inference real-time وbatch، حلول serverless مع Lambda، مراقبة بـ CloudWatch، و<b>flexible pricing</b>.</p></div></details><div class="sec-foot"><button class="mark" data-mark="lecture-6#c6-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
-<section class="sec" id="c6-recap"><div class="sec-head"><span class="sec-num">14</span><h2>خلاصة سريعة</h2></div><div class="recap"><h4>اللي لازم تخرج بيه من المحاضرة</h4>
+<section class="sec" id="c6-tf"><div class="sec-head"><span class="sec-num">14</span><h2>صح / خطأ</h2></div>
+<p>نفس أفكار المحاضرة، بس بصيغة حكم: اقرأ الجملة، قرّر صح ولا غلط، وبعدين افتح السبب. السبب مكتوب من السلايد.</p>
+<div class="qhead"><h3>True / False</h3><span class="qscore">14 سؤال</span></div>
+<details class="qa-box"><summary><span class="qtag">T/F 1</span><span class="qs"><span class="en-q">Amazon SageMaker is a cloud-based machine-learning platform used to create, design, train, tune and deploy models in a production-ready hosted environment.</span><span class="ar-q">الـ SageMaker منصة ML سحابية بتعمل create وdesign وtrain وtune وdeploy للموديلات في بيئة production-ready.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>ده تعريف السلايد للـ SageMaker بالحرف.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 2</span><span class="qs"><span class="en-q">SageMaker Autopilot is the tool that speeds up data preparation.</span><span class="ar-q">الـ Autopilot هو الأداة اللي بتسرّع تحضير البيانات.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt right"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: False</b></p>
+<p>اللي بيسرّع تحضير البيانات هو Data Wrangler. الـ Autopilot بيدرب الموديلات ويرتب الخوارزميات بالـ accuracy.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 3</span><span class="qs"><span class="en-q">Autopilot trains AI models on given datasets and ranks each algorithm by accuracy.</span><span class="ar-q">الـ Autopilot بيدرب موديلات على datasets معينة ويرتب كل خوارزمية بالدقة.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>ده وصف السلايد للـ Autopilot.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 4</span><span class="qs"><span class="en-q">The ML process is divided into decision process, error function and model optimization.</span><span class="ar-q">عملية الـ ML متقسمة لـ decision process وerror function وmodel optimization.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>التلات أجزاء دي زي ما هي في السلايد.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 5</span><span class="qs"><span class="en-q">The error function is what stores the dataset for training.</span><span class="ar-q">الـ error function هي اللي بتخزن الـ dataset للتدريب.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt right"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: False</b></p>
+<p>وظيفتها تقييم دقة توقعات الموديل بمقارنة المخرجات بأمثلة معروفة، وبتحدد فين محتاج تحسين.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 6</span><span class="qs"><span class="en-q">In model optimization, algorithms adjust their weights iteratively based on the difference between known examples and model estimates.</span><span class="ar-q">في الـ model optimization الخوارزمية بتعدل الـ weights بشكل متكرر على أساس الفرق بين الأمثلة المعروفة وتقديرات الموديل.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد: الدورة دي بتكمل لحد ما توصل لدقة مرضية.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 7</span><span class="qs"><span class="en-q">SageMaker's ML lifecycle has three phases: generation of example data, training and deployment.</span><span class="ar-q">دورة حياة الـ ML في SageMaker تلات مراحل: توليد بيانات الأمثلة، والتدريب، والنشر.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>التلات مراحل دي زي ما هي في السلايد.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 8</span><span class="qs"><span class="en-q">Prepared data is uploaded to Amazon S3 so AWS services can use it.</span><span class="ar-q">البيانات بعد تحضيرها بتترفع على Amazon S3 عشان خدمات AWS تستخدمها.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد: الرفع على S3 بيخلي البيانات متاحة لخدمات AWS.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 9</span><span class="qs"><span class="en-q">SageMaker Pipelines is the tool that monitors neural-network metrics and GPU memory in real time.</span><span class="ar-q">الـ Pipelines هي الأداة اللي بتراقب metrics الشبكات العصبية والـ GPU memory لحظيًا.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt right"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: False</b></p>
+<p>ده دور Debugger. الـ Pipelines بتنظّم وتأتمت الـ workflow كله: بناء وتدريب ونشر.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 10</span><span class="qs"><span class="en-q">In the deployment phase SageMaker publishes to more than one Availability Zone with health checks and secure HTTPS endpoints.</span><span class="ar-q">في مرحلة النشر الـ SageMaker بينشر على أكتر من Availability Zone، مع health checks وHTTPS endpoints آمنة.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>ده اللي في السلايد عن مرحلة الـ deployment، ومعاها مراقبة بـ CloudWatch.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 11</span><span class="qs"><span class="en-q">In K-fold validation the data is split into k parts for validation and k-1 parts for training.</span><span class="ar-q">في الـ K-fold البيانات بتتقسم لـ k جزء للتحقق وk-1 جزء للتدريب.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>ده تقسيم السلايد للـ K-fold validation.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 12</span><span class="qs"><span class="en-q">A holdout set is the part of the data kept aside to evaluate the model after training on the rest.</span><span class="ar-q">الـ holdout set هو الجزء اللي بيتحفظ جانبًا لتقييم الموديل بعد التدريب على الباقي.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد: جزء بيتحفظ جانبًا، والموديل بيتدرب على الباقي ويعمّم على أساس اللي اتعلمه.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 13</span><span class="qs"><span class="en-q">SageMaker notebook instances support collaborative coding through the open-source Jupyter Notebook application.</span><span class="ar-q">الـ notebook instances بتدعم الكود التعاوني عن طريق تطبيق Jupyter Notebook المفتوح المصدر.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>ده اللي في السلايد عن دعم الكود التعاوني.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 14</span><span class="qs"><span class="en-q">Amazon Ground Truth is used to coordinate manual labeling of raw data such as images.</span><span class="ar-q">الـ Ground Truth بيستخدم لتنسيق الـ labeling اليدوي لبيانات خام زي الصور.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>سيناريو السلايد: Ground Truth لتنسيق labeling يدوي لـ 10,000 صورة أشعة.</p></div></details>
+<div class="sec-foot"><button class="mark" data-mark="lecture-6#c6-tf" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section><section class="sec" id="c6-recap"><div class="sec-head"><span class="sec-num">15</span><h2>خلاصة سريعة</h2></div><div class="recap"><h4>اللي لازم تخرج بيه من المحاضرة</h4>
 <ul>
   <li>SageMaker منصة ML سحابية بتغطي الدورة كاملة من البيانات للـ deployment.</li>
   <li>Autopilot بيدرب ويرتب الخوارزميات بالدقة، وData Wrangler بيسرّع تحضير البيانات.</li>

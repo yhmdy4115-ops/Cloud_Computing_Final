@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#060a13">
 <title>محاضرة 7 · AWS Bedrock | مراجعة Cloud</title>
 <meta name="description" content="مراجعة Cloud Computing: شرح بالعامية، ملخصات من السلايدز، خرائط ذهنية، وأسئلة بإجاباتها.">
-<link rel="stylesheet" href="assets/style.css?v=542d05fc">
+<link rel="stylesheet" href="assets/style.css?v=7c41b9de">
 <script>try{var d=document.documentElement;try{localStorage.removeItem('osfinal.v1.en');}catch(e){}var t=localStorage.getItem('osfinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('osfinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
 </head>
 <body data-page="lecture-7">
@@ -54,6 +54,9 @@
 <a class="nav-link" href="lecture-6.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">6 · AWS SageMaker</span><span class="tag">MCQ</span></a>
 <a class="nav-link active" href="lecture-7.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">7 · AWS Bedrock</span><span class="tag">MCQ</span></a>
 </div>
+<div class="nav-group"><p class="gl">الامتحان</p>
+<a class="nav-link" href="scenario.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/><path d="M9 12h6M9 15.5h4"/></svg></span><span class="nm">سيناريو الامتحان</span><span class="tag">ESSAY</span></a>
+</div>
 <div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
 <a href="#c7-what">المحاضرة دي بتتكلم عن إيه</a>
 <a href="#c7-gen">Discriminative مقابل Generative</a>
@@ -69,6 +72,7 @@
 <a href="#c7-agents">Agents و Guardrails</a>
 <a href="#c7-map">خريطة المحاضرة</a>
 <a href="#c7-qa">أسئلة المحاضرة بإجاباتها</a>
+<a href="#c7-tf">صح / خطأ</a>
 <a href="#c7-recap">خلاصة سريعة</a>
 </nav></div></div>
     <div class="side-foot"><b>المصدر:</b> سلايدز المحاضرات.</div>
@@ -267,7 +271,74 @@
 <div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Only text summarization</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Text generation, conversational AI, text summarization and image generation</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Only chatbots</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Only speech-to-text</span></li></ol>
 <p class="ans"><b>الإجابة: B</b></p>
 <p>السلايد بيعد: <b>text generation · conversational AI · text summarization · image generation</b>.</p></div></details><div class="sec-foot"><button class="mark" data-mark="lecture-7#c7-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
-<section class="sec" id="c7-recap"><div class="sec-head"><span class="sec-num">15</span><h2>خلاصة سريعة</h2></div><div class="recap"><h4>اللي لازم تخرج بيه من المحاضرة</h4>
+<section class="sec" id="c7-tf"><div class="sec-head"><span class="sec-num">15</span><h2>صح / خطأ</h2></div>
+<p>نفس أفكار المحاضرة، بس بصيغة حكم: اقرأ الجملة، قرّر صح ولا غلط، وبعدين افتح السبب. السبب مكتوب من السلايد.</p>
+<div class="qhead"><h3>True / False</h3><span class="qscore">16 سؤال</span></div>
+<details class="qa-box"><summary><span class="qtag">T/F 1</span><span class="qs"><span class="en-q">Discriminative models learn the boundary between classes.</span><span class="ar-q">الـ discriminative models بتتعلم الحدود بين الكلاسات.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد: بتتعلم الحدود بين الكلاسات، وسؤالها: Given this input, what class does it belong to?</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 2</span><span class="qs"><span class="en-q">Generative models answer the question: given this input, what class does it belong to?</span><span class="ar-q">الـ generative models سؤالها: بمدخل معين، هو بينتمي لأنهي class؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt right"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: False</b></p>
+<p>ده سؤال الـ discriminative. الـ generative سؤالها: إزاي أعمل نقاط بيانات جديدة شبه اللي شفتها؟</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 3</span><span class="qs"><span class="en-q">A GAN consists of two neural networks, a generator and a discriminator, that compete to produce realistic data.</span><span class="ar-q">الـ GAN مكونة من شبكتين عصبيتين، generator وdiscriminator، بيتنافسوا عشان يطلعوا بيانات واقعية.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>ده وصف السلايد للـ GAN.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 4</span><span class="qs"><span class="en-q">VAEs learn a probabilistic latent space representation and generate new samples by sampling from it.</span><span class="ar-q">الـ VAE بتتعلم probabilistic latent space وبتولّد عينات جديدة بالـ sampling منه.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>ده وصف السلايد للـ VAE.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 5</span><span class="qs"><span class="en-q">Autoregressive models predict the next point based on the previous ones.</span><span class="ar-q">الـ autoregressive models بتتوقع النقطة الجاية على أساس اللي قبلها.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد: وده اللي بيخلي الـ LLMs زي GPT تتوقع الكلمة الجاية.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 6</span><span class="qs"><span class="en-q">Positional encoding adds a positional vector to each embedding so the model knows the word's position in the sentence.</span><span class="ar-q">الـ positional encoding بيضيف positional vector لكل embedding عشان الموديل يعرف مكان الكلمة في الجملة.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>ده دور الـ positional encoding في السلايد.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 7</span><span class="qs"><span class="en-q">In self-attention each word's embedding is transformed into two vectors.</span><span class="ar-q">في الـ self-attention الـ embedding بتاع الكلمة بيتحول لاتنين vectors.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt right"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: False</b></p>
+<p>تلات vectors: Query وKey وValue.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 8</span><span class="qs"><span class="en-q">Attention scores are calculated between a word's Query and the Keys of all words.</span><span class="ar-q">الـ attention scores بتتحسب بين الـ Query بتاع الكلمة والـ Keys بتاعة كل الكلمات.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد: وكل ما الـ score أعلى، كل ما الارتباط أقوى.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 9</span><span class="qs"><span class="en-q">Softmax turns the attention scores into weights between 0 and 1.</span><span class="ar-q">الـ softmax بيحوّل الـ attention scores لـ weights بين 0 و1.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>الـ weights دي بتمثل مقدار الاهتمام اللي كل كلمة بتاخده.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 10</span><span class="qs"><span class="en-q">The contextual embedding of a word is the weighted sum of the Value vectors of the words.</span><span class="ar-q">الـ contextual embedding للكلمة هو المجموع الموزون بالـ weights للـ Value vectors.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد: بنضرب Value كل كلمة في weight بتاعها ونجمعهم، فيطلع تمثيل واعي بالسياق.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 11</span><span class="qs"><span class="en-q">The transformer contains recurrence and convolution layers.</span><span class="ar-q">الـ transformer جواه recurrence وconvolution layers.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt right"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: False</b></p>
+<p>السلايد: جواه attention وfeed-forward وresiduals وnormalisation بس — مفيش recurrence ولا convolution.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 12</span><span class="qs"><span class="en-q">Amazon Bedrock is a fully managed serverless service that gives access to foundation models from several providers through a single API.</span><span class="ar-q">الـ Bedrock خدمة fully managed وserverless بتدي وصول لـ foundation models من شركات كتير عن طريق single API.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>ده تعريف السلايد للـ Bedrock.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 13</span><span class="qs"><span class="en-q">Bedrock is the service for building and training complex ML models from scratch, while SageMaker is the one focused on generative AI applications.</span><span class="ar-q">الـ Bedrock لبناء وتدريب موديلات ML معقدة من الأول، والـ SageMaker هو اللي بيركز على تطبيقات generative AI.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt right"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: False</b></p>
+<p>المقارنة في السلايد بالعكس: SageMaker لبناء وتدريب موديلات ML معقدة، وBedrock أكثر تركيزًا على بناء تطبيقات generative AI.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 14</span><span class="qs"><span class="en-q">Guardrails can block unwanted topics, filter harmful content and redact PII such as names, phone numbers and emails.</span><span class="ar-q">الـ Guardrails بتمنع مواضيع غير مرغوبة، وتفلتر المحتوى الضار، وتشيل الـ PII زي الأسماء وأرقام التليفون والإيميلات.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد بيعدد التلات وظايف دي تحت responsible AI.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 15</span><span class="qs"><span class="en-q">Amazon Titan models include Titan Text for text generation and Titan Embeddings for turning text into numeric representations.</span><span class="ar-q">موديلات Titan بتشمل Titan Text لتوليد النص وTitan Embeddings لتحويل النص لتمثيلات رقمية.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد بيذكر الموديلين دول لموديلات أمازون نفسها.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 16</span><span class="qs"><span class="en-q">RAG is one of the techniques used to customize foundation models with your own data.</span><span class="ar-q">الـ RAG من التقنيات اللي بتخصص بيها الـ foundation models ببياناتك.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد: بتخصص الـ FMs ببياناتك بتقنيات زي fine-tuning وRAG.</p></div></details>
+<div class="sec-foot"><button class="mark" data-mark="lecture-7#c7-tf" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section><section class="sec" id="c7-recap"><div class="sec-head"><span class="sec-num">16</span><h2>خلاصة سريعة</h2></div><div class="recap"><h4>اللي لازم تخرج بيه من المحاضرة</h4>
 <ul>
   <li>Discriminative بيفرّق بين الكلاسات، وgenerative بيتعلم إزاي البيانات بتتعمل ويولّد جديد.</li>
   <li>Transformer: embedding ثم positional ثم self-attention بـ Q وK وV وsoftmax ثم multi-head.</li>

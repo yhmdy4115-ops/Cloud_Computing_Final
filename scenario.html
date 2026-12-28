@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060a13">
+<title>سيناريو الامتحان · 20 درجة | مراجعة Cloud</title>
+<meta name="description" content="سيناريو الامتحان في Cloud Computing: تلات سيناريوهات محلولة بالكامل بقرار وتبرير وبدائل.">
+<link rel="stylesheet" href="assets/style.css?v=7c41b9de">
+<script>try{var d=document.documentElement;try{localStorage.removeItem('osfinal.v1.en');}catch(e){}var t=localStorage.getItem('osfinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('osfinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
+</head>
+<body data-page="scenario">
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="index.html">
+    <span class="logo">CC</span>
+    <span class="bt"><b>مراجعة Cloud</b><span>CLOUD COMPUTING</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn" id="sideBtn" aria-label="إخفاء القائمة" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-panel" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M15 4v16"/></svg></button>
+  <button class="icon-btn" id="searchBtn" aria-label="بحث في المحتوى"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الفاتح والغامق" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-moon" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11z"/></svg><svg viewBox="0 0 24 24" class="ic-sun" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.1 6.1 4.5 4.5M19.5 19.5l-1.6-1.6M17.9 6.1l1.6-1.6M4.5 19.5l1.6-1.6"/></svg></button>
+  <div class="prog-pill" title="نسبة اللي خلصته"><span class="ring"></span><span class="pv">0%</span></div>
+</header>
+
+<div class="search-wrap" id="searchWrap">
+  <div class="search-box">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="دوّر في محتوى الصفحات… (Belady، safe sequence، LRU)" autocomplete="off" spellcheck="false">
+      <span class="search-kbd">ESC</span>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="sr-foot">البحث بيدوّر جوه الشرح والجداول، مش في العناوين بس.</div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head"><span>MENU</span>
+      <button class="icon-btn" id="closeMenu" aria-label="إغلاق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="side-scroll"><div class="nav-group"><p class="gl">الصفحات</p>
+<a class="nav-link" href="index.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></span><span class="nm">الرئيسية</span></a>
+</div>
+<div class="nav-group"><p class="gl">المحاضرات</p>
+<a class="nav-link" href="lecture-1.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">1 · Computing Paradigms</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">2 · Cloud Architecture</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-3.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">3 · AWS Compute</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-4.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">4 · AWS Storage</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-5.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">5 · Web Service</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-6.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">6 · AWS SageMaker</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-7.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">7 · AWS Bedrock</span><span class="tag">MCQ</span></a>
+</div>
+<div class="nav-group"><p class="gl">الامتحان</p>
+<a class="nav-link active" href="scenario.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/><path d="M9 12h6M9 15.5h4"/></svg></span><span class="nm">سيناريو الامتحان</span><span class="tag">ESSAY</span></a>
+</div>
+<div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
+<a href="#s-how">إزاي تحل سؤال سيناريو</a>
+<a href="#s1">سيناريو 1</a>
+<a href="#s2">سيناريو 2</a>
+<a href="#s3">سيناريو 3</a>
+<a href="#s-mistakes">أخطاء بتخسّر درجات</a>
+<a href="#s-recap">خلاصة سريعة</a>
+</nav></div></div>
+    <div class="side-foot"><b>المصدر:</b> سلايدز المحاضرات.</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <button class="side-handle" id="sideHandle" aria-label="إظهار القائمة"><svg viewBox="0 0 24 24" class="ic-panelopen" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/><path d="m14 9 3 3-3 3"/></svg><span>القائمة</span></button>
+
+  <main class="content">
+<div class="hero" id="top"><span class="eyebrow">CLOUD COMPUTING · EXAM</span><h1>سيناريو الامتحان</h1><p class="lead">السؤال المقالي في الامتحان سيناريو مش تعريف: 20 درجة، بتقرأ حالة وتقرر وتبرر. تحت تلات سيناريوهات محلولة بالكامل، وكل واحد فيه المتطلبات، القرار، التبرير، البدائل، وإزاي الدرجة بتتوزع.</p><div class="chips"><span class="chip"><span class="n">3</span>سيناريو محلول</span><span class="chip t"><span class="n">20</span>درجة</span><span class="chip v"><span class="n">قرار</span>وتبرير</span></div><div class="pbar" data-pagebar="scenario"><i></i></div><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">خلصت <span data-pagelabel>0%</span> من الصفحة دي</p></div>
+<section class="sec" id="s-how"><div class="sec-head"><span class="sec-num">01</span><h2>إزاي تحل سؤال سيناريو</h2></div>
+<p>السؤال المقالي في الامتحان سيناريو، مش تعريف. يعني هيديك حالة (شركة، تطبيق، بيانات، مشكلة) ويطلب منك تقرر وتبرر. الدرجة مش في اسم الخدمة، الدرجة في <b>إنك تقول ليه</b>.</p>
+<h3>أربع خطوات ثابتة</h3>
+<div class="tbl-wrap"><table class="tbl wrap"><thead><tr><th>الخطوة</th><th>بتعمل إيه</th></tr></thead><tbody>
+<tr><th><span class="en">1 · Read the requirements</span></th><td>حوّل كل جملة في السيناريو لمتطلب: حجم البيانات، عدد المستخدمين، كثرة القراءة، مدة التخزين، تحمّل الأعطال، ميزانية، بيانات حساسة، أنظمة قديمة هتفضل في المكان.</td></tr>
+<tr><th><span class="en">2 · Decide</span></th><td>اختار خدمة أو نموذج لكل متطلب، وسمّيه بالاسم اللي في المحاضرة (EC2، EBS، S3، RDS، Glacier، Redshift، ELB، SageMaker، Bedrock…).</td></tr>
+<tr><th><span class="en">3 · Justify</span></th><td>اربط كل اختيار بجملة من السلايد: measured service بتخلي الدفع على الاستخدام، EBS بيفضل بعد الـ terminate، Glacier أرخص وأبطأ للأرشيف، وهكذا.</td></tr>
+<tr><th><span class="en">4 · Alternative</span></th><td>قول البديل اللي فكرت فيه وليه مش هو. سطر واحد لكل بديل بيفرق كتير في الدرجة.</td></tr>
+</tbody></table></div>
+<p>وفي الآخر جملة واحدة تجمع الصورة: النظام شكله إيه من بره.</p>
+<div class="note"><p><b>قاعدة واحدة:</b> الخدمة اللي كتبتها من غير سبب، متحسبلكش. والجملة اللي في السيناريو ومردتش عليها، بتخسرك جزء من الدرجة.</p></div>
+<h3>توزيع مقترح للـ 20 درجة</h3>
+<p>ده مش توزيع رسمي، ده تنظيم للإجابة عشان متسيبش جزء من غير تغطية:</p>
+<div class="tbl-wrap"><table class="tbl wrap"><thead><tr><th>الجزء</th><th>درجات</th><th>فيه إيه</th></tr></thead><tbody>
+<tr><th>قراءة المتطلبات</th><td>4</td><td>كل متطلب في السيناريو مكتوب ومتترجم لقرار.</td></tr>
+<tr><th>الاختيار والتبرير</th><td>10</td><td>الخدمة لكل جزء + السبب من المادة.</td></tr>
+<tr><th>البديل والفرق</th><td>3</td><td>ليه مش الخيار التاني.</td></tr>
+<tr><th>الصورة الكاملة</th><td>3</td><td>القطع متركبة على بعضها في جملة أو رسم بسيط.</td></tr>
+</tbody></table></div>
+<div class="ask"><p>لو السيناريو طلب حاجة واحدة بس، أعمل إيه؟</p><details><summary>اعرض الإجابة</summary><div class="ans">أديها نفس الأربع خطوات: المتطلب، القرار، التبرير، والبديل. سؤال الـ 20 درجة غالبًا فيه أكتر من متطلب مستخبي في نفس الجملة، زي «النظام ميقعش» و«ندفع على اللي بنستخدمه».</div></details></div>
+<div class="sec-foot"><button class="mark" data-mark="scenario#s-how" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="s1"><div class="sec-head"><span class="sec-num">02</span><h2>سيناريو 1 · شركة ويب على سيرفر واحد</h2></div>
+<div class="quote" data-label="SCENARIO"><p dir="ltr" style="text-align:left">A small company runs its online store on a single server in its office. During last month's campaign the server crashed and the store was down for two hours. The team wants to move to AWS, keep the store running even if one server fails, and pay only for what it uses. The store is a Node.js web application, the product photos are large files, and the order data must never be lost. Design the solution and justify each choice.</p></div>
+<p>بالعربي: متجر على سيرفر واحد في المكتب، وقع في الحملة. عايزين ينقلوا لـ AWS، ويشتغل حتى لو سيرفر وقع، ويدفعوا على اللي بيستخدموه بس. التطبيق Node.js، صور المنتجات ملفات كبيرة، وبيانات الأوردر مينفعش تضيع.</p>
+<h3>1 · المتطلبات اللي في السيناريو</h3>
+<div class="tbl-wrap"><table class="tbl wrap"><thead><tr><th>الجملة في السيناريو</th><th>المتطلب التقني</th></tr></thead><tbody>
+<tr><th>single server … crashed</th><td>نقطة فشل واحدة: لازم أكتر من instance وتوزيع ترافيك، مش سيرفر أكبر.</td></tr>
+<tr><th>keep running even if one server fails</th><td>تحمّل الأعطال: instances في أكتر من Availability Zone + health checks تشيل الواقعة.</td></tr>
+<tr><th>pay only for what it uses</th><td>الدفع على الاستخدام: measured service وpay as you go، وتوسع أوتوماتيك بدل سيرفرات فاضية.</td></tr>
+<tr><th>campaign (الطلب بيزيد فجأة)</th><td>مرونة سريعة: rapid elasticity على trigger، تزيد مع الطلب وتنقص لما يقل.</td></tr>
+<tr><th>Node.js web application</th><td>تطبيق ويب على السحابة: compute + load balancer، أو منصة جاهزة لو مش عايزين يديروا سيرفرات.</td></tr>
+<tr><th>large product photos</th><td>تخزين ملفات كبير: object storage، وصلاحيات لكل ملف.</td></tr>
+<tr><th>order data must never be lost</th><td>بيانات حرجة: قاعدة بيانات مُدارة بباك أب وpoint-in-time recovery، ومش تخزين مؤقت.</td></tr>
+</tbody></table></div>
+<h3>2 · القرار والتبرير</h3>
+<div class="tbl-wrap"><table class="tbl wrap"><thead><tr><th>المكوّن</th><th>الاختيار</th><th>ليه</th></tr></thead><tbody>
+<tr><th>التشغيل</th><td>Amazon EC2 في أكتر من Availability Zone</td><td>EC2 خدمة on-demand بقدرة قابلة للتغيير، وتقدر تظبط الـ RAM والـ storage لكل مهمة. والـ AZs المنفصلة معناها إن عطل في مركز بيانات مش بيوقف المتجر.</td></tr>
+<tr><th>توزيع الترافيك</th><td>Elastic Load Balancer</td><td>الـ ELB بيوزع الترافيك على الـ targets ويعمل health checks، فالـ instance اللي بتقع بتتشال من التوزيع والباقي بيكمل.</td></tr>
+<tr><th>التوسع</th><td>Rapid elasticity على trigger</td><td>السلايد: لما الاستخدام يعدي نقطة معينة، trigger بيبدأ التوسع أوتوماتيك، ولما يقل بيصغّر — يعني مفيش فلوس على موارد مش مستخدمة.</td></tr>
+<tr><th>صور المنتجات</th><td>Amazon S3</td><td>S3 object-level storage، بيرفع أي نوع ملف، وبيتحط صلاحيات لكل ملف. والـ storage class بيتختار حسب كثرة القراءة: Standard للصور اللي بتتعرض كتير.</td></tr>
+<tr><th>بيانات الأوردر</th><td>Amazon RDS (أو Aurora لو محتاجين قراءة كتير)</td><td>RDS قاعدة علائقية مُدارة: patching أوتوماتيك، باك أب بمدة احتفاظ تحددها، point-in-time recovery، وreplication. وAurora بتديك 6 نسخ على 3 AZs و15 replica لو الحملة بقت read-heavy.</td></tr>
+<tr><th>قرص السيرفر</th><td>Amazon EBS + snapshots</td><td>بيانات الـ EBS بتفضل بعد ما الـ instance توقف أو تتعمل terminate، والـ snapshot incremental backup. ومش instance store، لأنها ephemeral وبتضيع مع الـ terminate.</td></tr>
+<tr><th>لو مش عايزين يديروا سيرفرات</th><td>Elastic Beanstalk</td><td>هي PaaS: بتاخد الكود وإعدادات البيئة وتعمل provision وتنشر الموارد المطلوبة أوتوماتيك.</td></tr>
+<tr><th>الحساب</th><td>Pay as you go</td><td>الـ measured service هي اللي بتقيس الاستخدام (وقت، bandwidth، بيانات)، وهي اللي بتخلي الدفع على الاستخدام ممكن أصلًا.</td></tr>
+</tbody></table></div>
+<div class="onething"><span class="lbl">★ الصورة الكاملة</span><p>
+الترافيك بيدخل على <b>ELB</b>، اللي بيوزعه على <b>EC2</b> في أكتر من <b>AZ</b> مع auto scaling على trigger. الصور في <b>S3</b>، الأوردر في <b>RDS</b> بباك أب وpoint-in-time recovery، وقرص السيرفر <b>EBS</b> مع snapshots. والفواتير على الاستخدام، مش على سيرفر فاضي مستني.
+</p></div>
+<h3>3 · البدائل اللي متختارش وليه</h3>
+<div class="tbl-wrap"><table class="tbl wrap"><thead><tr><th>البديل</th><th>ليه لأ</th></tr></thead><tbody>
+<tr><th>سيرفر واحد أكبر (scale up)</th><td>لسه نقطة فشل واحدة، ومش بيحل مشكلة إن الطلب بيزيد وينقص.</td></tr>
+<tr><th>Instance store لبيانات الأوردر</th><td>ephemeral: بتضيع مع الـ hibernate أو الـ terminate. تنفع للـ buffers والـ caches بس.</td></tr>
+<tr><th>EBS لوحده للأوردر</th><td>مفيش patching ولا point-in-time recovery ولا replication زي قاعدة بيانات مُدارة.</td></tr>
+<tr><th>S3 لتشغيل التطبيق</th><td>S3 تخزين أوبجكتس، مش بيشغّل كود. الكود بيتشغل على EC2 أو Elastic Beanstalk.</td></tr>
+<tr><th>Lightsail</th><td>ممكن، بس هي VPS بسيط لتطبيقات صغيرة زي المدونات والبورتفوليو، والسيناريو بيطلب تحمّل عطل وتوسع.</td></tr>
+</tbody></table></div>
+<div class="sec-foot"><button class="mark" data-mark="scenario#s1" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="s2"><div class="sec-head"><span class="sec-num">03</span><h2>سيناريو 2 · متجر إلكتروني: كل نوع بيانات وفين مكانه</h2></div>
+<div class="quote" data-label="SCENARIO"><p dir="ltr" style="text-align:left">An online store keeps five kinds of data: live orders in a relational database that must never go down; product images that are shown on every page; five years of old orders that are only read for auditing; a nightly report that analyses all sales history; and a nightly export of server logs. Some legacy systems will stay in the office for another year. Choose the AWS storage or database service for each kind of data, justify each choice, and say how you would back up the order data.</p></div>
+<p>بالعربي: خمس أنواع بيانات. أوردرات حية في قاعدة علائقية مينفعش تقع، صور منتجات بتظهر في كل صفحة، أوردرات قديمة 5 سنين للتدقيق بس، تقرير ليلي بيحلل كل تاريخ المبيعات، ولوجات سيرفرات بتتصدّر كل ليلة. وفي أنظمة قديمة هتفضل في المكتب سنة كمان. اختار لكل نوع، وبرّر، وقول إزاي تعمل باك أب للأوردرات.</p>
+<h3>1 · المتطلبات اللي في السيناريو</h3>
+<div class="tbl-wrap"><table class="tbl wrap"><thead><tr><th>البند</th><th>المتطلب التقني</th></tr></thead><tbody>
+<tr><th>live orders · relational · must never go down</th><td>قاعدة علائقية مُدارة بتحمّل أعطال: patching وbackups وreplication.</td></tr>
+<tr><th>product images shown on every page</th><td>قراءة كتيرة، فلازم availability عالية وأقل تأخير.</td></tr>
+<tr><th>five years of old orders · auditing only</th><td>أرشيف نادر القراءة، والهدف أرخص مش أسرع.</td></tr>
+<tr><th>nightly report on all sales history</th><td>تحليل على حجم كبير: data warehouse مش قاعدة transactions.</td></tr>
+<tr><th>nightly log export</th><td>ملفات بأي صيغة، تتخزن وتتقرأ قليل.</td></tr>
+<tr><th>legacy systems stay in the office</th><td>ربط بين الـ on-premises والسحابة: hybrid storage.</td></tr>
+</tbody></table></div>
+<h3>2 · القرار والتبرير</h3>
+<div class="tbl-wrap"><table class="tbl wrap"><thead><tr><th>نوع البيانات</th><th>الاختيار</th><th>ليه</th></tr></thead><tbody>
+<tr><th>أوردرات حية</th><td>Amazon RDS</td><td>قاعدة علائقية مُدارة بتديك MySQL أو Oracle أو SQL Server أو PostgreSQL، بتعمل patch للبرنامج أوتوماتيك، باك أب بمدة احتفاظ تحددها، point-in-time recovery، وreplication. ولو الحملة read-heavy: Aurora بـ6 نسخ على 3 AZs و15 replica.</td></tr>
+<tr><th>صور المنتجات</th><td>Amazon S3 · Standard</td><td>S3 object-level بياخد أي نوع ملف وبيديك صلاحيات لكل ملف. وStandard هو class البيانات اللي بتتقرأ كتير: أعلى availability، 3 AZs على الأقل — وبالتالي أغلى، وده مبرر لأنه هو اللي بيتعرض في كل صفحة.</td></tr>
+<tr><th>أوردرات 5 سنين للتدقيق</th><td>Amazon S3 · Glacier</td><td>Glacier مخصص للأرشفة: أرخص وأبطأ، وبيجيب الأوبجكت في كام دقيقة، وده كافي لحاجة بتتقرأ في التدقيق بس.</td></tr>
+<tr><th>تقرير تحليل المبيعات</th><td>Amazon Redshift</td><td>Data warehouse على مستوى البيتابايت: بيجمع من مصادر كتير، بيستخدم columnar storage وبيوزّع الاستعلامات على أكتر من node، وتكلفته أقل من 1000 دولار للتيترابايت في السنة.</td></tr>
+<tr><th>لوجات السيرفرات</th><td>Amazon S3</td><td>ملفات خام بأي صيغة، وبتتقرأ نادر. لو محتاج تحتفظ بيها سنين، نفس الـ bucket بclass أرشيفي زي Glacier.</td></tr>
+<tr><th>الأنظمة القديمة</th><td>AWS Storage Gateway</td><td>خدمة hybrid بتدي وصول من الـ on-premises لتخزين سحابي غير محدود، ومن استخداماتها نقل الباك أب للسحابة وملفات مشتركة backed by cloud.</td></tr>
+<tr><th>باك أب الأوردرات</th><td>RDS backups + PITR، وEBS snapshots للقرص</td><td>RDS بياخد باك أب أوتوماتيك بمدة احتفاظ تحددها وبيسمح بـ point-in-time recovery، والـ EBS snapshot incremental backup، مش كوبي كامل كل مرة.</td></tr>
+</tbody></table></div>
+<div class="onething"><span class="lbl">★ الصورة الكاملة</span><p>
+الـ transactions الحية على <b>RDS</b>، الصور على <b>S3 Standard</b>، الأوردرات القديمة على <b>Glacier</b>، التحليل على <b>Redshift</b>، اللوجات على <b>S3</b>، والأنظمة اللي في المكتب بتوصل للسحابة عن طريق <b>Storage Gateway</b>. كل حاجة ليها class أو خدمة على قد استخدامها.
+</p></div>
+<h3>3 · البدائل اللي متختارش وليه</h3>
+<div class="tbl-wrap"><table class="tbl wrap"><thead><tr><th>البديل</th><th>ليه لأ</th></tr></thead><tbody>
+<tr><th>DynamoDB للأوردرات</th><td>ممكن لو البيانات مش علائقية ومحتاج scale ضخم وserverless، لكن السيناريو بيقول relational، فـ RDS هو المطابق.</td></tr>
+<tr><th>S3 Standard للأرشيف</th><td>أغلى من غير داعي لبيانات بتتقرأ مرة كل فترة. الـ Glacier هو اللي معمول للحالة دي.</td></tr>
+<tr><th>Redshift للأوردرات الحية</th><td>Redshift للتحليل على حجم كبير، مش لتشغيل transactions لحظية.</td></tr>
+<tr><th>Instance store للوجات</th><td>ephemeral، وبتضيع مع الـ terminate. اللوجات اللي هتحتاجها بعدين مكانها S3 مش قرص مؤقت.</td></tr>
+<tr><th>S3 Standard للوجات القديمة</th><td>شغال، بس مش الأرخص. الـ class بيتختار على حسب كثرة القراءة والتكلفة.</td></tr>
+</tbody></table></div>
+<div class="sec-foot"><button class="mark" data-mark="scenario#s2" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="s3"><div class="sec-head"><span class="sec-num">04</span><h2>سيناريو 3 · بنك عايز موديل احتيال وشات بوت</h2></div>
+<div class="quote" data-label="SCENARIO"><p dir="ltr" style="text-align:left">A bank wants three things: a fraud-detection model trained on years of historical transactions, retrained automatically whenever a new dataset arrives; a customer-facing assistant that answers questions from the bank's own policy documents; and protection so that the assistant never discusses off-limit topics and never shows customers' personal data. Choose the AWS services for each requirement, justify them, and explain how you would validate the fraud model before it goes live.</p></div>
+<p>بالعربي: بنك عايز تلات حاجات. موديل كشف احتيال بيتدرب على سنين من المعاملات، ويتدرب تاني أوتوماتيك كل ما dataset جديد يوصل. ومساعد للعملاء بيجاوب من مستندات سياسات البنك نفسه. وحماية إن المساعد ميتكلمش في مواضيع ممنوعة وميظهرش بيانات شخصية. اختار الخدمات وبرّر، وقول إزاي تتحقق من موديل الاحتيال قبل ما ينزل الإنتاج.</p>
+<h3>1 · المتطلبات اللي في السيناريو</h3>
+<div class="tbl-wrap"><table class="tbl wrap"><thead><tr><th>المتطلب</th><th>معناه التقني</th></tr></thead><tbody>
+<tr><th>train on years of historical transactions</th><td>منصة ML: تجهيز بيانات، تدريب، وتقييم أكتر من خوارزمية.</td></tr>
+<tr><th>retrained automatically when a new dataset arrives</th><td>أتمتة الـ workflow من غير كليك يدوي.</td></tr>
+<tr><th>answers from the bank's own policy documents</th><td>موديل لغوي متخصص ببيانات البنك، مش موديل عام.</td></tr>
+<tr><th>never discusses off-limit topics</th><td>حاجز على مستوى المواضيع في تطبيق الـ generative AI.</td></tr>
+<tr><th>never shows customers' personal data</th><td>حجب الـ PII قبل ما الرد يطلع.</td></tr>
+<tr><th>validate before it goes live</th><td>طريقة تقييم معروفة قبل النشر.</td></tr>
+</tbody></table></div>
+<h3>2 · القرار والتبرير</h3>
+<div class="tbl-wrap"><table class="tbl wrap"><thead><tr><th>المتطلب</th><th>الاختيار</th><th>ليه</th></tr></thead><tbody>
+<tr><th>موديل الاحتيال</th><td>Amazon SageMaker</td><td>منصة ML سحابية بتعمل create وdesign وtrain وtune وdeploy في بيئة production-ready. وبتدعم S3 وEC2 وRedshift وEMR وCloudWatch، فالبيانات والمعالجة والمراقبة كلهم في نفس المكان.</td></tr>
+<tr><th>تجهيز بيانات المعاملات</th><td>Data Wrangler + Ground Truth</td><td>Data Wrangler بيسرّع تحضير البيانات (تنضيف القيم الناقصة وتظبيط التواريخ)، وGround Truth بينسّق الـ labeling اليدوي للحالات اللي محتاجة تصنيف.</td></tr>
+<tr><th>اختيار الخوارزمية</th><td>Autopilot</td><td>بيدرب موديلات على datasets معينة ويرتب كل algorithm بالـ accuracy، فبدل ما تجرب بإيدك، بتقارن مرتب.</td></tr>
+<tr><th>إعادة التدريب الأوتوماتيك</th><td>SageMaker Pipelines</td><td>بتنظّم الـ workflow وتأتمته كله: بناء وتدريب ونشر. الـ dataset الجديد يوصل S3، والـ pipeline تكمل من غير تدخل.</td></tr>
+<tr><th>متابعة التدريب</th><td>SageMaker Debugger</td><td>بيراقب metrics الشبكات العصبية (زي الـ loss) واستهلاك الموارد زي الـ GPU memory، ويدي insights لحظية.</td></tr>
+<tr><th>النشر</th><td>SageMaker endpoints</td><td>بيدير ويوسّع الـ infrastructure (الـ GPUs) أوتوماتيك، بينشر على أكتر من Availability Zone، بـ health checks وHTTPS، ومراقبة بـ CloudWatch.</td></tr>
+<tr><th>المساعد</th><td>Amazon Bedrock</td><td>خدمة fully managed serverless بتدي foundation models من شركات كتير عن طريق single API، وتخصصها ببياناتك بـ fine-tuning أو RAG.</td></tr>
+<tr><th>الإجابة من مستندات البنك</th><td>RAG (عن طريق Agents for Bedrock)</td><td>الـ agent بيتصل بمصادر بيانات الشركة، بيحوّل البيانات لتمثيلات رقمية، وبيضيف المعلومة الصح للطلب قبل ما الموديل يرد — فالرد من السياسات مش من معرفة عامة.</td></tr>
+<tr><th>المواضيع الممنوعة</th><td>Guardrails</td><td>بتمنع مواضيع غير مرغوبة، وبتفلتر المحتوى الضار حسب سياسات responsible AI.</td></tr>
+<tr><th>البيانات الشخصية</th><td>Guardrails · redact PII</td><td>بتشيل التفاصيل الحساسة: الأسماء، أرقام التليفون، الإيميلات، وأرقام الكروت.</td></tr>
+</tbody></table></div>
+<h3>3 · التحقق من الموديل قبل النشر</h3>
+<div class="tbl-wrap"><table class="tbl wrap"><thead><tr><th>الطريقة</th><th>بتشتغل إزاي</th><th>إمتى تختارها</th></tr></thead><tbody>
+<tr><th>Holdout set</th><td>جزء من البيانات بيتحفظ جانبًا، والموديل بيتدرب على الباقي ويعمّم على أساس اللي اتعلمه.</td><td>تقييم سريع قبل النشر: 80% تدريب و20% مخفي.</td></tr>
+<tr><th>K-fold validation</th><td>البيانات بتتقسم لـ k جزء للتحقق وk-1 للتدريب، والتقييم على أساس الناتج النهائي.</td><td>لما البيانات مش كفاية إنك تسيب جزء مخفي كبير.</td></tr>
+<tr><th>Online testing with live data</th><td>أكتر من موديل بينشروا على الـ endpoint، والـ live traffic بيتوجّه للموديل الجديد للتحقق.</td><td>لما تحب تقارن الجديد بالقديم مع مستخدمين حقيقيين، زي تقسيم 90/10.</td></tr>
+</tbody></table></div>
+<div class="onething"><span class="lbl">★ الصورة الكاملة</span><p>
+الاحتيال على <b>SageMaker</b>: بيانات من <b>S3</b>، تحضير بـ <b>Data Wrangler</b>، تصنيف بـ <b>Ground Truth</b>، مقارنة خوارزميات بـ <b>Autopilot</b>، أتمتة بـ <b>Pipelines</b>، متابعة بـ <b>Debugger</b>، وتحقّق بـ <b>holdout</b> أو <b>k-fold</b> قبل النشر. والمساعد على <b>Bedrock</b> بـ <b>RAG</b> على سياسات البنك، ومحمي بـ <b>Guardrails</b> في المواضيع والـ PII.
+</p></div>
+<h3>4 · البدائل والفرق اللي لازم تكتبه</h3>
+<div class="tbl-wrap"><table class="tbl wrap"><thead><tr><th>البديل</th><th>ليه لأ</th></tr></thead><tbody>
+<tr><th>SageMaker لبناء المساعد من الأول</th><td>SageMaker لبناء وتدريب موديلات ML معقدة. المساعد محتاج foundation models جاهزة، ودي شغل Bedrock.</td></tr>
+<tr><th>Bedrock لتدريب موديل الاحتيال</th><td>Bedrock أكثر تركيزًا على بناء تطبيقات generative AI، مش تدريب موديل تصنيف على بيانات البنك.</td></tr>
+<tr><th>Guardrails بدل التقييم</th><td>Guardrails بتحمي التطبيق وقت التشغيل، لكنها مش بديل عن holdout أو k-fold اللي بيقيسوا دقة الموديل نفسه.</td></tr>
+<tr><th>أتمتة يدوية بدل Pipelines</th><td>السيناريو بيقول «retrained automatically»؛ الأتمتة هي المطلوب مش الرفاهية.</td></tr>
+</tbody></table></div>
+<div class="sec-foot"><button class="mark" data-mark="scenario#s3" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="s-mistakes"><div class="sec-head"><span class="sec-num">05</span><h2>أخطاء بتخسّر درجات</h2></div>
+<div class="tbl-wrap"><table class="tbl wrap"><thead><tr><th>الخطأ</th><th>الصح</th></tr></thead><tbody>
+<tr><th>تسمية خدمة من غير تبرير</th><td>كل خدمة وراها سبب من السلايد أو من متطلب في السيناريو.</td></tr>
+<tr><th>تبرير عام زي «لأنه أحسن»</th><td>اربط بخاصية: elasticity على trigger، measured service، availability عالية، incremental backup.</td></tr>
+<tr><th>خلط PaaS وSaaS</th><td>Elastic Beanstalk هي PaaS (سيرفر جاهز لتطبيقك). في SaaS مفيش حاجة عليك، المزوّد شايل التطبيق والبيانات وكل الـ platforms والـ infrastructure.</td></tr>
+<tr><th>«الـ instance store بيحتفظ بالبيانات»</th><td>بيفضل مع الـ reboot بس، وبيضيع مع الـ hibernate أو الـ terminate.</td></tr>
+<tr><th>«S3 block storage»</th><td>S3 object-level. الـ block هو EBS.</td></tr>
+<tr><th>«Bedrock بيدرب موديلات من الأول»</th><td>Bedrock بيوصل لـ foundation models جاهزة؛ SageMaker هو اللي بيبني ويدرب.</td></tr>
+<tr><th>نسيان جزء من السيناريو</th><td>كل جملة في السؤال غالبًا نقطة درجة: الباك أب، التحقق، التكلفة، الأنظمة القديمة.</td></tr>
+<tr><th>كلام كتير في حاجة مش مسؤول عنها</th><td>غطّي المتطلبات وبس، واقفل بجملة الصورة الكاملة.</td></tr>
+</tbody></table></div>
+<div class="sec-foot"><button class="mark" data-mark="scenario#s-mistakes" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="s-recap"><div class="sec-head"><span class="sec-num">06</span><h2>خلاصة سريعة</h2></div>
+<div class="recap"><h4>اللي لازم يفضل في دماغك</h4><ol>
+<li><b>المتطلب الأول، الخدمة بعده.</b> اقرأ السيناريو وحوّل كل جملة لمتطلب قبل ما تسمي أي خدمة.</li>
+<li><b>الدرجة في التبرير.</b> اسم الخدمة لوحده مش إجابة.</li>
+<li><b>البديل سطر واحد.</b> بيوريهم إنك فاهم مش حافظ.</li>
+<li><b>التحقق قبل النشر جزء من الإجابة</b> لما السؤال عن موديل: holdout أو k-fold أو online testing.</li>
+<li><b>الصورة الكاملة في الآخر.</b> جملة أو رسم صغير يوضّح القطع مركبة على بعضها.</li>
+</ol></div>
+<div class="ask"><p>إيه أسرع طريقة أراجع بيها قبل الامتحان؟</p><details><summary>اعرض الإجابة</summary><div class="ans">افتح جدول «الاختيار والتبرير» في التلات سيناريوهات، واقرأ عمود «ليه» بس. ده اللي بيتكتب في ورقة الإجابة.</div></details></div>
+<div class="sec-foot"><button class="mark" data-mark="scenario#s-recap" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+  </main>
+</div>
+
+<button class="totop" id="toTop" aria-label="لفوق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js?v=2cf39d63"></script>
+<script src="assets/interactive.js?v=564d79ca"></script>
+<script src="assets/study.js?v=83f97d45"></script>
+</body>
+</html>

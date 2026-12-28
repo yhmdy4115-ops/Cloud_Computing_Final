@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#060a13">
 <title>محاضرة 5 · Web Service | مراجعة Cloud</title>
 <meta name="description" content="مراجعة Cloud Computing: شرح بالعامية، ملخصات من السلايدز، خرائط ذهنية، وأسئلة بإجاباتها.">
-<link rel="stylesheet" href="assets/style.css?v=7ed9d83b">
+<link rel="stylesheet" href="assets/style.css?v=7c41b9de">
 <script>try{var d=document.documentElement;try{localStorage.removeItem('osfinal.v1.en');}catch(e){}var t=localStorage.getItem('osfinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('osfinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
 </head>
 <body data-page="lecture-5">
@@ -54,6 +54,9 @@
 <a class="nav-link" href="lecture-6.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">6 · AWS SageMaker</span><span class="tag">MCQ</span></a>
 <a class="nav-link" href="lecture-7.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">7 · AWS Bedrock</span><span class="tag">MCQ</span></a>
 </div>
+<div class="nav-group"><p class="gl">الامتحان</p>
+<a class="nav-link" href="scenario.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/><path d="M9 12h6M9 15.5h4"/></svg></span><span class="nm">سيناريو الامتحان</span><span class="tag">ESSAY</span></a>
+</div>
 <div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
 <a href="#c5-def">إيه هي الـ Web Service</a>
 <a href="#c5-api">Web Service مقابل API</a>
@@ -63,6 +66,7 @@
 <a href="#c5-aws">خدمات AWS المرتبطة</a>
 <a href="#c5-map">خريطة المحاضرة</a>
 <a href="#c5-qa">أسئلة المحاضرة بإجاباتها</a>
+<a href="#c5-tf">صح / خطأ</a>
 <a href="#c5-recap">خلاصة سريعة</a>
 </nav></div></div>
     <div class="side-foot"><b>المصدر:</b> سلايدز المحاضرات.</div>
@@ -114,7 +118,7 @@
 <div class="sec-foot"><button class="mark" data-mark="lecture-5#c5-aws" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
 <section class="sec" id="c5-map"><div class="sec-head"><span class="sec-num">07</span><h2>خريطة المحاضرة</h2></div><div class="mm"><div class="mm-bar"><span class="mm-hint">اضغط على أي عقدة تفتحها</span><button class="btn mm-btn" data-mm="open">افتح الكل</button><button class="btn mm-btn" data-mm="close">اقفل الكل</button></div><div class="mm-root">Web Service</div><div class="mm-tree"><details class="mm-node" open><summary>التعريف</summary><div class="mm-kids"><span class="mm-leaf">internet software + standardized messaging protocols</span><span class="mm-leaf">مش مرتبطة بلغة أو OS</span><span class="mm-leaf">مثال: Google · Amazon</span></div></details><details class="mm-node"><summary>Web Service vs API</summary><div class="mm-kids"><span class="mm-leaf">كل الـ web services APIs</span><span class="mm-leaf">مش كل الـ APIs web services</span></div></details><details class="mm-node"><summary>الخطوات الثلاثة</summary><div class="mm-kids"><span class="mm-leaf">request من العميل (JSON/XML)</span><span class="mm-leaf">استقبال + authenticate + معالجة</span><span class="mm-leaf">رد للسيرفر للعميل</span></div></details><details class="mm-node"><summary>WSDL</summary><div class="mm-kids"><span class="mm-leaf">XML document</span><span class="mm-leaf">اسم الخدمة · parameters · return type · errors</span></div></details><details class="mm-node"><summary>SOAP</summary><div class="mm-kids"><span class="mm-leaf">XML-based · stateful & stateless</span><span class="mm-leaf">WSDL · SMTP/XMPP</span></div></details><details class="mm-node"><summary>REST</summary><div class="mm-kids"><span class="mm-leaf">HTTP · JSON/XML · أسرع</span><span class="mm-leaf">GET/POST/PUT/DELETE · caching</span></div></details></div></div><div class="sec-foot"><button class="mark" data-mark="lecture-5#c5-map" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
 <section class="sec" id="c5-qa"><div class="sec-head"><span class="sec-num">08</span><h2>أسئلة المحاضرة بإجاباتها</h2></div><p>أسئلة على المحاضرة، بصيغة الإمتحان، وتحتها سطر عربي، والإجابة مع سببها من السلايد.</p>
-<div class="qhead"><h3>اختيار من متعدد</h3><span class="qscore">14 سؤال</span></div>
+<div class="qhead"><h3>اختيار من متعدد</h3><span class="qscore">18 سؤال</span></div>
 <details class="qa-box"><summary><span class="qtag">MCQ 1</span><span class="qs"><span class="en-q">A web service is:</span><span class="ar-q">الـ web service إيه هي؟</span></span></summary>
 <div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">A hardware device</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Internet software that uses standardized messaging protocols</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">A database engine</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">A programming language</span></li></ol>
 <p class="ans"><b>الإجابة: B</b></p>
@@ -170,8 +174,82 @@
 <details class="qa-box"><summary><span class="qtag">MCQ 14</span><span class="qs"><span class="en-q">AWS Outposts allows you to:</span><span class="ar-q">Outposts بتعمل إيه؟</span></span></summary>
 <div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A</span><span dir="ltr">Run AWS infrastructure on-premises as an extension of your VPC</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Replace S3 with a local disk</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Host RDS only</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Move data to Glacier</span></li></ol>
 <p class="ans"><b>الإجابة: A</b></p>
-<p><b>Outposts</b> بتخلي الـ on-premises امتداد للـ VPC بتاعك، برفوف من compute و storage بتشغّل عليها AWS infrastructure، بنفس الـ APIs والأدوات.</p></div></details><div class="sec-foot"><button class="mark" data-mark="lecture-5#c5-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
-<section class="sec" id="c5-recap"><div class="sec-head"><span class="sec-num">09</span><h2>خلاصة سريعة</h2></div><div class="recap"><h4>اللي لازم تخرج بيه من المحاضرة</h4>
+<p><b>Outposts</b> بتخلي الـ on-premises امتداد للـ VPC بتاعك، برفوف من compute و storage بتشغّل عليها AWS infrastructure، بنفس الـ APIs والأدوات.</p></div></details><details class="qa-box"><summary><span class="qtag">MCQ 15</span><span class="qs"><span class="en-q">According to the comparison table, SOAP API works over:</span><span class="ar-q">حسب جدول المقارنة، الـ SOAP API بيشتغل على:</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">HTTP and HTTPS only</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">HTTP, HTTPS, SMTP and XMPP</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">FTP only</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">TCP only</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>الجدول: SOAP بيشتغل على HTTP وHTTPS وSMTP وXMPP، أما REST على HTTP وHTTPS بس.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 16</span><span class="qs"><span class="en-q">According to the comparison table, REST API works with:</span><span class="ar-q">حسب جدول المقارنة، الـ REST API بيشتغل بـ:</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A</span><span dir="ltr">GET, POST, PUT and DELETE</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">GET only</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">POST only</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">WSDL operations</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>الجدول: REST بيشتغل بـ GET وPOST وPUT وDELETE.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 17</span><span class="qs"><span class="en-q">In SOAP, a stateful operation means:</span><span class="ar-q">في الـ SOAP، العملية الـ stateful معناها:</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Each request carries all the information about the client state</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">The server keeps track of the information received from the client on each request</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">No information is stored anywhere</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">The client stores the server state</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: stateful يعني السيرفر بيتابع المعلومات اللي وصلته من العميل في كل طلب؛ stateless يعني كل طلب فيه حالة العميل كاملة.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 18</span><span class="qs"><span class="en-q">The three-step web service process ends with:</span><span class="ar-q">خطوات الـ web service التلاتة بتنتهي بإيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">The client authenticating the server</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">The server returning the results, which the client application displays</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">The server deleting the request</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">The client sending a second request</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>الخطوة التالتة في السلايد: السيرفر بيجيب النتائج ويبعتها للتطبيق اللي بيعرضها بالشكل المناسب.</p></div></details><div class="sec-foot"><button class="mark" data-mark="lecture-5#c5-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c5-tf"><div class="sec-head"><span class="sec-num">09</span><h2>صح / خطأ</h2></div>
+<p>نفس أفكار المحاضرة، بس بصيغة حكم: اقرأ الجملة، قرّر صح ولا غلط، وبعدين افتح السبب. السبب مكتوب من السلايد.</p>
+<div class="qhead"><h3>True / False</h3><span class="qscore">14 سؤال</span></div>
+<details class="qa-box"><summary><span class="qtag">T/F 1</span><span class="qs"><span class="en-q">A web service is tied to one programming language and one operating system.</span><span class="ar-q">الـ web service مرتبطة بلغة برمجة واحدة ونظام تشغيل واحد.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt right"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: False</b></p>
+<p>السلايد: الـ web services مش خاصة بلغة برمجة ولا بنظام تشغيل، وده اللي بيخلي أنظمة مختلفة تتكلم مع بعض.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 2</span><span class="qs"><span class="en-q">All APIs are web services.</span><span class="ar-q">كل الـ APIs هي web services.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt right"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: False</b></p>
+<p>القاعدة في السلايد: كل الـ web services هي APIs، لكن مش كل الـ APIs web services.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 3</span><span class="qs"><span class="en-q">In the restaurant example the waiter represents the web service that lets the client talk to the application.</span><span class="ar-q">في مثال المطعم، الجرسون بيمثل الـ web service اللي بيخلي العميل يتكلم مع التطبيق.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد: الجرسون زي الـ web service، بيوصل طلبك للمطبخ (التطبيق) ويرجعلك الرد.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 4</span><span class="qs"><span class="en-q">In the three-step process the client sends the request with data in a common format such as JSON or XML.</span><span class="ar-q">في الخطوات التلاتة، العميل بيبعت الطلب والبيانات في صيغة شائعة زي JSON أو XML.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>الخطوة الأولى في السلايد: الطلب بيشمل البيانات بأي صيغة شائعة زي JSON أو XML.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 5</span><span class="qs"><span class="en-q">WSDL is a JSON document that describes the service.</span><span class="ar-q">الـ WSDL وثيقة JSON بتوصف الخدمة.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt right"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: False</b></p>
+<p>WSDL هو Web Services Description Language، ووثيقة XML مش JSON.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 6</span><span class="qs"><span class="en-q">WSDL defines the service name, the parameters needed, the return type and the error messages.</span><span class="ar-q">الـ WSDL بيحدد اسم الخدمة، والـ parameters المطلوبة، ونوع الـ return، ورسايل الأخطاء.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد بيعدد الأربع حاجات دي بالظبط.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 7</span><span class="qs"><span class="en-q">SOAP is an architectural style that works over HTTP.</span><span class="ar-q">الـ SOAP architectural style بيشتغل على HTTP.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt right"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: False</b></p>
+<p>الـ REST هو الـ architectural style اللي بيشتغل على HTTP؛ الـ SOAP protocol بقواعد صارمة (strict standards).</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 8</span><span class="qs"><span class="en-q">SOAP supports both stateful and stateless operations.</span><span class="ar-q">الـ SOAP بيدعم العمليات stateful وstateless.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد بيقولها صريح عن SOAP.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 9</span><span class="qs"><span class="en-q">RESTful web services are faster than SOAP and are used more nowadays.</span><span class="ar-q">الـ RESTful web services أسرع من SOAP وأكتر استخدامًا دلوقتي.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد: language وplatform-independent وأسرع من SOAP، وبيستخدم أكتر من SOAP حاليًا.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 10</span><span class="qs"><span class="en-q">A REST API relies on WSDL.</span><span class="ar-q">الـ REST API بتعتمد على WSDL.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt right"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: False</b></p>
+<p>جدول المقارنة بيحط WSDL في خانة SOAP API، والـ REST بيعتمد على URI وHTTP.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 11</span><span class="qs"><span class="en-q">REST supports caching, which reduces the number of requests sent to the server.</span><span class="ar-q">الـ REST بيدعم الـ caching، وده بيقلل عدد الطلبات اللي بتوصل للسيرفر.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد: الـ caching بيحسّن الأداء لأنه بيقلل الطلبات.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 12</span><span class="qs"><span class="en-q">SOAP works only over HTTP and HTTPS.</span><span class="ar-q">الـ SOAP بيشتغل على HTTP وHTTPS بس.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt right"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: False</b></p>
+<p>الجدول: SOAP على HTTP وHTTPS وSMTP وXMPP، أما REST على HTTP وHTTPS بس.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 13</span><span class="qs"><span class="en-q">In a stateful operation the server keeps track of the information received from the client on each request.</span><span class="ar-q">في العملية الـ stateful السيرفر بيتابع المعلومات اللي وصلته من العميل في كل طلب.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>ده تعريف السلايد للـ stateful، وعكسه الـ stateless اللي كل طلب فيه حالة العميل كاملة.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 14</span><span class="qs"><span class="en-q">AWS Outposts lets you treat your on-premises facility as an extension of your cloud-based VPC.</span><span class="ar-q">الـ Outposts بيخليك تعتبر مكانك on-premises امتداد للـ VPC بتاعك في السحابة.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد: رفوف من compute وstorage بتشغّل عليها AWS infrastructure بنفس الـ APIs والأدوات.</p></div></details>
+<div class="sec-foot"><button class="mark" data-mark="lecture-5#c5-tf" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section><section class="sec" id="c5-recap"><div class="sec-head"><span class="sec-num">10</span><h2>خلاصة سريعة</h2></div><div class="recap"><h4>اللي لازم تخرج بيه من المحاضرة</h4>
 <ul>
   <li>الـ web service = قواعد تواصل بين تطبيقات مختلفة عبر الإنترنت، من غير مشاركة infrastructure.</li>
   <li>كل الـ web services APIs، والعكس مش صحيح.</li>

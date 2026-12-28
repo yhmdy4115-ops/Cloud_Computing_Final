@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#060a13">
 <title>محاضرة 3 · AWS Compute Services | مراجعة Cloud</title>
 <meta name="description" content="مراجعة Cloud Computing: شرح بالعامية، ملخصات من السلايدز، خرائط ذهنية، وأسئلة بإجاباتها.">
-<link rel="stylesheet" href="assets/style.css?v=7ed9d83b">
+<link rel="stylesheet" href="assets/style.css?v=7c41b9de">
 <script>try{var d=document.documentElement;try{localStorage.removeItem('osfinal.v1.en');}catch(e){}var t=localStorage.getItem('osfinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('osfinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
 </head>
 <body data-page="lecture-3">
@@ -54,6 +54,9 @@
 <a class="nav-link" href="lecture-6.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">6 · AWS SageMaker</span><span class="tag">MCQ</span></a>
 <a class="nav-link" href="lecture-7.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">7 · AWS Bedrock</span><span class="tag">MCQ</span></a>
 </div>
+<div class="nav-group"><p class="gl">الامتحان</p>
+<a class="nav-link" href="scenario.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/><path d="M9 12h6M9 15.5h4"/></svg></span><span class="nm">سيناريو الامتحان</span><span class="tag">ESSAY</span></a>
+</div>
 <div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
 <a href="#c3-list">خدمات الحوسبة الخمسة</a>
 <a href="#c3-ec2">EC2 و Lightsail</a>
@@ -62,6 +65,7 @@
 <a href="#c3-lambda">AWS Lambda</a>
 <a href="#c3-map">خريطة المحاضرة</a>
 <a href="#c3-qa">أسئلة المحاضرة بإجاباتها</a>
+<a href="#c3-tf">صح / خطأ</a>
 <a href="#c3-recap">خلاصة سريعة</a>
 </nav></div></div>
     <div class="side-foot"><b>المصدر:</b> سلايدز المحاضرات.</div>
@@ -106,7 +110,7 @@
 <div class="sec-foot"><button class="mark" data-mark="lecture-3#c3-lambda" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
 <section class="sec" id="c3-map"><div class="sec-head"><span class="sec-num">06</span><h2>خريطة المحاضرة</h2></div><div class="mm"><div class="mm-bar"><span class="mm-hint">اضغط على أي عقدة تفتحها</span><button class="btn mm-btn" data-mm="open">افتح الكل</button><button class="btn mm-btn" data-mm="close">اقفل الكل</button></div><div class="mm-root">AWS Compute Services</div><div class="mm-tree"><details class="mm-node" open><summary>القائمة</summary><div class="mm-kids"><span class="mm-leaf">EC2</span><span class="mm-leaf">ECS</span><span class="mm-leaf">Lightsail</span><span class="mm-leaf">Batch</span><span class="mm-leaf">Lambda</span></div></details><details class="mm-node"><summary>EC2</summary><div class="mm-kids"><span class="mm-leaf">on-demand · resizable</span><span class="mm-leaf">RAM/ROM/storage حسب الحاجة</span><span class="mm-leaf">on-spot instance</span></div></details><details class="mm-node"><summary>Lightsail</summary><div class="mm-kids"><span class="mm-leaf">virtual private server</span><span class="mm-leaf">تكوينات أقل · تطبيقات صغيرة</span></div></details><details class="mm-node"><summary>Containers</summary><div class="mm-kids"><span class="mm-leaf">ECR = Docker registry + resource-based permissions</span><span class="mm-leaf">ECS = نشر containers</span><span class="mm-leaf">Container = app + dependencies · portable</span></div></details><details class="mm-node"><summary>Elastic Beanstalk</summary><div class="mm-kids"><span class="mm-leaf">EC2 مُعد مسبقًا</span><span class="mm-leaf">provision + deploy تلقائي</span><span class="mm-leaf">PaaS</span></div></details><details class="mm-node"><summary>Lambda</summary><div class="mm-kids"><span class="mm-leaf">serverless · event-driven</span><span class="mm-leaf">auto scaling + patching + monitoring</span><span class="mm-leaf">pay-per-use (وقت التنفيذ)</span></div></details></div></div><div class="sec-foot"><button class="mark" data-mark="lecture-3#c3-map" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
 <section class="sec" id="c3-qa"><div class="sec-head"><span class="sec-num">07</span><h2>أسئلة المحاضرة بإجاباتها</h2></div><p>أسئلة على المحاضرة، بصيغة الإمتحان، وتحتها سطر عربي، والإجابة مع سببها من السلايد.</p>
-<div class="qhead"><h3>اختيار من متعدد</h3><span class="qscore">10 سؤال</span></div>
+<div class="qhead"><h3>اختيار من متعدد</h3><span class="qscore">13 سؤال</span></div>
 <details class="qa-box"><summary><span class="qtag">MCQ 1</span><span class="qs"><span class="en-q">Which AWS service is an on-demand computing service with resizable capacity?</span><span class="ar-q">أنهي خدمة حوسبة on-demand وبتكبر وتصغر؟</span></span></summary>
 <div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">AWS Lambda</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Amazon EC2</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Amazon ECR</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">AWS Storage Gateway</span></li></ol>
 <p class="ans"><b>الإجابة: B</b></p>
@@ -146,8 +150,70 @@
 <details class="qa-box"><summary><span class="qtag">MCQ 10</span><span class="qs"><span class="en-q">Which statement about control is correct per the slides?</span><span class="ar-q">مين بيتحكم في الموارد؟</span></span></summary>
 <div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">AWS has full control of EC2</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">You have extensive control of EC2 while AWS has full control of some other services</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">You control every AWS service fully</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">No service gives you control</span></li></ol>
 <p class="ans"><b>الإجابة: B</b></p>
-<p>السلايد: في خدمات زي <b>EC2</b> عندك تحكم واسع في الموارد، وفي خدمات تانية <b>AWS</b> هي اللي بتتحكم بالكامل.</p></div></details><div class="sec-foot"><button class="mark" data-mark="lecture-3#c3-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
-<section class="sec" id="c3-recap"><div class="sec-head"><span class="sec-num">08</span><h2>خلاصة سريعة</h2></div><div class="recap"><h4>اللي لازم تخرج بيه من المحاضرة</h4>
+<p>السلايد: في خدمات زي <b>EC2</b> عندك تحكم واسع في الموارد، وفي خدمات تانية <b>AWS</b> هي اللي بتتحكم بالكامل.</p></div></details><details class="qa-box"><summary><span class="qtag">MCQ 11</span><span class="qs"><span class="en-q">Which of the following is listed in the lecture as an AWS compute service?</span><span class="ar-q">أنهي واحدة من دول مذكورة في المحاضرة كخدمة حوسبة في AWS؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Amazon Redshift</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">AWS Batch</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Amazon S3</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Amazon RDS</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد بيعد: EC2 · ECS · Lightsail · AWS Batch · Lambda. الـ Redshift وS3 وRDS مش من خدمات الحوسبة.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 12</span><span class="qs"><span class="en-q">Amazon Lightsail is best suited for:</span><span class="ar-q">الـ Lightsail أنسب لإيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Large enterprise applications</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Small-scale applications such as blogs and portfolio pages at low cost</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Petabyte-scale analytics</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Container image registries</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: حل سريع وبسيط لتطبيقات صغيرة بتكلفة قليلة، زي المدونات والبورتفوليو.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 13</span><span class="qs"><span class="en-q">Which statement about Amazon EC2 is correct?</span><span class="ar-q">أنهي جملة صح عن الـ EC2؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">It has a fixed capacity that cannot change</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">It has resizable capacity and you can allocate RAM, ROM and storage per task</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">You cannot configure the instance at all</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">It is a serverless service</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: EC2 on-demand وresizable، وبتظبط الـ RAM والـ ROM والـ storage حسب المهمة.</p></div></details><div class="sec-foot"><button class="mark" data-mark="lecture-3#c3-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c3-tf"><div class="sec-head"><span class="sec-num">08</span><h2>صح / خطأ</h2></div>
+<p>نفس أفكار المحاضرة، بس بصيغة حكم: اقرأ الجملة، قرّر صح ولا غلط، وبعدين افتح السبب. السبب مكتوب من السلايد.</p>
+<div class="qhead"><h3>True / False</h3><span class="qscore">12 سؤال</span></div>
+<details class="qa-box"><summary><span class="qtag">T/F 1</span><span class="qs"><span class="en-q">Amazon EC2 is an on-demand computing service with resizable capacity, and the user can configure RAM, ROM and storage per task.</span><span class="ar-q">الـ EC2 خدمة حوسبة on-demand بقدرة قابلة للتغيير، وتقدر تظبط الـ RAM والـ ROM والـ storage حسب المهمة.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>ده وصف السلايد للـ EC2 بالحرف.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 2</span><span class="qs"><span class="en-q">Amazon Lightsail needs more configurations to boot up than Amazon EC2.</span><span class="ar-q">الـ Lightsail محتاجة configurations أكتر من الـ EC2 عشان تشتغل.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt right"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: False</b></p>
+<p>السلايد بيقول العكس: Lightsail مش محتاجة قد EC2 configurations، ومصممة كحل سريع وبسيط لتطبيقات صغيرة زي المدونات والبورتفوليو.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 3</span><span class="qs"><span class="en-q">Amazon ECR is a fully-managed Docker container registry that uses resource-based permissions.</span><span class="ar-q">الـ ECR registry كامل الإدارة للـ Docker containers وبيستخدم resource-based permissions.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد: ECR fully-managed Docker container registry، وبتستخدم resource-based permissions لتحديد مين يوصل للريبو وإيه اللي يعمله.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 4</span><span class="qs"><span class="en-q">Containers are dependent on the underlying operating system, which makes them hard to move.</span><span class="ar-q">الـ containers بتعتمد على نظام التشغيل اللي تحتها، وده بيخلي نقلها صعب.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt right"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: False</b></p>
+<p>السلايد: الـ containers مستقلة عن نظام التشغيل اللي تحتها، وعشان كده portable وflexible وscalable.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 5</span><span class="qs"><span class="en-q">AWS Elastic Beanstalk is a PaaS because it lets users use a pre-configured server for their application.</span><span class="ar-q">الـ Elastic Beanstalk تعتبر PaaS لأنها بتخلي المستخدم يستخدم سيرفر pre-configured لتطبيقه.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد بيقولها صريح: هي PaaS لأنها بتدي المستخدم سيرفر جاهز بدل ما يبني الـ infrastructure.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 6</span><span class="qs"><span class="en-q">AWS Lambda is a serverless service that runs code in response to events without managing the infrastructure.</span><span class="ar-q">الـ Lambda خدمة serverless بتشغّل الكود ردًا على events من غير ما تدير الـ infrastructure.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>ده تعريف السلايد للـ Lambda بالحرف.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 7</span><span class="qs"><span class="en-q">AWS Lambda charges a fixed monthly price no matter how long the code runs.</span><span class="ar-q">الـ Lambda بتاخد سعر شهري ثابت مهما كان وقت تشغيل الكود.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt right"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: False</b></p>
+<p>التسعير pay-per-use: AWS بتحاسبك على الوقت اللي الكود اشتغل فيه.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 8</span><span class="qs"><span class="en-q">AWS Lambda can be triggered when files are added to Amazon S3.</span><span class="ar-q">الـ Lambda ممكن تتشغّل لما ملفات تتضاف على Amazon S3.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>ده مثال الـ file processing في السلايد: ملف يتحط في S3، والـ Lambda تبدأ معالجة البيانات.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 9</span><span class="qs"><span class="en-q">Amazon ECS is mainly used to deploy Docker-based containers.</span><span class="ar-q">الـ ECS بتستخدم أساسًا لنشر containers مبنية على Docker.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد: ECS fully managed service بتستخدم لنشر containers docker based.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 10</span><span class="qs"><span class="en-q">AWS Batch is one of the compute services listed in the lecture.</span><span class="ar-q">AWS Batch من خدمات الحوسبة المذكورة في المحاضرة.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد بيعد خمسة: EC2 وECS وLightsail وAWS Batch وLambda.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 11</span><span class="qs"><span class="en-q">The customer has full control of the underlying resources in every AWS compute service.</span><span class="ar-q">العميل بيملك تحكم كامل في الموارد في كل خدمات الحوسبة في AWS.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt right"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: False</b></p>
+<p>السلايد: في خدمات زي EC2 عندك تحكم واسع في الموارد، وفي خدمات تانية AWS هي اللي بتتحكم بالكامل.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 12</span><span class="qs"><span class="en-q">Elastic Beanstalk automatically provisions and deploys the resources needed to run the web application.</span><span class="ar-q">الـ Elastic Beanstalk بتعمل provision وتنشر الموارد المطلوبة لتشغيل الـ web application أوتوماتيك.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد: بتاخد كود التطبيق وإعدادات البيئة وتعمل provision وتنشر الموارد المطلوبة لوحدها.</p></div></details>
+<div class="sec-foot"><button class="mark" data-mark="lecture-3#c3-tf" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section><section class="sec" id="c3-recap"><div class="sec-head"><span class="sec-num">09</span><h2>خلاصة سريعة</h2></div><div class="recap"><h4>اللي لازم تخرج بيه من المحاضرة</h4>
 <ul>
   <li>EC2: on-demand، resizable، وتتحكم في مواردها.</li>
   <li>Lightsail: VPS بسيط ورخيص لتطبيقات صغيرة.</li>

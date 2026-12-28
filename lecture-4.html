@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#060a13">
 <title>محاضرة 4 · AWS Storage Services | مراجعة Cloud</title>
 <meta name="description" content="مراجعة Cloud Computing: شرح بالعامية، ملخصات من السلايدز، خرائط ذهنية، وأسئلة بإجاباتها.">
-<link rel="stylesheet" href="assets/style.css?v=7ed9d83b">
+<link rel="stylesheet" href="assets/style.css?v=7c41b9de">
 <script>try{var d=document.documentElement;try{localStorage.removeItem('osfinal.v1.en');}catch(e){}var t=localStorage.getItem('osfinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('osfinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
 </head>
 <body data-page="lecture-4">
@@ -54,6 +54,9 @@
 <a class="nav-link" href="lecture-6.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">6 · AWS SageMaker</span><span class="tag">MCQ</span></a>
 <a class="nav-link" href="lecture-7.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">7 · AWS Bedrock</span><span class="tag">MCQ</span></a>
 </div>
+<div class="nav-group"><p class="gl">الامتحان</p>
+<a class="nav-link" href="scenario.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/><path d="M9 12h6M9 15.5h4"/></svg></span><span class="nm">سيناريو الامتحان</span><span class="tag">ESSAY</span></a>
+</div>
 <div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
 <a href="#c4-instance">Instance Store</a>
 <a href="#c4-ebs">EBS · Elastic Block Store</a>
@@ -62,6 +65,7 @@
 <a href="#c4-analytics">Redshift و Storage Gateway</a>
 <a href="#c4-map">خريطة المحاضرة</a>
 <a href="#c4-qa">أسئلة المحاضرة بإجاباتها</a>
+<a href="#c4-tf">صح / خطأ</a>
 <a href="#c4-recap">خلاصة سريعة</a>
 </nav></div></div>
     <div class="side-foot"><b>المصدر:</b> سلايدز المحاضرات.</div>
@@ -97,7 +101,7 @@
 <div class="sec-foot"><button class="mark" data-mark="lecture-4#c4-analytics" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
 <section class="sec" id="c4-map"><div class="sec-head"><span class="sec-num">06</span><h2>خريطة المحاضرة</h2></div><div class="mm"><div class="mm-bar"><span class="mm-hint">اضغط على أي عقدة تفتحها</span><button class="btn mm-btn" data-mm="open">افتح الكل</button><button class="btn mm-btn" data-mm="close">اقفل الكل</button></div><div class="mm-root">AWS Storage Services</div><div class="mm-tree"><details class="mm-node" open><summary>Instance Store</summary><div class="mm-kids"><span class="mm-leaf">مؤقت · ephemeral</span><span class="mm-leaf">بيفضل بعد reboot</span><span class="mm-leaf">بيضيع بعد terminate/hibernate</span><span class="mm-leaf">buffers · caches</span></div></details><details class="mm-node"><summary>EBS</summary><div class="mm-kids"><span class="mm-leaf">بيفضل بعد stop/terminate</span><span class="mm-leaf">snapshots = incremental</span></div></details><details class="mm-node"><summary>S3</summary><div class="mm-kids"><span class="mm-leaf">object-level · أي نوع ملف · permissions</span><span class="mm-leaf">Standard = أغلى · 3 AZ</span><span class="mm-leaf">Glacier = أرشفة · أرخص وأبطأ</span></div></details><details class="mm-node"><summary>Databases</summary><div class="mm-kids"><span class="mm-leaf">RDS: MySQL · Oracle · SQL Server · PostgreSQL</span><span class="mm-leaf">Aurora: 6 copies / 3 AZ / 15 replicas</span><span class="mm-leaf">DynamoDB: NoSQL · serverless · SSDs · 3 zones</span></div></details><details class="mm-node"><summary>Analytics</summary><div class="mm-kids"><span class="mm-leaf">Redshift: petabyte warehouse · columnar</span></div></details><details class="mm-node"><summary>Hybrid</summary><div class="mm-kids"><span class="mm-leaf">Storage Gateway: on-prem access to cloud storage</span></div></details></div></div><div class="sec-foot"><button class="mark" data-mark="lecture-4#c4-map" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
 <section class="sec" id="c4-qa"><div class="sec-head"><span class="sec-num">07</span><h2>أسئلة المحاضرة بإجاباتها</h2></div><p>أسئلة على المحاضرة، بصيغة الإمتحان، وتحتها سطر عربي، والإجابة مع سببها من السلايد.</p>
-<div class="qhead"><h3>اختيار من متعدد</h3><span class="qscore">13 سؤال</span></div>
+<div class="qhead"><h3>اختيار من متعدد</h3><span class="qscore">17 سؤال</span></div>
 <details class="qa-box"><summary><span class="qtag">MCQ 1</span><span class="qs"><span class="en-q">What happens to data in an EC2 instance store when the instance terminates?</span><span class="ar-q">لو الـ instance اتمسح، البيانات اللي في الـ instance store بتحصلها إيه؟</span></span></summary>
 <div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">It is kept forever</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">It is lost</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">It moves to S3</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">It becomes an EBS snapshot</span></li></ol>
 <p class="ans"><b>الإجابة: B</b></p>
@@ -149,8 +153,78 @@
 <details class="qa-box"><summary><span class="qtag">MCQ 13</span><span class="qs"><span class="en-q">AWS Storage Gateway is described as:</span><span class="ar-q">Storage Gateway إيه هي؟</span></span></summary>
 <div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">A pure cloud storage service</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">A hybrid cloud storage service giving on-premises access to cloud storage</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">A backup appliance only</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">A database service</span></li></ol>
 <p class="ans"><b>الإجابة: B</b></p>
-<p><b>Storage Gateway</b> hybrid: بتديك وصول من الـ on-premises لتخزين سحابي غير محدود، وبتستخدم لنقل الباك أب للسحابة وملفات مشتركة backed by cloud.</p></div></details><div class="sec-foot"><button class="mark" data-mark="lecture-4#c4-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
-<section class="sec" id="c4-recap"><div class="sec-head"><span class="sec-num">08</span><h2>خلاصة سريعة</h2></div><div class="recap"><h4>اللي لازم تخرج بيه من المحاضرة</h4>
+<p><b>Storage Gateway</b> hybrid: بتديك وصول من الـ on-premises لتخزين سحابي غير محدود، وبتستخدم لنقل الباك أب للسحابة وملفات مشتركة backed by cloud.</p></div></details><details class="qa-box"><summary><span class="qtag">MCQ 14</span><span class="qs"><span class="en-q">Amazon RDS can scale the compute resources or storage of a database instance by:</span><span class="ar-q">الـ RDS بيكبّر الـ compute أو الـ storage بتاع الـ instance بـ:</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Rebuilding the instance manually</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">A single API call</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">Opening a support ticket</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Migrating to DynamoDB</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: تقدر تكبّر الـ compute أو الـ storage بـ single API call.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 15</span><span class="qs"><span class="en-q">Amazon DynamoDB replicates data across:</span><span class="ar-q">الـ DynamoDB بيكرر البيانات على:</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">One Availability Zone</span></li><li class="opt"><span class="ltr">B</span><span dir="ltr">Two Availability Zones</span></li><li class="opt right"><span class="ltr">C</span><span dir="ltr">Three Availability Zones</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">Five regions</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p>السلايد: البيانات على SSDs ومتكررة على 3 A-Zones للـ availability والـ durability.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 16</span><span class="qs"><span class="en-q">AWS Redshift achieves fast query and I/O performance using:</span><span class="ar-q">الـ Redshift بيجيب أداء استعلام وI/O سريع بإيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">Row-based storage only</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Columnar storage and distributing queries across multiple nodes</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">A single node with more RAM</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">In-memory caching only</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: columnar storage + parallelizing وتوزيع الاستعلامات على أكتر من node.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 17</span><span class="qs"><span class="en-q">The S3 storage classes differ in:</span><span class="ar-q">الـ S3 storage classes بتختلف في إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A</span><span dir="ltr">The type of files they accept</span></li><li class="opt right"><span class="ltr">B</span><span dir="ltr">Data availability, how often data is retrieved, and cost</span></li><li class="opt"><span class="ltr">C</span><span dir="ltr">The programming language used</span></li><li class="opt"><span class="ltr">D</span><span dir="ltr">The number of buckets allowed</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>السلايد: بتختلف في الـ availability، وتكرار استرجاع البيانات، والتكلفة.</p></div></details><div class="sec-foot"><button class="mark" data-mark="lecture-4#c4-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="c4-tf"><div class="sec-head"><span class="sec-num">08</span><h2>صح / خطأ</h2></div>
+<p>نفس أفكار المحاضرة، بس بصيغة حكم: اقرأ الجملة، قرّر صح ولا غلط، وبعدين افتح السبب. السبب مكتوب من السلايد.</p>
+<div class="qhead"><h3>True / False</h3><span class="qscore">13 سؤال</span></div>
+<details class="qa-box"><summary><span class="qtag">T/F 1</span><span class="qs"><span class="en-q">Data in an EC2 instance store is lost when the instance terminates.</span><span class="ar-q">بيانات الـ instance store بتضيع لما الـ instance تعمل terminate.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>الـ instance store ephemeral: بتفضل مع عمر الـ instance، وتضيع لما تعمل hibernate أو terminate.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 2</span><span class="qs"><span class="en-q">Data in an instance store survives a reboot of the instance.</span><span class="ar-q">بيانات الـ instance store بتفضل موجودة لو الـ instance عملت reboot.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد بيفرّق بينهم: الـ reboot البيانات بتفضل، لكن الـ hibernate أو الـ terminate لأ.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 3</span><span class="qs"><span class="en-q">Instance stores are a good choice for buffers and caches.</span><span class="ar-q">الـ instance store اختيار كويس للـ buffers والـ caches.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد: مناسبة للملفات المؤقتة زي الـ buffers والـ caches، وده اللي يخلي ضياعها مش مشكلة.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 4</span><span class="qs"><span class="en-q">Data on an attached EBS volume is deleted when the EC2 instance stops or is terminated.</span><span class="ar-q">بيانات الـ EBS volume بتتمسح لما الـ EC2 توقف أو تعمل terminate.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt right"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: False</b></p>
+<p>العكس: البيانات على الـ EBS بتفضل موجودة، وعشان كده السلايد بينصح تعمل باك أب بالـ snapshots.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 5</span><span class="qs"><span class="en-q">An EBS snapshot is a full copy of the volume every time.</span><span class="ar-q">الـ EBS snapshot كوبي كامل للـ volume كل مرة.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt right"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: False</b></p>
+<p>السلايد: الـ EBS snapshot incremental data backup، مش كوبي كامل كل مرة.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 6</span><span class="qs"><span class="en-q">Amazon S3 is object-level storage where you can upload any type of file and set access permissions per file.</span><span class="ar-q">الـ S3 تخزين object-level، بتقدر ترفع أي نوع ملف وتحدد صلاحيات الوصول لكل ملف.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>ده وصف السلايد للـ S3: أي نوع ملف، صلاحيات على الملف، وobject-level storage.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 7</span><span class="qs"><span class="en-q">S3 Standard is the cheapest S3 storage class.</span><span class="ar-q">S3 Standard أرخص storage class في الـ S3.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt right"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: False</b></p>
+<p>S3 Standard أغلى class، لأنه بيوفر availability عالية على 3 Availability Zones على الأقل، ومخصص للبيانات اللي بتتقرأ كتير.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 8</span><span class="qs"><span class="en-q">S3 Glacier is recommended for archiving and is cheaper and slower, retrieving objects within a few minutes.</span><span class="ar-q">S3 Glacier مخصص للأرشفة، وأرخص وأبطأ، وبيجيب الأوبجكت في كام دقيقة.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>ده وصف السلايد للـ Glacier بالحرف.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 9</span><span class="qs"><span class="en-q">Amazon RDS automatically patches the database software and takes backups with point-in-time recovery.</span><span class="ar-q">الـ RDS بيعمل patch لقاعدة البيانات أوتوماتيك وبياخد باك أب مع point-in-time recovery.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد بيعدد: patch أوتوماتيك، باك أب بمدة احتفاظ تحددها، وpoint-in-time recovery.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 10</span><span class="qs"><span class="en-q">Amazon Aurora creates six copies of data across three Availability Zones and supports up to 15 replicas.</span><span class="ar-q">Aurora بتعمل ست نسخ من البيانات على تلات Availability Zones وبتدعم لحد 15 replica.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>الأرقام دي زي ما هي في السلايد: 6 نسخ، 3 AZs، باك أب على S3، ولحد 15 replica.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 11</span><span class="qs"><span class="en-q">Amazon DynamoDB is a relational database that requires you to manage servers.</span><span class="ar-q">الـ DynamoDB قاعدة بيانات علائقية ومحتاجة تدير سيرفرات.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt right"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: False</b></p>
+<p>DynamoDB non-relational NoSQL وserverless: مفيش سيرفرات ولا نظام تشغيل تديره.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 12</span><span class="qs"><span class="en-q">AWS Redshift uses columnar storage and distributes queries across multiple nodes for fast performance.</span><span class="ar-q">الـ Redshift بيستخدم columnar storage وبيوزّع الاستعلامات على أكتر من node عشان أداء سريع.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>السلايد: columnar storage + parallelizing وتوزيع الاستعلامات على nodes.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">T/F 13</span><span class="qs"><span class="en-q">AWS Storage Gateway is a hybrid cloud storage service that gives on-premises access to cloud storage.</span><span class="ar-q">الـ Storage Gateway خدمة hybrid بتدي وصول من الـ on-premises لتخزين السحابة.</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">T</span><span dir="ltr">True</span></li><li class="opt"><span class="ltr">F</span><span dir="ltr">False</span></li></ol>
+<p class="ans"><b>الإجابة: True</b></p>
+<p>ده تعريف السلايد لها بالحرف.</p></div></details>
+<div class="sec-foot"><button class="mark" data-mark="lecture-4#c4-tf" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section><section class="sec" id="c4-recap"><div class="sec-head"><span class="sec-num">09</span><h2>خلاصة سريعة</h2></div><div class="recap"><h4>اللي لازم تخرج بيه من المحاضرة</h4>
 <ul>
   <li>Instance Store مؤقت وبيضيع مع الـ terminate، و EBS بيفضل وبينعملّه snapshot.</li>
   <li>S3 object-level، وفئاته بتختلف في التوفر والاسترجاع والسعر؛ Standard أغلى و Glacier للأرشفة.</li>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060a13">
+<title>مصائد الامتحان · 9 فخاخ | مراجعة Cloud</title>
+<meta name="description" content="مصائد امتحان Cloud Computing: الأخطاء المتكررة والصح جنبها، مع لينك لكل نقطة في المحاضرة.">
+<link rel="stylesheet" href="assets/style.css?v=7c41b9de">
+<script>try{var d=document.documentElement;try{localStorage.removeItem('osfinal.v1.en');}catch(e){}var t=localStorage.getItem('osfinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('osfinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
+</head>
+<body data-page="exam-traps">
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="index.html">
+    <span class="logo">CC</span>
+    <span class="bt"><b>مراجعة Cloud</b><span>CLOUD COMPUTING</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn" id="sideBtn" aria-label="إخفاء القائمة" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-panel" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M15 4v16"/></svg></button>
+  <button class="icon-btn" id="searchBtn" aria-label="بحث في المحتوى"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الفاتح والغامق" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-moon" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11z"/></svg><svg viewBox="0 0 24 24" class="ic-sun" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.1 6.1 4.5 4.5M19.5 19.5l-1.6-1.6M17.9 6.1l1.6-1.6M4.5 19.5l1.6-1.6"/></svg></button>
+  <div class="prog-pill" title="نسبة اللي خلصته"><span class="ring"></span><span class="pv">0%</span></div>
+</header>
+
+<div class="search-wrap" id="searchWrap">
+  <div class="search-box">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="دوّر في محتوى الصفحات… (Belady، safe sequence، LRU)" autocomplete="off" spellcheck="false">
+      <span class="search-kbd">ESC</span>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="sr-foot">البحث بيدوّر جوه الشرح والجداول، مش في العناوين بس.</div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head"><span>MENU</span>
+      <button class="icon-btn" id="closeMenu" aria-label="إغلاق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="side-scroll"><div class="nav-group"><p class="gl">الصفحات</p>
+<a class="nav-link" href="index.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></span><span class="nm">الرئيسية</span></a>
+</div>
+<div class="nav-group"><p class="gl">المحاضرات</p>
+<a class="nav-link" href="lecture-1.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">1 · Computing Paradigms</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">2 · Cloud Architecture</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-3.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">3 · AWS Compute</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-4.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">4 · AWS Storage</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-5.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">5 · Web Service</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-6.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">6 · AWS SageMaker</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-7.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">7 · AWS Bedrock</span><span class="tag">MCQ</span></a>
+</div>
+<div class="nav-group"><p class="gl">الامتحان</p>
+<a class="nav-link" href="scenario.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/><path d="M9 12h6M9 15.5h4"/></svg></span><span class="nm">سيناريو الامتحان</span><span class="tag">ESSAY</span></a>
+<a class="nav-link" href="scenario-questions.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/><path d="M9 12h6M9 15.5h4"/></svg></span><span class="nm">أسئلة السيناريو</span><span class="tag">19 Q</span></a>
+<a class="nav-link active" href="exam-traps.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/><path d="M9 12h6M9 15.5h4"/></svg></span><span class="nm">مصائد الامتحان</span><span class="tag">TRAPS</span></a>
+</div>
+<div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
+<a href="#t-how">إزاي تستخدم الصفحة</a>
+<a href="#t-list">الفخاخ التسعة</a>
+<a href="#t-check">تشيك ليست قبل اللجنة</a>
+</nav></div></div>
+    <div class="side-foot"><b>المصدر:</b> سلايدز المحاضرات.</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <button class="side-handle" id="sideHandle" aria-label="إظهار القائمة"><svg viewBox="0 0 24 24" class="ic-panelopen" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/><path d="m14 9 3 3-3 3"/></svg><span>القائمة</span></button>
+
+  <main class="content">
+<div class="hero" id="top"><span class="eyebrow">CLOUD COMPUTING · EXAM</span><h1>مصائد الامتحان</h1><p class="lead">تسع حاجات بتتكرر غلط في الامتحان: الجملة اللي بتلخبط، والصح جنبها. اقرأها قبل ما تدخل، ومش أقل من مرة.</p><div class="chips"><span class="chip"><span class="n">9</span>فخاخ</span><span class="chip t"><span class="n">الغلط</span>والصح</span><span class="chip v"><span class="n">لينك</span>للسلايد</span></div><div class="pbar" data-pagebar="index"><i></i></div><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">خلصت <span data-pagelabel>0%</span> من الصفحة دي</p></div>
+<section class="sec" id="t-how"><div class="sec-head"><span class="sec-num">01</span><h2>إزاي تستخدم الصفحة</h2></div>
+<p>كل فخ مكتوب بالشكل اللي بييجي بيه في السؤال، وتحته الصح. لو انت فاكر الفخ صح، يبقى مأمّن السؤال ده.</p><div class="onething"><span class="lbl">★ قبل الامتحان</span><p>اقرأ الصفحة دي مرة كاملة، وبعدين ارجع لصفحة <a href="scenario-questions.html">أسئلة السيناريو</a> وحل سؤال واحد منها بسرعة من غير ما تفتح الإجابة. ده أسرع تدريب قبل اللجنة.</p></div>
+<div class="sec-foot"><button class="mark" data-mark="exam-traps#t-how" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="t-list"><div class="sec-head"><span class="sec-num">02</span><h2>الفخاخ التسعة</h2></div>
+<div class="warn" data-label="فخ 1"><p><b>Aurora مش NoSQL.</b> Aurora علائقية (SQL)، متوافقة مع MySQL وPostgreSQL، و6 نسخ في 3 Availability Zones. الـ NoSQL في المحاضرة هو <b>DynamoDB</b>. <a href="lecture-4.html#c4-db">التفصيل في المحاضرة</a></p></div>
+<div class="warn" data-label="فخ 2"><p><b>الـ EC2 بياخد EBS volume واحد بس.</b> الـ EC2 الواحد يقدر يتوصل <b>بأكتر من EBS volume</b>. الـ EBS block storage بيفضل بعد الـ stop والـ terminate، والـ snapshots بتزيد بشكل incremental. <a href="lecture-4.html#c4-ebs">التفصيل في المحاضرة</a></p></div>
+<div class="warn" data-label="فخ 3"><p><b>البيانات بتضيع من الـ EBS.</b> اللي بيضيع هو <b>Instance Store</b>: بيفضل مع الـ reboot، وبيضيع مع stop / hibernate / terminate (ephemeral). الـ EBS بيفضل. <a href="lecture-4.html#c4-instance">التفصيل في المحاضرة</a></p></div>
+<div class="warn" data-label="فخ 4"><p><b>Spot ينفع للعمليات الحرجة.</b> Spot رخيص بس <b>قابل للمقاطعة</b>، فمش للعمليات الحرجة ولا لمعاملات العملاء. للحرج: On-Demand أو Reserved. <a href="lecture-3.html#c3-ec2">التفصيل في المحاضرة</a></p></div>
+<div class="warn" data-label="فخ 5"><p><b>Lightsail فيه تكوينات قد EC2.</b> تكوينات الـ <b>Lightsail أقل</b> من EC2. هو VPS بسيط لمدونة أو بورتفوليو، مش بديل كامل للـ EC2. <a href="lecture-3.html#c3-ec2">التفصيل في المحاضرة</a></p></div>
+<div class="warn" data-label="فخ 6"><p><b>REST = JSON بس، و SOAP يقبل JSON.</b> الـ REST مش JSON بس (JSON أو XML أو غيره)، و<b>SOAP XML بس</b>. REST أسلوب معماري على HTTP، وSOAP بروتوكول صارم. <a href="lecture-5.html#c5-soaprest">التفصيل في المحاضرة</a></p></div>
+<div class="warn" data-label="فخ 7"><p><b>الـ hybrid بتخلط السحابات.</b> الـ hybrid سحابتين <b>منفصلتين ومربوطتين</b>، مش مخلوطين في بوول واحد. <a href="lecture-1.html#c1-deploy">التفصيل في المحاضرة</a></p></div>
+<div class="warn" data-label="فخ 8"><p><b>فيه حاجة اسمها compound cloud.</b> <b>مفيش</b> نموذج نشر اسمه compound cloud. النماذج الأربعة: Public · Private · Hybrid · Community. <a href="lecture-1.html#c1-deploy">التفصيل في المحاضرة</a></p></div>
+<div class="warn" data-label="فخ 9"><p><b>سؤال ELB: {RDS, S3, ECS, None of the above}.</b> الإجابة <b>None of the above</b>. الـ RDS قاعدة بيانات، وS3 تخزين، وECS containers؛ والـ ELB هو اللي بيوزع الترافيك ويعمل health checks، ومش من ضمن الاختيارات. <a href="lecture-3.html#c3-ec2">التفصيل في المحاضرة</a></p></div>
+
+<div class="sec-foot"><button class="mark" data-mark="exam-traps#t-list" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="t-check"><div class="sec-head"><span class="sec-num">03</span><h2>تشيك ليست قبل اللجنة</h2></div>
+<ul>
+  <li><b>Aurora = SQL</b> · <b>DynamoDB = NoSQL</b>.</li>
+  <li>بيانات بتضيع؟ <b>Instance Store</b>. بيانات بتفضل؟ <b>EBS</b>.</li>
+  <li>رخيص وممكن يتقطع؟ <b>Spot</b>. حرج؟ <b>On-Demand / Reserved</b>.</li>
+  <li><b>SOAP = XML بس</b>. <b>REST = مش JSON بس</b>.</li>
+  <li>Hybrid = <b>منفصلين ومربوطين</b>. و<b>مفيش</b> compound cloud.</li>
+</ul>
+<div class="sec-foot"><button class="mark" data-mark="exam-traps#t-check" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+</main></main>
+</div>
+
+<button class="totop" id="toTop" aria-label="لفوق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js?v=2cf39d63"></script>
+<script src="assets/interactive.js?v=564d79ca"></script>
+<script src="assets/study.js?v=83f97d45"></script>
+</body>
+</html>

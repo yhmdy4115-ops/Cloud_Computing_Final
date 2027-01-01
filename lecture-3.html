@@ -91,10 +91,21 @@
 <section class="sec" id="c3-ec2"><div class="sec-head"><span class="sec-num">02</span><h2>EC2 و Lightsail</h2></div>
 <div class="tbl-wrap"><table class="tbl "><thead><tr><th>الخدمة</th><th>إيه هي</th></tr></thead><tbody><tr><th><span class="en">Amazon EC2</span></th><td><span class="en">on-demand computing service</span>، الـ <span class="en">capacity</span> بتاعتها قابلة للتغيير (<span class="en">resizable</span>)، وتقدر تظبط الـ <span class="en">RAM</span> والـ <span class="en">ROM</span> والـ <span class="en">storage</span> حسب المهمة</td></tr><tr><th><span class="en">Amazon Lightsail</span></th><td><span class="en">virtual private server</span>؛ تكويناته أقل من <span class="en">EC2</span>، وحل سريع وبسيط لتطبيقات صغيرة زي المدونات وصفحات البورتفوليو</td></tr></tbody></table></div><p class="tbl-cap">الفرق زي ما هو في السلايد</p>
 <p>السلايد كمان ذكر <b>on-spot instance</b> كنوع من الـ instances في EC2.</p>
+<h3>حالات الـ instance وإزاي تشتريها</h3>
+<p>الـ EC2 instance بتمر بأربع حالات: <b>Pending → Running → Stopping → Stopped → Terminated</b>.</p>
+<div class="tbl-wrap"><table class="tbl wrap"><thead><tr><th>طريقة الشراء</th><th>الفرق</th></tr></thead><tbody>
+<tr><th><span class="en">On-Demand</span></th><td>بتدفع على الاستخدام من غير التزام، وأغلى على المدى الطويل.</td></tr>
+<tr><th><span class="en">Reserved</span></th><td>حجز سنة أو 3 سنين بسعر أقل، وبيتحاسب عليه حتى لو عملت <span class="en">terminate</span>.</td></tr>
+<tr><th><span class="en">Savings Plans</span></th><td>التزام بمبلغ استخدام مقابل سعر أقل.</td></tr>
+<tr><th><span class="en">Spot</span></th><td>الأرخص، بس ممكن يتقطع في أي وقت، فمش للعمليات الحرجة.</td></tr>
+</tbody></table></div>
 <div class="sec-foot"><button class="mark" data-mark="lecture-3#c3-ec2" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
 <section class="sec" id="c3-containers"><div class="sec-head"><span class="sec-num">03</span><h2>ECR و ECS و Containers</h2></div>
 <p><b>ECR</b> = fully-managed Docker container registry: بتخزن وتدير وتنشر صور الـ Docker، وبتستخدم <b>resource-based permissions</b> تحدد مين يوصل لأي repository ويعمل إيه.</p>
 <p><b>ECS</b> = fully managed service من AWS، بتستخدم أساسًا لنشر containers مبنية على Docker.</p>
+<h3>من الـ Dockerfile لحد التشغيل</h3>
+<p>الفلو زي ما هو في السلايد: تكتب <b>Dockerfile</b> (<span class="en">FROM → WORKDIR → COPY requirements.txt → RUN pip install → COPY app.py → EXPOSE 5000 → CMD</span>)، بعدين <b>docker build</b> يعمل image، ترفعها على <b>ECR</b>، تشغّلها على <b>ECS</b>، وتطلّعها للعالم عن طريق <b>ELB</b>.</p>
+<p><b>Fargate</b> = تشغيل الـ containers على ECS من غير ما تدير السيرفرات اللي تحتها.</p>
 <div class="def" data-label="تعريف الـ Container">الـ container = package فيه التطبيق وكل الـ dependencies والـ libraries اللي محتاجها عشان يشتغل. والـ containers مستقلة عن الـ OS اللي تحتها، وعشان كده تطبيقاتها portable و flexible و scalable.</div>
 <div class="sec-foot"><button class="mark" data-mark="lecture-3#c3-containers" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
 <section class="sec" id="c3-bean"><div class="sec-head"><span class="sec-num">04</span><h2>Elastic Beanstalk</h2></div>

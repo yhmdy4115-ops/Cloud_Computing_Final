@@ -15,6 +15,26 @@
   }
   function stateOf(id) { var s = load(); return s[id] || null; }
 
+  /* ---------- quiz presentation: nothing revealed before a pick ---------- */
+  function injectQuizCSS() {
+    if (document.getElementById('quiz-css')) return;
+    var css = [
+      '.qa-box:not(.answered) .opt.right{background:rgba(255,255,255,.028);border-color:rgba(255,255,255,.07);color:var(--ink-soft)}',
+      '.qa-box:not(.answered) .opt.right .ltr{background:rgba(255,255,255,.08);color:var(--muted)}',
+      'html[data-theme="light"] .qa-box:not(.answered) .opt.right{background:#fff;border-color:#dbe2ee;color:#26344d}',
+      'html[data-theme="light"] .qa-box:not(.answered) .opt.right .ltr{background:#eef2f8;color:#42506a}',
+      '.qa-box:not(.answered) .qa-body > .ans,.qa-box:not(.answered) .qa-body > p{display:none}',
+      '.qa-box.openq:not(.answered) .qa-body{display:none}',
+      '.qa-box .quiz-reset{margin-top:10px}',
+      '.qa-box .qreveal{margin:10px 0 2px}',
+      '.qa-box.answered .qreveal{display:none}'
+    ].join('');
+    var st = document.createElement('style');
+    st.id = 'quiz-css';
+    st.appendChild(document.createTextNode(css));
+    document.head.appendChild(st);
+  }
+
   /* ---------- rating buttons ---------- */
   function buildRate(id, label) {
     var wrap = document.createElement('div');
@@ -48,7 +68,7 @@
   var wrongNow = [];
   function wireQa(box, page) {
     var opts = Array.prototype.slice.call(box.querySelectorAll('.opt'));
-    if (!opts.length) return;
+    if (!opts.length) { wireOpen(box); return; }
     var sec = box.closest('section');
     var qIdx = Array.prototype.indexOf.call(document.querySelectorAll('.qa-box'), box) + 1;
     var qid = page + '#' + (sec ? sec.id : 'q') + ':mcq-' + qIdx;
@@ -65,6 +85,21 @@
       fb.className = 'fb ' + (right ? 'ok' : 'no');
       fb.textContent = right ? 'صح' : 'غلط، الإجابة الصح معلّمة فوق';
       if (body) body.appendChild(fb);
+      if (body && !box.querySelector('.quiz-reset')) {
+        var rb = document.createElement('button');
+        rb.type = 'button';
+        rb.className = 'btn sm quiz-reset';
+        rb.textContent = 'جرّب تاني';
+        rb.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          box.classList.remove('answered');
+          Array.prototype.forEach.call(opts, function (o) { o.classList.remove('pick-right', 'pick-wrong'); });
+          if (fb.parentNode) fb.parentNode.removeChild(fb);
+          if (rb.parentNode) rb.parentNode.removeChild(rb);
+        });
+        body.appendChild(rb);
+      }
       box.open = true;
       if (!right) wrongNow.push(box);
       var host = box.closest('section') || document;
@@ -77,6 +112,24 @@
     opts.forEach(function (li) { li.addEventListener('click', function () { choose(li); }); });
     var rateHost = body || box;
     rateHost.appendChild(buildRate(qid + ':mcq'));
+  }
+
+  /* ---------- written-answer questions: answer stays behind a button ---------- */
+  function wireOpen(box) {
+    var body = box.querySelector('.qa-body');
+    if (!body) return;
+    box.classList.add('openq');
+    box.open = true;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn pri sm qreveal';
+    btn.textContent = 'اعرض الإجابة';
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      box.classList.add('answered');
+    });
+    body.parentNode.insertBefore(btn, body);
   }
 
   /* ---------- retry only the wrong ones ---------- */
@@ -199,6 +252,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     var page = (document.body && document.body.getAttribute('data-page')) || 'page';
+    injectQuizCSS();
     Array.prototype.forEach.call(document.querySelectorAll('.qa-box'), function (b) { wireQa(b, page); });
     wireRetry(page);
     wireAsk(page);

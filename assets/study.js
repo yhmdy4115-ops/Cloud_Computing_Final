@@ -19,10 +19,6 @@
   function injectQuizCSS() {
     if (document.getElementById('quiz-css')) return;
     var css = [
-      '.qa-box:not(.answered) .opt.right{background:rgba(255,255,255,.028);border-color:rgba(255,255,255,.07);color:var(--ink-soft)}',
-      '.qa-box:not(.answered) .opt.right .ltr{background:rgba(255,255,255,.08);color:var(--muted)}',
-      'html[data-theme="light"] .qa-box:not(.answered) .opt.right{background:#fff;border-color:#dbe2ee;color:#26344d}',
-      'html[data-theme="light"] .qa-box:not(.answered) .opt.right .ltr{background:#eef2f8;color:#42506a}',
       '.qa-box:not(.answered) .qa-body > .ans,.qa-box:not(.answered) .qa-body > p{display:none}',
       '.qa-box.openq:not(.answered) .qa-body{display:none}',
       '.qa-box .quiz-reset{margin-top:10px}',
@@ -69,6 +65,11 @@
   function wireQa(box, page) {
     var opts = Array.prototype.slice.call(box.querySelectorAll('.opt'));
     if (!opts.length) { wireOpen(box); return; }
+    var rightIdx = [];
+    opts.forEach(function (li, i) {
+      if (li.classList.contains('right')) rightIdx.push(i);
+      li.classList.remove('right');
+    });
     var sec = box.closest('section');
     var qIdx = Array.prototype.indexOf.call(document.querySelectorAll('.qa-box'), box) + 1;
     var qid = page + '#' + (sec ? sec.id : 'q') + ':mcq-' + qIdx;
@@ -80,8 +81,9 @@
     function choose(li) {
       if (box.classList.contains('answered')) return;
       box.classList.add('answered');
-      var right = li.classList.contains('right');
+      var right = rightIdx.indexOf(opts.indexOf(li)) !== -1;
       li.classList.add(right ? 'pick-right' : 'pick-wrong');
+      rightIdx.forEach(function (i) { opts[i].classList.add('right'); });
       fb.className = 'fb ' + (right ? 'ok' : 'no');
       fb.textContent = right ? 'صح' : 'غلط، الإجابة الصح معلّمة فوق';
       if (body) body.appendChild(fb);
@@ -94,7 +96,7 @@
           e.preventDefault();
           e.stopPropagation();
           box.classList.remove('answered');
-          Array.prototype.forEach.call(opts, function (o) { o.classList.remove('pick-right', 'pick-wrong'); });
+          Array.prototype.forEach.call(opts, function (o) { o.classList.remove('pick-right', 'pick-wrong', 'right'); });
           if (fb.parentNode) fb.parentNode.removeChild(fb);
           if (rb.parentNode) rb.parentNode.removeChild(rb);
         });
@@ -144,7 +146,7 @@
         box.classList.remove('answered');
         box.open = false;
         Array.prototype.forEach.call(box.querySelectorAll('.opt'), function (li) {
-          li.classList.remove('pick-right', 'pick-wrong');
+          li.classList.remove('pick-right', 'pick-wrong', 'right');
         });
         var fb = box.querySelector('.fb');
         if (fb) fb.remove();

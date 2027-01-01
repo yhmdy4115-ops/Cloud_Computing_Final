@@ -250,7 +250,9 @@
     host.appendChild(ul);
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
+  function boot() {
+    if (window.__studyInit) return;
+    window.__studyInit = true;
     var page = (document.body && document.body.getAttribute('data-page')) || 'page';
     injectQuizCSS();
     Array.prototype.forEach.call(document.querySelectorAll('.qa-box'), function (b) { wireQa(b, page); });
@@ -258,5 +260,8 @@
     wireAsk(page);
     wireTerms();
     wireQueue();
-  });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();

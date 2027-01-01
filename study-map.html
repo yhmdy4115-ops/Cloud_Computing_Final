@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060a13">
+<title>خريطة المذاكرة | مراجعة Cloud Computing</title>
+<meta name="description" content="خريطة المذاكرة: كل محاضرة في كارت — عن إيه، النقاط اللي بتجيب درجات، والغلطة الشائعة.">
+<link rel="stylesheet" href="assets/style.css?v=7c41b9de">
+<script>try{var d=document.documentElement;try{localStorage.removeItem('osfinal.v1.en');}catch(e){}var t=localStorage.getItem('osfinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('osfinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
+</head>
+<body data-page="study-map">
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="index.html">
+    <span class="logo">CC</span>
+    <span class="bt"><b>مراجعة Cloud</b><span>CLOUD COMPUTING</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn" id="sideBtn" aria-label="إخفاء القائمة" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-panel" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M15 4v16"/></svg></button>
+  <button class="icon-btn" id="searchBtn" aria-label="بحث في المحتوى"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الفاتح والغامق" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-moon" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11z"/></svg><svg viewBox="0 0 24 24" class="ic-sun" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.1 6.1 4.5 4.5M19.5 19.5l-1.6-1.6M17.9 6.1l1.6-1.6M4.5 19.5l1.6-1.6"/></svg></button>
+  <div class="prog-pill" title="نسبة اللي خلصته"><span class="ring"></span><span class="pv">0%</span></div>
+</header>
+
+<div class="search-wrap" id="searchWrap">
+  <div class="search-box">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="دوّر في محتوى الصفحات… (Belady، safe sequence، LRU)" autocomplete="off" spellcheck="false">
+      <span class="search-kbd">ESC</span>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="sr-foot">البحث بيدوّر جوه الشرح والجداول، مش في العناوين بس.</div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head"><span>MENU</span>
+      <button class="icon-btn" id="closeMenu" aria-label="إغلاق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="side-scroll"><div class="nav-group"><p class="gl">الصفحات</p>
+<a class="nav-link" href="index.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></span><span class="nm">الرئيسية</span></a>
+<a class="nav-link active" href="study-map.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 6.5 9 4l6 2.5L20 4v13.5L15 20l-6-2.5L4 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg></span><span class="nm">خريطة المذاكرة</span><span class="tag">MAP</span></a>
+</div>
+<div class="nav-group"><p class="gl">المحاضرات</p>
+<a class="nav-link" href="lecture-1.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">1 · Computing Paradigms</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">2 · Cloud Architecture</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-3.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">3 · AWS Compute</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-4.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">4 · AWS Storage</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-5.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">5 · Web Service</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-6.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">6 · AWS SageMaker</span><span class="tag">MCQ</span></a>
+<a class="nav-link" href="lecture-7.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">7 · AWS Bedrock</span><span class="tag">MCQ</span></a>
+</div>
+<div class="nav-group"><p class="gl">الامتحان</p>
+<a class="nav-link" href="scenario.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/><path d="M9 12h6M9 15.5h4"/></svg></span><span class="nm">سيناريو الامتحان</span><span class="tag">ESSAY</span></a>
+<a class="nav-link" href="scenario-questions.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/><path d="M9 12h6M9 15.5h4"/></svg></span><span class="nm">أسئلة السيناريو</span><span class="tag">19 Q</span></a>
+<a class="nav-link" href="exam-traps.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/><path d="M9 12h6M9 15.5h4"/></svg></span><span class="nm">مصائد الامتحان</span><span class="tag">TRAPS</span></a>
+</div>
+<div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
+<a href="#sm-how">إزاي تستخدم الخريطة</a>
+<a href="#sm-list">المحاضرات</a>
+</nav></div></div>
+    <div class="side-foot"><b>المصدر:</b> سلايدز المحاضرات.</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <button class="side-handle" id="sideHandle" aria-label="إظهار القائمة"><svg viewBox="0 0 24 24" class="ic-panelopen" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/><path d="m14 9 3 3-3 3"/></svg><span>القائمة</span></button>
+
+  <main class="content">
+<div class="hero" id="top"><span class="eyebrow">CLOUD COMPUTING · MAP</span><h1>خريطة المذاكرة</h1><p class="lead">كل محاضرة في كارت: عنوانها زي ما هو في السلايدز، سطر يقولك بتتكلم عن إيه، والحاجات اللي بتجيب درجات، والغلطة اللي بتتكرر فيها.</p><div class="chips"><span class="chip"><span class="n">8</span>محاضرات</span><span class="chip t"><span class="n">3–5</span>نقاط لكل محاضرة</span><span class="chip v"><span class="n">الغلطة</span>تحت كل واحدة</span></div><div class="pbar" data-pagebar="index"><i></i></div><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">خلصت <span data-pagelabel>0%</span> من الصفحة دي</p></div>
+<style>
+.sm-grid{display:grid;gap:10px;margin:14px 0}
+.sm-card{border:1px solid var(--line);border-radius:var(--r-lg);padding:13px 14px;background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.012))}
+.sm-head{display:flex;align-items:center;gap:9px;margin-bottom:6px;flex-wrap:wrap}
+.sm-n{font-family:var(--f-la);font-size:11px;font-weight:700;letter-spacing:.04em;color:#ffd79a;border:1px solid rgba(255,181,69,.32);border-radius:6px;padding:1px 7px}
+.sm-t{font-family:var(--f-la);font-size:13.5px;font-weight:700;color:#fff;direction:ltr}
+.sm-about{margin:0 0 8px;font-size:13.6px;line-height:1.85;color:var(--ink-soft)}
+.sm-card ul{margin:0;padding-inline-start:18px}
+.sm-card li{font-size:13.2px;line-height:1.85;color:var(--ink-soft);margin-bottom:3px}
+.sm-card li b{color:#fff;font-family:var(--f-la);font-size:12.4px}
+.sm-miss{margin-top:9px;padding-top:8px;border-top:1px dashed rgba(255,100,112,.3);font-size:12.8px;line-height:1.8;color:#ffb3ba}
+.sm-miss b{color:#fff}
+.sm-miss .en{font-family:var(--f-la);font-size:12.2px}
+.sm-card.off{opacity:.85}
+html[data-theme="light"] .sm-t{color:#0f1a2b}
+html[data-theme="light"] .sm-card li b{color:#0f1a2b}
+html[data-theme="light"] .sm-card li{color:#1d2b42}
+html[data-theme="light"] .sm-miss{color:#a3242f}
+</style>
+<section class="sec" id="sm-how"><div class="sec-head"><span class="sec-num">01</span><h2>إزاي تستخدم الخريطة</h2></div><p>الترتيب تحت هو ترتيب السلايدز. اقرأ الكارت، وبعدين افتح صفحة المحاضرة لو حبيت تتعمّق.</p><div class="onething"><span class="lbl">★ لو مستعجل</span><p>الكروت دي لوحدها بتديك صورة المادة كلها في دقيقتين. اللي محتاج تفصيل، افتح صفحته من القائمة.</p></div><div class="sec-foot"><button class="mark" data-mark="study-map#sm-how" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="sm-list"><div class="sec-head"><span class="sec-num">02</span><h2>المحاضرات</h2></div><div class="sm-grid"><div class="sm-card"><div class="sm-head"><span class="sm-n">1</span><span class="sm-t" dir="ltr">Computing Paradigms</span></div><p class="sm-about">المحاضرة دي بتقولك يعني إيه <b>cloud</b> أصلًا: إنك بتأجّر موارد بدل ما تشتريها، وبتدفع على اللي تستخدمه بس.</p><ul><li>التعريف: موارد بتتشارك وبتكبر وتصغر، وبتطلبها بنفسك — <b>on-demand self-service</b>.</li><li>الخمس خصائص بتاعة <b>NIST</b>: self-service · broad network access · resource pooling · rapid elasticity · measured service.</li><li>أربع نماذج نشر: <b>public</b> · <b>private</b> · <b>hybrid</b> · <b>community</b> — والـ hybrid سحابتين منفصلتين ومربوطتين، مش مخلوطين.</li><li>تلات نماذج خدمة: <b>IaaS</b> (ماشينز وشبكة وتخزين) · <b>PaaS</b> (منصة تطوير) · <b>SaaS</b> (تطبيق جاهز).</li></ul><p class="sm-miss"><b>الغلطة الشائعة:</b> تفتكر الـ <b>hybrid</b> بيخلط السحابات، أو تفتكر فيه حاجة اسمها <b>compound cloud</b> — الاتنين مش موجودين.</p></div>
+<div class="sm-card"><div class="sm-head"><span class="sm-n">2</span><span class="sm-t" dir="ltr">Cloud Architecture</span></div><p class="sm-about">إزاي السحابة متقسمة من المستخدم لحد الهاردوير، وإزاي بتنقل تطبيقك عليها.</p><ul><li>أربع <b>layers</b> بالترتيب: User → Network → Management → Hardware.</li><li><b>Anatomy</b> = الهيكل الأساسي من غير الاعتماديات، و<b>Architecture</b> = نفس الحكاية plus الاعتماديات اللي فوق وتحتها.</li><li>أنواع التطبيقات: <b>stand-alone</b> · <b>web</b> (client-server) · <b>cloud</b> (multitenancy وelasticity).</li><li>الـ <b>migration</b> خمس مراحل: Evaluation → Strategy → Prototyping → Provisioning → Testing.</li><li><b>Monolithic</b> كود واحد مربوط، و<b>microservices</b> خدمات صغيرة بتتكلم مع بعض بـ APIs.</li></ul><p class="sm-miss"><b>الغلطة الشائعة:</b> تعكس ترتيب مراحل الـ migration، أو تفتكر الـ <b>anatomy</b> هي الـ architecture كاملة.</p></div>
+<div class="sm-card"><div class="sm-head"><span class="sm-n">3A</span><span class="sm-t" dir="ltr">AWS Compute Services</span></div><p class="sm-about">الخدمات اللي بتشغّل الكود بتاعك: من سيرفر كامل لحد دالة بتشتغل لما يحصل event.</p><ul><li><b>EC2</b>: on-demand وresizable، وبتتحكم في الـ OS والموارد.</li><li><b>Lightsail</b>: VPS بسيط ورخيص لتطبيقات صغيرة، وتكويناته أقل من EC2.</li><li><b>ECR</b> = Docker registry، و<b>ECS</b> = نشر containers.</li><li><b>Elastic Beanstalk</b> = PaaS: ترفع الكود وهو يعمل provision للباقي.</li><li><b>Lambda</b> = serverless وevent-driven، والدفع على وقت التنفيذ.</li></ul><p class="sm-miss"><b>الغلطة الشائعة:</b> تفتكر <b>Lambda</b> محتاجة سيرفر تديره، أو تختار <b>Spot</b> لعمليات العملاء الحرجة.</p></div>
+<div class="sm-card"><div class="sm-head"><span class="sm-n">3B</span><span class="sm-t" dir="ltr">AWS Storage Services</span></div><p class="sm-about">كل نوع بيانات وله مكان: قرص مؤقت، قرص بيفضل، ملفات، وقاعدة بيانات.</p><ul><li><b>Instance Store</b> مؤقت: بيفضل مع reboot وبيضيع مع stop أو terminate.</li><li><b>EBS</b> block storage بيفضل بعد الـ instance، وبياخد snapshots، والـ EC2 الواحد يقدر يتوصل بأكتر من volume.</li><li><b>S3</b> object storage، وفئاته حسب الاستخدام: Standard للقراءة الكتير، وGlacier للأرشيف.</li><li>قواعد البيانات: <b>RDS</b> و<b>Aurora</b> علائقية (SQL)، و<b>DynamoDB</b> NoSQL serverless.</li><li><b>Redshift</b> للتحليل على البيتابايت، و<b>Storage Gateway</b> للـ hybrid.</li></ul><p class="sm-miss"><b>الغلطة الشائعة:</b> تقول البيانات بتضيع من الـ <b>EBS</b> (الصح إن اللي بيضيع هو Instance Store)، أو تفتكر <b>Aurora</b> NoSQL.</p></div>
+<div class="sm-card off"><div class="sm-head"><span class="sm-n">4</span><span class="sm-t" dir="ltr">—</span></div><p class="sm-about">المحاضرة دي <b>مش موجودة على الموقع</b>: ملف السلايدز بتاعها مش عندي، فمش هحط فيها كلام من دماغي.</p><ul><li>لو المحاضرة اللي انت قاصدها هي التخزين، فهي فوق في <b>3B</b>.</li><li>ابعتلي ملف السلايدز وأنا أضيف الكارت ده بنفس الشكل في نفس اليوم.</li></ul></div>
+<div class="sm-card"><div class="sm-head"><span class="sm-n">5</span><span class="sm-t" dir="ltr">Web Service</span></div><p class="sm-about">إزاي تطبيقين مختلفين بيتكلموا مع بعض على الإنترنت، وإيه الفرق بين SOAP و REST.</p><ul><li>كل <b>web service</b> هو API، ومش كل API web service.</li><li>الـ <b>WSDL</b> بيعرّف اسم الخدمة والوصول والـ parameters والأخطاء.</li><li><b>SOAP</b>: بروتوكول صارم، XML بس، وليه WSDL.</li><li><b>REST</b>: أسلوب معماري على HTTP، JSON أو XML، أسرع وcacheable.</li></ul><p class="sm-miss"><b>الغلطة الشائعة:</b> تقول <b>REST</b> = JSON بس، أو تفتكر <b>SOAP</b> بياخد JSON.</p></div>
+<div class="sm-card"><div class="sm-head"><span class="sm-n">6</span><span class="sm-t" dir="ltr">AWS SageMaker</span></div><p class="sm-about">منصة AWS للـ machine learning: تجهّز البيانات، تدرّب الموديل، وتنشره.</p><ul><li><b>Autopilot</b> بيدرّب موديلات كتير ويرتبها بالدقة، و<b>Data Wrangler</b> بيسرّع تحضير البيانات.</li><li><b>Ground Truth</b> للتسمية، و<b>Pipelines</b> بتأتمت الفلو، و<b>Debugger</b> بيتابع الـ loss والـ GPU.</li><li>دورة الـ ML: <b>example data</b> → <b>training</b> → <b>deployment</b>.</li><li>التحقق تلات طرق: <b>online testing</b> (90/10) · <b>holdout</b> (80/20) · <b>k-fold</b>.</li></ul><p class="sm-miss"><b>الغلطة الشائعة:</b> تخلط بين <b>Autopilot</b> و<b>Data Wrangler</b>، أو تفتكر k-fold زي holdout.</p></div>
+<div class="sm-card"><div class="sm-head"><span class="sm-n">7</span><span class="sm-t" dir="ltr">AWS Bedrock</span></div><p class="sm-about">الـ generative AI على AWS: موديلات جاهزة عبر API واحد، وبتتبني عليها تطبيقات.</p><ul><li><b>Discriminative</b> بيفرّق بين الكلاسات، و<b>generative</b> بيتعلم يولّد بيانات جديدة.</li><li><b>Transformer</b>: embedding → positional encoding → self-attention (Q, K, V وsoftmax) → multi-head.</li><li><b>Bedrock</b> fully managed وserverless، وبيوفر foundation models من مزودين كتير عبر API واحد.</li><li><b>RAG</b> بيجيب من Knowledge Base، و<b>Agents</b> بتنفّذ خطوات، و<b>Guardrails</b> بتمنع المحتوى الضار وتشيل الـ PII.</li></ul><p class="sm-miss"><b>الغلطة الشائعة:</b> تفتكر <b>Bedrock</b> بيدرّب موديلاتك — ده شغل <b>SageMaker</b>؛ Bedrock بيستخدم foundation models جاهزة.</p></div>
+</div><div class="sec-foot"><button class="mark" data-mark="study-map#sm-list" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+</main></main>
+</div>
+
+<button class="totop" id="toTop" aria-label="لفوق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js?v=2cf39d63"></script>
+<script src="assets/interactive.js?v=564d79ca"></script>
+<script src="assets/study.js?v=83f97d45"></script>
+</body>
+</html>

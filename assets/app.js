@@ -516,3 +516,12 @@
   var t;
   window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(sync, 180); });
 })();
+
+/* quiz interaction layer: loaded on every page that does not already include it */
+(function () {
+  if (window.__studyInit || document.querySelector('script[src*="assets/study.js"]')) return;
+  var s = document.createElement('script');
+  s.src = 'assets/study.js?v=quiz1';
+  s.async = false;
+  (document.body || document.head || document.documentElement).appendChild(s);
+})();

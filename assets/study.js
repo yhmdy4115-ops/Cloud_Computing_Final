@@ -77,6 +77,7 @@
     fb.className = 'fb';
     var body = box.querySelector('.qa-body');
     var sum = box.querySelector('summary');
+    box.open = true;                       /* every question starts open */
 
     function choose(li) {
       if (box.classList.contains('answered')) return;
@@ -96,6 +97,7 @@
           e.preventDefault();
           e.stopPropagation();
           box.classList.remove('answered');
+          box.open = true;
           Array.prototype.forEach.call(opts, function (o) { o.classList.remove('pick-right', 'pick-wrong', 'right'); });
           if (fb.parentNode) fb.parentNode.removeChild(fb);
           if (rb.parentNode) rb.parentNode.removeChild(rb);
@@ -144,7 +146,7 @@
     btn.addEventListener('click', function () {
       wrongNow.forEach(function (box) {
         box.classList.remove('answered');
-        box.open = false;
+        box.open = true;
         Array.prototype.forEach.call(box.querySelectorAll('.opt'), function (li) {
           li.classList.remove('pick-right', 'pick-wrong', 'right');
         });
